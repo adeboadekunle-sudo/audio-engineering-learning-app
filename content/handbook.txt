@@ -1,0 +1,177 @@
+=== signal | System signal flow
+## The architecture you are building
+Four independent systems share the same sources: FOH, stage monitoring, broadcast and presentation.
+@fig arch
+## X32 paths in words
+- **FOH**: channels → (subgroups 9–12) → Main LR → speakers. Subwoofer from Matrix 5 if fed separately.
+- **Monitors**: channels, pre-fader → buses 1–6 → wedges and IEMs.
+- **Broadcast**: channels and effects returns, pre-fader → buses 7–8 → Matrix 1–2 → USB → OBS.
+- **Effects**: channels, post-fader → buses 13–16 → FX 1–4 → returns → Main LR and buses 7–8.
+- **Overflow or lobby**: Main LR (and any other mix needed) → Matrix 6.
+@fig bcast
+=== config | X32 configuration tables
+## Mix buses
+|Bus|Assignment|Configuration|
+|1|Singers' floor wedge|Pre-fader|
+|2|Keyboardist's floor wedge|Pre-fader|
+|3|Keyboardist IEM|Pre-fader|
+|4|Bassist IEM|Pre-fader|
+|5|Drummer IEM|Pre-fader|
+|6|Lead singer IEM|Pre-fader|
+|7–8|Broadcast stereo mix|Linked, pre-fader|
+|9–10|Vocal subgroup|Linked subgroup|
+|11–12|Instrument subgroup|Linked subgroup|
+|13|Lead vocal reverb|Post-fader FX|
+|14|Backing vocal reverb|Post-fader FX|
+|15|Vocal delay|Post-fader FX|
+|16|Drum reverb|Post-fader FX|
+## Matrices
+|Matrix|Assignment|
+|1–2|Stereo broadcast output to OBS|
+|3–4|Stereo FOH system processing, if required|
+|5|Optional subwoofer feed|
+|6|Overflow room or lobby|
+## DCA groups
+|DCA|Members|
+|1|Drums|
+|2|Bass guitar|
+|3|Keyboards|
+|4|Guitars|
+|5|Lead vocals|
+|6|Backing vocals|
+|7|Preaching microphones|
+|8|Effects returns|
+> The IEM mixes are mono to conserve buses. Subgroups cannot feed the broadcast buses, because an X32 bus cannot feed another bus.
+=== targets | Professional audio targets
+These are starting points, not universal settings.
+|Parameter|Starting target|
+|X32 sample rate|48 kHz|
+|Input signal peaks|−18 to −6 dBFS|
+|Vocal compression ratio|2:1 to 4:1|
+|Vocal gain reduction|3–6 dB|
+|Speech high-pass filter|80–120 Hz|
+|Broadcast loudness|−16 to −14 LUFS integrated|
+|Broadcast true peak|No higher than −1 dBTP|
+|OBS resolution|1920 × 1080|
+|OBS frame rate|25 or 30 fps|
+|OBS audio sample rate|48 kHz|
+|OBS audio bitrate|160–320 kbps, platform dependent|
+|Video bitrate|4,500–6,000 kbps as a starting point; check your platform's current advice|
+|Network|Wired Ethernet|
+! Measure FOH sound pressure with suitable equipment, and manage it with hearing safety and exposure time in mind.
+=== freq | Frequency guide
+|Frequency|What to listen for|
+|20–60 Hz|Sub-bass, rumble and deep vibration|
+|60–120 Hz|Kick drum and bass weight|
+|120–250 Hz|Warmth and fullness|
+|250–500 Hz|Muddiness and boxiness|
+|500 Hz–1 kHz|Hollow or nasal characteristics|
+|1–2 kHz|Vocal definition|
+|2–4 kHz|Clarity, attack and intelligibility|
+|4–6 kHz|Presence and potential harshness|
+|6–10 kHz|Sibilance and cymbal brightness|
+|10–20 kHz|Air and sparkle|
+@tool ear | Train these by ear
+@tool eq | Hear them in the EQ lab
+=== eqlib | EQ and dynamics starting points
+Use these as places to start listening, never as finished settings.
+|Source|Low cut|Try cutting|Try lifting|Compression|
+|Pastor headset|110 Hz|250–400 Hz|3–4 kHz|3:1, 4–6 dB|
+|Lectern gooseneck|120 Hz|300 Hz, any ring|4 kHz|3:1, 3–5 dB|
+|Male lead|100 Hz|200–350 Hz|3–5 kHz|3:1, 3–6 dB|
+|Female lead|140 Hz|300–500 Hz|4–6 kHz|3:1, 3–6 dB|
+|Backing vocals|160 Hz|300 Hz, 3 kHz|8–10 kHz|4:1, 4–6 dB|
+|Choir|150 Hz|300–400 Hz|5 kHz|2:1, 2–3 dB|
+|MODX8|80 Hz|300 Hz, 2.5 kHz|8 kHz|2:1, 2–3 dB|
+|Bass guitar|35 Hz|250 Hz|80 Hz, 900 Hz|4:1, 4–6 dB|
+|Kick|35 Hz|300–400 Hz|60 Hz, 4 kHz|4:1, 3–6 dB|
+|Snare|90 Hz|500 Hz|200 Hz, 5 kHz|4:1, 3–5 dB|
+|Overheads|250 Hz|400 Hz|10 kHz|Usually none|
+|Talking drum|70 Hz|400–500 Hz|200 Hz, 3 kHz|2:1, 2–3 dB|
+|Electric guitar|100 Hz|300 Hz|2–3 kHz|2:1, 1–3 dB|
+=== software | Free software toolkit
+Keep OBS Studio. It is free, open source, has no watermark and supports multiple cameras, audio processing and recording. Add specialised tools around it.
+|Software|Best for|Use it to|
+|OBS Studio|Livestreaming|Switch cameras, record, add graphics|
+|FreeShow|Presentation|Show lyrics, scripture, stage display and NDI lower thirds|
+|X32-Edit|Console configuration|Prepare scenes offline and mix remotely|
+|Room EQ Wizard|Acoustics|Measure response, reverberation and alignment|
+|Waveform Free|Multitrack recording|Record services and run virtual soundchecks|
+|Youlean Loudness Meter|Broadcast measurement|Read LUFS and true peak|
+|Bitfocus Companion|Automation|Control X32, OBS and cameras from buttons|
+|DaVinci Resolve (free)|Video editing|Make sermon highlights and grade colour|
+|OpenLP|Alternative to FreeShow|Run lyrics, scripture and notices|
+Some of these also sell paid versions. **Core set**: X32-Edit, OBS Studio, FreeShow, Room EQ Wizard, Companion and Waveform Free.
+=== sop | Service-day procedures
+## Power on
+1. Check that amplifiers and active speakers are **off**.
+2. Turn on stage box, X32, wireless receivers, computers, projector.
+3. Load the correct scene. Check main fader is down.
+4. Turn on amplifiers, subwoofers, then main speakers.
+5. Bring up the main fader and play quiet music.
+## Power off
+1. Main fader down; mute all.
+2. Amplifiers and speakers **off first**.
+3. Export the scene to USB if it changed.
+4. X32: lock/shutdown from Setup, then switch off.
+5. Computers, projector (let it cool), stage box.
+6. Collect microphones and batteries. Log faults.
+## Start the stream
+1. Restart the computer an hour before. Close other programs.
+2. Check: wired network, 48 kHz, X32 meter moves in OBS.
+3. Check title, privacy setting and scheduled event.
+4. Private test for five minutes. Listen on a phone.
+5. Start recording. Start the stream with the Starting Soon scene ten minutes early.
+## End the stream
+1. Show the Ending scene for 30 seconds and fade audio.
+2. Stop streaming. Stop recording. Check that the file plays.
+3. Copy it to the archive.
+=== emergency | Emergency card
+|Problem|Do this now|
+|Feedback|Lower the last fader raised; if unsure, main down 6 dB|
+|Pastor's microphone fails|Hand over the spare handheld and unmute its channel|
+|No sound at all|Main mute? Main fader? Amplifier power? Speaker cable?|
+|Loud hum or buzz|Mute channels one by one until it stops|
+|Wrong scene loaded|Mute main, reload the saved scene, check routing|
+|X32 frozen|Speakers off, restart the desk, use the emergency microphone and speaker|
+|Stream audio lost|Matrix 1–2 master, OBS mute, then switch to the backup input|
+|Stream dropped|Keep recording, switch to the hotspot, restart the stream|
+|Projector lost|Leader lines out the words|
+! Burning smell, smoke or shock: turn off at the mains, move people away and do not restart. Call for qualified help.
+=== maint | Maintenance and upgrade plan
+|When|Task|
+|Weekly|Charge batteries; wipe microphones; coil cables; log faults|
+|Monthly|Test every cable; clean fans and filters; check backups; test the backup audio path|
+|Quarterly|Restore from backup; wireless scan; projector filter; inspect stands and fixings|
+|Yearly|Electrical inspection by a competent person; firmware review; system measurement; inventory|
+## Upgrade order
+1. Safety and speaker position.
+2. Acoustic treatment.
+3. Microphones, DI boxes and cables.
+4. In-ear monitoring to lower stage volume.
+5. Lighting for camera.
+6. Extra camera and capture.
+=== risks | Common challenges and answers
+|Challenge|Mitigation|
+|Excessive reverberation|Acoustic treatment and correct speaker placement|
+|Hollow livestream vocals|Dedicated broadcast mix, microphone placement and phase checks|
+|Noise bleeding into microphones|Lower stage volume, better microphone technique, gentle expansion|
+|Overprocessed vocals|Learn corrective EQ before introducing effects|
+|Streaming computer overload|Hardware encoding; separate presentation computer|
+|Poor wireless connectivity|Dedicated wired production network|
+|Limited X32 processing|Use external processing only where it is needed|
+|Too little practical experience|Weekly rehearsals, multitrack recordings, virtual soundchecks|
+=== resources | Free learning resources
+Search for these by name. They are free unless noted.
+|Resource|Learn|
+|Behringer official YouTube|X32 operation|
+|Drew Brashler|Advanced X32 mixing and routing|
+|Alan Hamilton Audio|Live sound engineering|
+|Audio University|Audio theory and practice|
+|Churchfront|Church AV and worship production|
+|MXU|Church mixing (some content is paid)|
+|OBS documentation|Broadcast production|
+|FreeShow documentation|Presentations|
+|Audinate|Dante networking certification|
+|Shure Audio Institute|Microphones and wireless|
+|Yamaha Sound Reinforcement Handbook|Reference book (not free)|

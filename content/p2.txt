@@ -1,0 +1,767 @@
+=== 5 | X32 navigation
+obj: Name each section of the console; Use layers, SELECT, SOLO and MUTE confidently; Read every meter; Find any setting in under ten seconds
+intro: A console is an instrument, and fluent operation comes from structured practice. This lecture explains how the X32 is organised internally, so that its controls appear logical, and gives you a pre-service routine and a set of drills. The aim is that your attention stays on the platform and not on the desk.
+## What is on the desk
+The full-size X32 has 32 microphone preamps, 16 XLR outputs, 6 auxiliary inputs and outputs, two AES50 ports, a card slot, and 25 motorised faders. It processes 32 input channels, 8 aux channels, 8 stereo effects returns, 16 mix buses, 6 matrices, the main stereo bus and a mono/centre bus.
+@fig x32
+|Section|What it is for|
+|Channel strip (top left)|Preamp, gate, dynamics, EQ and sends for the *selected* channel|
+|Main display|Detailed pages; tabs run along the top, six knobs below|
+|Input faders (left bank of 16)|Channels, aux inputs, effects returns, bus masters by layer|
+|Group faders (right bank of 8)|DCAs, bus masters, matrices and main centre by layer|
+|Main fader|Main left/right|
+|Monitor and talkback|Headphone level, talkback microphone|
+|Assign section|Custom buttons and knobs you define|
+|Mute groups|Six master mutes|
+> Compact, Producer and Rack models have fewer physical controls but the same processing engine. Your scenes and these lessons still apply.
+## The three buttons that matter
+**SELECT** chooses which channel the channel strip and display act on. It does not change the sound. Most beginner accidents are changes made to the wrong selected channel, so read the channel name on the display before you turn anything.
+**SOLO** sends a channel to your headphones and the solo meter. In normal use the congregation does not hear it. Solo can be **PFL** (pre-fader listen, ignores the fader) or **AFL** (after-fader listen, includes fader and pan). Use PFL for checking an input before you bring it up.
+**MUTE** lights when the channel is *off*. A lit red mute means silence.
+## Layers
+Sixteen faders cannot show everything at once, so buttons beside each bank change what the faders control. Moving to another layer changes nothing in the mix.
+|Left bank layer|Shows|
+|Inputs 1–16|Channels 1–16|
+|Inputs 17–32|Channels 17–32|
+|Aux in / USB / FX returns|Aux 1–8 and effects returns|
+|Bus masters|Mix bus 1–16 masters|
+> Make it a rule to return to Inputs 1–16 and DCA 1–8 whenever you finish a task. In an emergency your hands will know where things are.
+## Colour and scribble strips
+Each channel's small display can hold a name, icon and colour. Agree a code and keep it for ever:
+|Colour|Use|
+|Red|Drums and percussion|
+|Yellow|Bass and guitars|
+|Green|Keys|
+|Cyan|Lead vocals|
+|Blue|Backing vocals and choir|
+|White|Speech|
+|Magenta|Effects returns|
+This app uses the same idea: each phase of the course has its own strip colour.
+## View buttons and pages
+Press the small **VIEW** button beside any section to jump the main display to that section's page. View beside the EQ opens the EQ page; view beside the preamp opens its config page. It is much faster than hunting through menus.
+The display buttons are HOME, METERS, ROUTING, SETUP, LIBRARY, EFFECTS, MUTE GRP and UTILITY, with SCENES and MONITOR reached beside their own sections. Exact tab names move slightly between firmware versions.
+## Reading meters
+- **Input meter**: level after the preamp. Set gain here.
+- **Gate and dynamics gain reduction**: how much is being turned down right now.
+- **Main meter**: aim for averages around −18 dBFS with peaks no higher than −6.
+- **METERS page**: every channel, bus and output at once. Look here first when hunting a missing signal.
+- **RTA**: a live spectrum, which can be overlaid on the EQ page.
+## The channel's internal path
+Each of the 32 input channels passes through the same blocks. Knowing the order explains most "why did that change?" questions.
+|Block|What it does|Affects|
+|Source|Selects which input feeds the channel|Everything|
+|Preamp or trim|Analogue gain at the socket, or digital trim for remote sources|Everything|
+|Polarity and low cut|Inverts, removes lows|Everything after|
+|Gate|Reduces level below threshold|EQ, dynamics, sends|
+|Insert|External or internal effect (position selectable)|What follows|
+|EQ|Four fully parametric bands|What follows|
+|Dynamics|Compressor or expander (before or after EQ)|What follows|
+|Fader, mute, pan|Level to the main mix|Main and post-fader sends|
+|Bus sends|Taps at the chosen points|Buses|
+Two facts follow. A gate that is set wrongly affects the monitors and the stream as well as FOH. And the *preamp belongs to the socket*, not to the channel: if two channels share one socket, a gain change on one changes both.
+> **Double patching** uses this well. Send the pastor's socket to channel 17 for FOH and channel 27 for broadcast. Each has its own EQ and compression, with one shared gain.
+## Monitoring and solo configuration
+Open the MONITOR page once and set it deliberately.
+|Option|Recommended|Reason|
+|Solo mode for channels|PFL for soundcheck; AFL in the mix|PFL checks quality; AFL checks balance|
+|Solo mode for buses|AFL|Hear what the musician hears|
+|Exclusive solo|On while learning|Pressing a new solo cancels the old|
+|Dim|−15 to −20 dB|Lets you talk without removing headphones|
+|Monitor source|Main LR when nothing is soloed|You always hear something meaningful|
+Protect your hearing. Start each headphone session low, and set the level by speech and not by music.
+## Talkback
+The desk has a talkback input with its own preamp and two destinations, A and B. Assign **A** to the musicians' buses and **B** to a wider set, such as the lobby or all wedges. Set the buttons to *momentary*, so that talkback cannot be left open. Test it before every rehearsal. Clear, calm communication shortens a soundcheck more than any technical trick.
+## Designing the surface for the job
+Decide what your hands need in each situation.
+|Situation|Left bank|Right bank|
+|Soundcheck|Inputs 1–16, then 17–32|DCA 1–8|
+|Monitor mixing|Sends on Fader for one bus|Bus masters 1–8|
+|Worship|Lead vocals and critical inputs|DCA 1–8|
+|Sermon|Speech channels|DCA 1–8|
+Order the channels to support this. Group by function, keep lead vocals and speech together, and leave a few spare channels in each group. Consider placing speech microphones in channels 1–8 if you intend to use automix.
+**Assignable controls.** The assign section offers three banks of custom buttons and rotary controls. A useful starting set is: tap tempo, mute effects, mute all but speech, talkback to in-ears, reverb decay, and jump to the RTA page.
+## The five-minute pre-flight
+1. **Clock and sample rate**: 48 kHz, correct source, no sync errors.
+2. **Scene**: correct name, loaded, nothing left in solo.
+3. **Sends on Fader**: off.
+4. **Mutes**: main muted until ready; mute groups as expected.
+5. **METERS page**: signal on all expected inputs during line check.
+6. **Outputs**: noise or music reaching each speaker, wedge and in-ear.
+7. **Broadcast**: matrix level moving in OBS.
+8. **Layers**: back to Inputs 1–16 and DCAs.
+Aviation and surgery use checklists because skilled people forget routine steps under pressure. Sound is no different.
+## Structured drills
+Practise with a stopwatch and the outputs muted. Repeat weekly until the target is reached.
+|Drill|Target|
+|Find, select and name any channel|5 s|
+|Apply a 100 Hz low cut to channels 1–8|40 s|
+|Set a vocal compressor from flat|45 s|
+|Raise one voice in one in-ear mix|8 s|
+|Find the source of a −20 dBFS signal using METERS|10 s|
+|Return the desk to the home layout|3 s|
+## Guided laboratory: from cold start to first sound
+**Aim.** To bring up one microphone correctly on an unfamiliar desk in under three minutes. Allow one hour, repeating until it is smooth.
+1. Power up in order, with the main muted. Load the template scene.
+2. Press the layer for channel 1. SELECT channel 1 and *read the display aloud*.
+3. On the HOME page, confirm the source. Enable phantom power only if the microphone needs it.
+4. Press SOLO in PFL mode. Ask for normal speech and raise the gain until the average is about −18 dBFS.
+5. Engage the low cut at 100 Hz, and confirm that EQ and dynamics are flat or off.
+6. Set the channel fader to −10 dB, unmute the channel, then unmute the main and raise it slowly.
+7. Name and colour the channel. Clear the solo.
+8. Save the scene under a new name.
+Now repeat for an electric keyboard into a DI, and for a stereo laptop using two linked channels. Ask a colleague to call out random tasks: "gate on 7", "bus 4 on faders", "main meter". *Expected:* after five sessions, each task takes a few seconds and your eyes return to the platform between actions.
+## Views worth memorising
+|Section|Press VIEW to see|You will use it for|
+|Preamp|Gain, phantom, low cut|Every soundcheck|
+|Gate and dynamics|Threshold graph, timing|Drums, voices|
+|EQ|Curve with real-time analyser|Tone and feedback|
+|Bus sends|Tap point and all 16 sends|Monitors and broadcast|
+|Main bus|Pan, stereo and mono assignment|Checking that buses stay out of the PA|
+|Monitor|Solo behaviour, headphone source|Once a year, and after a visitor|
+Exact page layouts change slightly between firmware versions. Learn the *section*, and use VIEW to find the page.
+## Questions engineers ask
+**Why does nothing happen when I turn an encoder?** Usually SELECT is on another channel, or the desk is showing a page where that encoder has another function. Read the screen first.
+**Why did all my faders jump?** A layer changed, or Sends on Fader is active. Motorised faders always show the current layer. The mix itself has not altered.
+**Can two people operate at once?** Yes. One can use the surface and another X32-Edit or a tablet. Agree who controls gain.
+**Should I turn the console off with the power switch?** Save first. Lower or switch off the amplifiers and powered speakers, then use the console's own shutdown or lock procedure as the manual describes, and finally the switch. This avoids pops and lost settings.
+**How do I recover from getting lost?** Clear solo, turn off Sends on Fader, choose the first input layer, SELECT channel 1 and press HOME. Practise this as one movement.
+## Case study: the wrong channel
+In a carol service, a volunteer lowered 3 kHz "on the narrator". The narrator did not change, but the choir went dull. For three carols nobody could say why.
+**Analysis.** SELECT was still on channel 13, the choir, after a level check. The operator read the *fader* they were touching and not the *selected channel*.
+**Solution.** The team adopted a spoken habit: "Select. Read. Turn." They read the name on the display before turning any encoder. They also enabled the option for solo and select to work together during soundcheck, and coloured the choir and speech differently.
+## Professional practice
+Leave the desk as you would like to find it. At the end of each session, return to the home layout, clear solo and Sends on Fader, lower the headphones, and save. Write a two-line handover for the next operator: what changed, and what still needs attention. When you are a guest at another church, ask before altering preferences, photograph the main pages first, and restore them before you leave. Courtesy at a shared console is part of technical competence.
+## Key points
+- The preamp belongs to the socket; processing belongs to the channel.
+- SELECT chooses the target of your controls. Read the display before turning.
+- PFL judges quality; AFL judges balance.
+- Return to a home layout after every task.
+- A written pre-flight prevents more failures than talent does.
+## Short-answer questions
+SQ: One microphone feeds two channels. What is shared and what is independent?
+SA: The socket's preamp gain and phantom power are shared. Digital trim, low cut, gate, EQ, dynamics, sends and fader are independent for each channel.
+SQ: When is PFL misleading?
+SA: PFL ignores the fader and pan, so it says nothing about balance in the mix. A channel can sound perfect in PFL and yet be far too low, or panned wrongly, in the main mix.
+SQ: Why should talkback buttons be momentary?
+SA: A latched talkback microphone can be left open, sending the engineer's conversation to the musicians or raising the risk of feedback.
+## Further reading
+- Behringer, *X32 Digital Mixer User Manual* (current firmware version).
+- Drew Brashler, X32 video course: console overview.
+## Practical
+[] With the desk disconnected from the amplifiers, find these in under ten seconds each: channel 12 EQ, bus 4 master, matrix 2, FX return 1, talkback settings.
+[] Name, colour and assign icons to all your channels.
+[] PFL each channel through headphones while someone taps or speaks.
+[] Set up two assignable buttons you will use weekly, such as talkback to wedges.
+## Common mistakes
+- Turning the EQ of the previous channel because you forgot to press SELECT.
+- Leaving a solo latched and wondering why headphones sound wrong. Use CLEAR SOLO.
+- Mixing on headphones and forgetting the congregation hears the room.
+## Quiz
+Q: What does pressing SELECT do to the sound?
+- Raises that channel by 3 dB
+- Mutes all others
+* Nothing; it chooses which channel the controls act on
+- Sends it to headphones
+= SELECT only points the controls. Check the name on screen before turning a knob.
+Q: You want to check a microphone in headphones while its fader is down. Which mode?
+* PFL
+- AFL
+- Mute
+- Sends on Fader
+= Pre-fader listen ignores the fader position.
+Q: A channel's MUTE button is lit red. What does that mean?
+- It is recording
+* The channel is off
+- It is clipping
+- It is selected
+= Lit means muted.
+Q: You change the fader layer. What happens to the mix?
+* Nothing
+- Channels off the layer are muted
+- All faders return to zero
+- The scene is saved
+= Layers only change which channels the physical faders show.
+Q: What is the quickest way to open the EQ page of the selected channel?
+- Setup, Global
+* The VIEW button beside the EQ section
+- Load a scene
+- Hold MUTE
+= Every section has a view button that opens its page.
+
+=== 6 | Input and output routing
+obj: Explain the difference between a socket and a channel; Patch local, AES50 and card sources; Route any signal to any output; Send a stereo mix to a computer
+intro: Routing causes more lost services than any other X32 topic, because one setting can move eight signals at once. This lecture treats routing as a design exercise. You will write the plan on paper, enter it, prove it with a test, and store it so that it can be recovered in seconds.
+## Sockets are not channels
+On an analogue desk, socket 5 feeds channel 5. On the X32 a socket and a channel are separate, and **routing** connects them. This is the idea that unlocks the desk.
+@fig routing
+Think in three stages:
+1. **Sources**: local inputs 1–32, AES50 A 1–48, AES50 B 1–48, card 1–32, aux in, talkback.
+2. **Processing**: channels, buses, matrices, main.
+3. **Destinations**: local XLR outputs, aux outputs, Ultranet (P16), AES50, card.
+## Input routing
+In ROUTING, the input page assigns sources to channels in **blocks of eight**. Channels 1–8 can take Local 1–8, AES50 A 1–8, Card 1–8 and so on.
+Within that, each channel's config page has its own **source** setting, so channel 9 can take the signal from input 3 if needed. Firmware 4 added **User In** and **User Out** pages, where you build a custom list slot by slot rather than in eights.
+> If a channel shows the wrong source, check the block first, then the channel's own source, then the User In list if a block uses it.
+## AES50 and stage boxes
+AES50 carries 48 channels each way, with control of remote preamps, over one cable to a stage box such as an S16 or S32.
+- Use **shielded** Cat5e or better, with metal etherCON-style connectors bonded to the shield at both ends. Static discharge on unshielded cable causes dropouts.
+- Maximum run is 100 m, point to point. It is **not Ethernet**, so never plug it into a network switch.
+- Do not confuse it with the **Ultranet** port, which feeds P16 personal mixers and is a different system on the same connector type.
+- The X32 is normally clock master and the stage box follows. Check the sync indicator is green.
+## Output routing
+The output page gives each of the 16 output slots a **signal** and a **tap point**.
+|Tap|Takes the signal|
+|Pre EQ|Before EQ|
+|Post EQ|After EQ, before the fader|
+|Pre fader|After processing, before the fader|
+|Post fader|After fader and mute|
+Speakers and wedges use **post fader**, so the master fader and mute work. A second page then maps output slots in blocks to physical XLRs.
+A sensible starting output list for your church:
+|Output|Signal|
+|1|Bus 1, singers' wedge|
+|2|Bus 2, keys wedge|
+|3–6|Buses 3–6, IEM feeds|
+|7–8|Matrix 1–2, broadcast analogue backup|
+|9|Matrix 5, subwoofer (if fed separately)|
+|10|Matrix 6, overflow room or lobby|
+|15–16|Main left and right|
+## Card routing and USB
+The expansion card (X-USB or X-LIVE) gives 32 channels each way over USB. The **Card Out** page decides what the computer receives, again in blocks of eight. By default it usually carries your raw inputs, which suits recording but not streaming.
+### Getting the broadcast mix into OBS
+OBS normally listens to the first two channels of an audio device. So the broadcast matrix must arrive on card outputs 1–2.
+1. Give two output slots the signals Matrix 1 and Matrix 2. Slots in the P16 output list are convenient if you do not use P16 mixers.
+2. Set the Card Out 1–8 block to that group of outputs, so that Matrix 1–2 appear on card 1–2. On firmware 4 you can do the same with User Out.
+3. In the computer, select the X-USB or X-LIVE device at 48 kHz.
+4. If OBS on Windows sees nothing, set the card to a 2-channel mode, or use the OBS ASIO plugin and choose the channels.
+> If you need 32-channel recording and the stream feed on one computer, use User Out to keep card 1–2 for the broadcast mix and give up two recording channels. A simpler option is to send aux outputs 1–2 to a small USB audio interface on the streaming computer.
+## Aux inputs
+Six TRS inputs take line-level sources: a presentation computer, a phone, a lobby feed. They arrive on aux channels with their own faders and EQ but no dynamics processing.
+## A mental model: three patch bays
+Picture three separate patch bays in series.
+1. **Input patch**: which physical source feeds each block of processing channels.
+2. **Output assignment**: which internal mix each logical output slot carries, and at which tap point.
+3. **Physical output patch**: which connector (XLR, AES50, card, Ultranet) carries each slot.
+Most confusion arises because a signal can be correct in one bay and wrong in the next. When a destination is silent, test the bays in order.
+@eq Physical input → input block → channel source → processing → bus → output slot → output block → connector
+## Worked example: a complete routing plan
+A church has an S16 stage box on AES50 A, with band microphones, and uses the desk's local inputs for wireless and playback.
+**Inputs**
+|Channels|Block|Contents|
+|1–8|AES50 A 1–8|Drums, percussion, bass|
+|9–16|AES50 A 9–16|Keys, guitar, vocals|
+|17–24|Local 17–24|Wireless, pulpit, congregation|
+|25–32|Card 25–32 or Local 25–32|DAW returns or spare|
+**Outputs**
+|Slot|Signal|Tap|Appears at|
+|1–6|Buses 1–6|Post fader|Stage box outputs 1–6|
+|7–8|Matrix 1–2|Post fader|Local XLR 7–8 (backup)|
+|15–16|Main L, R|Post fader|Local XLR 15–16|
+|P16 1–2|Matrix 1–2|Post fader|Card out 1–2, for OBS|
+**Card outputs**
+|Card channels|Block|Purpose|
+|1–8|P16 1–8|1–2 carry the stream mix|
+|9–16|AES50 A 9–16|Recording: keys and vocals|
+|17–24|Local 17–24|Recording: speech and congregation|
+|25–32|AES50 A 1–8|Recording: drums and bass|
+In this plan the DAW's track 25 is channel 1. Record that in the documentation, because the virtual soundcheck routing must reverse it exactly. A User Out list can produce a tidier order if your firmware has it.
+## Tap points in practice
+|Destination|Tap|Why|
+|PA, wedges, IEMs|Post fader|Master fader and mute must work|
+|Multitrack recording|Input (raw)|Keeps all options open|
+|Personal mixers (P16)|After EQ, before fader|Players hear shaped sound, not FOH moves|
+|Backup recording of FOH|Post fader|A true copy of the room mix|
+|Separate broadcast desk|Input (raw)|The second engineer starts fresh|
+## AES50 engineering notes
+AES50 uses the physical layer of 100 Mbit Ethernet but its own protocol, with a dedicated clock pair. That is why network switches do not work, and why it is demanding of cable.
+- Use screened cable (S/FTP or F/UTP) with metal-shell connectors, with the screen bonded **at both ends**.
+- Avoid joining cables. Every coupler adds a reflection and a weak point.
+- Use tactical (rugged, flexible) cable on platforms, and never coil it tightly.
+- Keep a second cable run beside the first, already tested. A stage box failure takes 16 or 32 channels with it.
+- For fixed installation, route it away from mains and lighting dimmer cables.
+- Daisy-chained stage boxes take successive blocks: the first uses 1–16 and the second 17–32. Set each box's mode switches accordingly.
+## Clocking
+All connected digital devices must agree on the instant of each sample. Choose one master.
+|System|Master|Followers|
+|X32 and stage boxes|X32, internal 48 kHz|Stage boxes via AES50|
+|Two consoles sharing AES50|FOH console|Second console synchronises to AES50|
+|X32 with Dante card|Follow the card's guidance; one master only|Others|
+|USB to computer|X32|The computer's driver|
+Signs of a fault are regular ticks, a slow fade into distortion, or a red sync indicator.
+## Proving the patch: the commissioning test
+1. Mute all outputs. Load the scene.
+2. Inject a tone at each socket in turn, or tap each microphone. Confirm the correct channel and name.
+3. Send pink noise at −30 dBFS to each output. Confirm the correct speaker.
+4. Send a tone hard left to the broadcast bus. Confirm OBS shows left only.
+5. Record 10 seconds in the DAW. Confirm track order.
+6. Save the scene and a **routing preset**, and export both.
+7. Sign and date the patch sheet.
+## Guided laboratory: build, break and repair a patch
+**Aim.** To become confident that any routing fault can be found. Work in pairs, with amplifiers off, for 90 minutes.
+1. Save the present scene and export it. This is your way back.
+2. Engineer A builds the worked example above from a blank scene, using the written plan only.
+3. Engineer B tests it with a tone at three sockets, one output and the USB feed.
+4. A leaves the room. B changes *one* setting: an input block, a channel source, an output slot, an output tap or a card block.
+5. A returns, observes the symptom and finds the change by working through the three patches in order.
+6. Exchange roles. Do five rounds each and record the time taken.
+|Change made by B|Symptom A should notice|
+|Input block 9–16 set to Local 1–8|Eight channels carry the wrong sources|
+|One channel's source changed|One channel wrong, neighbours correct|
+|Output slot 15 given bus 1|Left speaker plays a monitor mix|
+|Output tap set to pre-fader|Main fader no longer changes the speaker|
+|Card block changed|Desk is correct, but OBS is silent or wrong|
+*Expected:* the first round takes several minutes, and the fifth takes under one.
+## Questions engineers ask
+**Can I mix local and stage box inputs?** Yes, in blocks of eight for each group of channels. For finer control, use the User In or per-channel source features of your firmware.
+**Do I lose the local sockets when the stage box is used?** No. They are still there and can feed other blocks or the card.
+**Why does gain act on the wrong microphone?** Gain controls the preamp at the source assigned to that channel. If the block is wrong, you are adjusting a different socket.
+**How long can an AES50 cable be?** Behringer states up to 100 m for suitable cable. Sharp bends, joints and poor screening reduce that greatly, so test your own cable at your own length.
+**Should routing be changed on Sunday?** Only to cure a fault, and only by loading a tested preset.
+## Case study: everything one block out
+After a youth event, Sunday's kick drum appeared on the lead vocal channel, and the vocal on the bass. The team re-plugged the stage box for twenty minutes.
+**Analysis.** All the errors were exactly eight channels apart. A pattern like that is never caused by cables. The event's scene had set channels 9–16 to AES50 A 1–8.
+**Solution.** Loading the routing preset repaired it in five seconds. The team then set scene safe on routing and gave the youth team a scene built from the same patch.
+## Professional practice
+Treat the patch sheet as a controlled document. Give it a version number and date, keep one copy at the desk and another at the stage box, and destroy old copies. When a visiting band sends its input list, map it to *your* existing sockets, instead of rebuilding your routing around theirs. Most guests are happy as long as every source arrives and is labelled.
+## Key points
+- Think in three patches: input block, output slot, physical connector.
+- Errors in groups of eight come from routing; single errors come from cables or a channel's source.
+- Choose the tap point for the destination's purpose.
+- One clock master, 48 kHz, screened AES50 cable, no network switches.
+- Document, test, save a routing preset, and protect it.
+## Short-answer questions
+SQ: A signal appears on the main meters but not at the speakers. Which two of the three patches should you check?
+SA: The output assignment (does slot 15–16 carry Main L/R, post fader?) and the physical output patch (does that block feed the connectors in use?). Inputs are proved good by the main meter.
+SQ: Why is recording taken from the input tap rather than post fader?
+SA: It keeps the unprocessed sound, so every later decision is reversible, and it allows a virtual soundcheck through the same channel processing.
+SQ: What evidence distinguishes a clock fault from a faulty microphone cable?
+SA: A clock fault affects all channels on that link, often at regular intervals. A cable fault affects one channel and usually changes when the cable is moved.
+## Further reading
+- Behringer, *X32 User Manual*: routing section, and the firmware release notes for User In/Out.
+- Behringer, *S16 Quick Start Guide*: connection modes and cable requirements.
+## Practical
+[] Write a patch sheet: socket, channel, source, microphone, phantom, stand.
+[] Patch local input 1 to channel 20 and prove it works. Then put it back.
+[] Build the output list above and check each output with pink noise at low level.
+[] Send Matrix 1–2 to card outputs 1–2 and see the meter move in OBS.
+[] Save the routing as a preset in the library.
+## Common mistakes
+- Changing routing during a service. A wrong block swaps eight channels at once.
+- Plugging AES50 into a network switch, or Ultranet into a stage box.
+- Repatching sockets when the fault was a loaded scene with different routing.
+## Quiz
+Q: On the X32, what connects socket 5 to channel 5?
+- A fixed internal wire
+* The routing configuration
+- The fader layer
+- The DCA
+= Any source can feed any channel, so check the routing when a signal turns up in the wrong place.
+Q: How are input sources assigned on the main routing page?
+- One at a time only
+- In pairs
+* In blocks of eight
+- In blocks of thirty-two
+= Use the channel source setting or User In when you need finer control.
+Q: Which is true of AES50?
+- It passes through any network switch
+* It is point to point over shielded cable, up to 100 m
+- It carries only two channels
+- It is the same as Ultranet
+= It shares a connector with Ethernet but is not Ethernet.
+Q: OBS hears channel 1's kick drum instead of the broadcast mix. Why?
+- OBS needs a restart
+* Card Out 1–8 is still sending raw inputs
+- The matrix is in stereo
+- The sample rate is 48 kHz
+= Card outputs 1–2 must carry Matrix 1–2.
+Q: Which tap should feed a wedge from a bus?
+* Post fader
+- Pre EQ
+- Input
+- Pre fader
+= Post-fader output means the bus master fader and mute control the wedge.
+
+=== 7 | Mix buses and matrices
+obj: Choose pre-fader or post-fader sends correctly; Use Sends on Fader; Tell subgroups, DCAs and mute groups apart; Build the broadcast matrix
+intro: One console must serve the congregation, six musicians and an online audience at the same time. Buses make this possible. This lecture explains the arithmetic of summing, compares ways of building the broadcast mix, and prepares you to design a bus structure rather than copy one.
+## A bus is a second mixer
+A **bus** collects signals from many channels and carries them to one place. The main left/right bus feeds the congregation. Each of the 16 mix buses is another independent mix built from the same inputs.
+## Pre-fader and post-fader
+@fig prepost
+|Send type|Follows the channel fader?|Use for|
+|Pre-fader|No|Wedges, IEMs, an independent broadcast mix|
+|Post-fader|Yes|Reverb, delay, subwoofer sends|
+If a wedge is post-fader, each FOH move changes what the singer hears. If a reverb is pre-fader, pulling the vocal down leaves a ghostly reverb behind.
+On the X32 the send tap is set for **pairs** of buses. Set it once for each pair and save the scene.
+> "Pre-fader" can be taken before or after EQ and dynamics. For IEMs, taking the send after EQ is usually pleasant. Avoid heavy channel compression before a wedge, because it lowers the gain before feedback.
+## Sends on Fader
+Press **SENDS ON FADER**, then select a bus. The faders now show each channel's level *to that bus*. This is the fastest way to build a monitor mix.
+1. Select bus 1 (the singers' wedge).
+2. Press SENDS ON FADER. The channel faders jump to their bus 1 levels.
+3. Build the mix.
+4. Press it again to return to the main mix.
+! Always check the Sends on Fader light before moving a fader in a service. Many engineers have "turned up the vocal" and found they were in the drummer's ears.
+## Your bus plan
+|Bus|Assignment|Tap|
+|1|Singers' wedge|Pre|
+|2|Keyboardist's wedge|Pre|
+|3|Keyboardist IEM|Pre|
+|4|Bassist IEM|Pre|
+|5|Drummer IEM|Pre|
+|6|Lead singer IEM|Pre|
+|7–8|Broadcast stereo mix, linked|Pre|
+|9–10|Vocal subgroup, linked|Subgroup|
+|11–12|Instrument subgroup, linked|Subgroup|
+|13|Lead vocal reverb|Post|
+|14|Backing vocal reverb|Post|
+|15|Vocal delay|Post|
+|16|Drum reverb|Post|
+## Subgroup, DCA or mute group?
+|Tool|Audio passes through it?|What it gives you|
+|Subgroup (bus)|Yes|One compressor, EQ and insert across many channels|
+|DCA|No|One fader that remotely controls many channel levels|
+|Mute group|No|One button that mutes many channels|
+**To use a subgroup**: assign the channels to the bus as a subgroup, assign the *bus* to Main LR, and remove the *channels* from Main LR. If both paths are open, the signal is doubled.
+**To use a DCA**: hold the DCA's SELECT button and press SELECT on each channel to include. Moving the DCA changes the post-fader level of its members. Pre-fader sends do not follow it, so wedges stay steady.
+|DCA|Members|
+|1|Drums|
+|2|Bass guitar|
+|3|Keyboards|
+|4|Guitars|
+|5|Lead vocals|
+|6|Backing vocals|
+|7|Preaching microphones|
+|8|Effects returns|
+> With this layout you can run most of a service on eight faders. Keep DCA 7 under your finger during the sermon.
+## Matrices
+A **matrix** is a mix of *mixes*. Its sources are the main bus and the mix buses, not input channels. Use one whenever a destination needs its own level, EQ, delay or limiter.
+|Matrix|Assignment|
+|1–2|Stereo broadcast to OBS, fed from buses 7–8|
+|3–4|Stereo FOH processing, if required|
+|5|Subwoofer feed, if required|
+|6|Overflow room or lobby|
+### An important limit
+On the X32 a mix bus can feed the main bus and matrices, but **not another mix bus**. So the vocal subgroup on buses 9–10 cannot feed broadcast buses 7–8. The broadcast mix is built from individual channels and effects returns, plus its own processing on the bus and matrix. Do not expect subgroup compression to reach the stream unless you deliberately add buses 9–12 to the matrix.
+Test on your own desk whether muting a channel also silences its pre-fader sends. Behaviour depends on tap point and preferences, and you want to know before a Sunday.
+## Summing and bus headroom
+Every channel sent to a bus adds energy. For unrelated sources of equal level, the total rises by:
+@eq Rise = 10 × log₁₀(number of sources)
+|Sources at −18 dBFS|Bus level|
+|1|−18 dBFS|
+|4|−12 dBFS|
+|10|−8 dBFS|
+|20|−5 dBFS|
+|32|−3 dBFS|
+In a real mix, most sources are well below the vocal, so the rise is smaller. The table explains why main levels creep up as the band builds, and why starting with a loud kick drum leaves no room. The X32 processes internally at 40-bit floating point, so a bus rarely clips *inside*. The converter at the output does clip, and so do limiters and compressors driven too hard. Watch the output level.
+## DCA arithmetic
+A DCA adds its decibel value to each member's fader.
+### Worked example
+A backing vocal's fader is at −8 dB. It belongs to DCA 6, set to −5 dB, and to DCA 5, set to 0 dB.
+1. Effective post-fader level: −8 + (−5) + 0 = **−13 dB**.
+2. A post-fader reverb send falls by the same 5 dB, so the wet/dry balance is kept.
+3. A pre-fader wedge send does not change.
+A *subgroup* master at −5 dB would lower the dry vocals by 5 dB, but channel sends to reverb would *not* follow. The vocals would sound wetter. This is the main reason to use DCAs for level and subgroups for processing.
+## Choosing the send tap
+|Tap|Contains|Best for|
+|After low cut|Raw signal without rumble|Recording splits, experienced IEM users|
+|Before EQ|After gate|Wedges, if FOH EQ is extreme|
+|After EQ|With tone shaping|IEMs|
+|Pre fader|EQ and dynamics|IEMs, broadcast|
+|Post fader|All, and follows the fader|Effects, linked broadcast|
+|Subgroup|Follows fader and pan as an assignment|Subgroups|
+The more processing the tap includes, the better it sounds alone, and the more your FOH changes disturb it. Decide which matters.
+## Four broadcast architectures compared
+|Method|Independence|Effort|Suits|
+|A. Main LR to matrix|None|Lowest|Emergency, speech only|
+|B. Subgroups and main to matrix, plus room microphones|Partial: balance between groups|Low|One operator|
+|C. Dedicated pre-fader stereo bus|High|Medium|Your plan, with a second operator or careful setup|
+|D. Second console or DAW from raw inputs|Complete|Highest|A dedicated broadcast team|
+**Method B in detail.** Vocals (9–10), instruments (11–12), speech and effects each reach the matrix with their own level. Subgroup processing is included and FOH rides carry through. It gives good results with one person, and is an excellent fallback scene for your church when only one operator is on duty.
+**Method C with a post-fader variation.** Speech channels are sent post-fader and music pre-fader. The operator's rides on the pastor then reach the stream, while musical balance stays independent.
+### Mix-minus
+A **mix-minus** is a mix containing everything except one source. If a remote guest speaks over a video call, their return feed must exclude their own voice, or they hear an echo. Build it on a spare bus: all channels up, and the guest's channel off.
+## Subwoofers on their own feed
+Sending only selected sources to the subwoofers is known as an **aux-fed** or bus-fed sub. Kick, bass, keys and tracks go to the sub bus; voices, choir and speech do not. Advantages: cleaner low end, less stage rumble and more gain before feedback. Drawbacks: the balance between sub and main now depends on faders, and an extra bus is used. Send post-fader, so the sub follows the mix. In your plan, a matrix fed from the instrument subgroup (11–12) gives much of the benefit without using another bus.
+## Designing a bus plan: the method
+1. List every *destination*: PA, each musician, stream, recording, lobby, effects, sub.
+2. Mark each mono or stereo.
+3. Mark pre or post.
+4. Count. If over 16, combine similar monitors, move destinations to matrices or P16, or drop stereo where it adds least.
+5. Order them in odd-even pairs, because linking and send taps work in pairs.
+6. Write it down, build it, test it, and label the desk.
+## Guided laboratory: one band, three mixes
+**Aim.** To hear why each audience needs its own mix. Use a recorded multitrack or a rehearsal. Allow 90 minutes.
+1. Balance the band and vocal in the main speakers.
+2. On bus 1, build a wedge mix for the singer. On buses 7–8, build a broadcast mix on headphones.
+3. Record 60 seconds of Main LR and of buses 7–8 at the same time.
+4. Lower the lead vocal by 10 dB on the *main* fader and record again.
+5. Compare. *Expected:* the vocal falls in the main recording and does not change in the pre-fader broadcast mix.
+6. Set the lead vocal's send to post-fader and repeat. *Expected:* both now fall.
+7. Lower DCA 6 by 10 dB. Note which mixes change.
+8. Fill in a table with rows for channel mute, channel fader, DCA and mute group, and columns for PA, wedge, stream and effects. This table, tested on *your* desk, is the best reference you will ever have.
+> Channel mute and pre-fader sends deserve particular care. Consoles and preference settings differ, so establish by test whether a muted channel is still heard in a pre-fader bus.
+## Questions engineers ask
+**Should the band go through a subgroup and also directly to Main LR?** No. Choose one. Both together add 6 dB, and any processing delay difference causes comb filtering.
+**Is 16 buses really enough?** For most churches, yes. Priority goes to broadcast, then effects, then monitors. Drummers and keyboardists can often share a mix or use personal mixers.
+**Why not use a matrix for monitors?** A matrix receives only mixes, not single channels, so the musician could not ask for "more of me".
+**What is the mono bus (M/C) for?** It can feed a centre speaker or subwoofers with its own level for each channel, which saves a mix bus.
+**When should faders in Sends on Fader be moved during worship?** Only for one bus at a time, after confirming that bus's name on the screen. Then leave the mode at once. A good habit is to say its name aloud.
+**How do I explain a DCA to a new volunteer?** "It is a remote control for several faders. No sound passes through it."
+## Case study: the wet preacher
+A church built method C. In worship the stream was excellent, but in the sermon the pastor sounded as if in a cave.
+**Analysis.** The engineer pulled down the effects *DCA*. That lowered the effects returns in Main LR. However, the returns were sent *pre-fader* to buses 7–8, so the stream still received full reverb from the spill in the open vocal microphones.
+**Solution.** Mute at the *source*: a mute group now mutes the vocal channels and the effects sends together. Effects returns are sent to buses 7–8 post-fader, so that DCA 8 controls both.
+## Professional practice
+Write the reason for each bus on the plan as well as its name. "Bus 5: drums and bass, wedge, pre-fader, because the drummer cannot hear bass" helps the next person decide whether it is still needed. Review the plan every six months, because musicians change and unused buses remain behind.
+## Key points
+- Summing raises level. Leave headroom before the full band enters.
+- Use DCAs for level, subgroups for shared processing, and mute groups for safety.
+- Decide the tap by asking which FOH changes the listener should hear.
+- X32 buses feed Main and matrices, not other buses.
+- Keep a simpler broadcast scene ready for days with one operator.
+## Short-answer questions
+SQ: Lowering a vocal subgroup by 6 dB makes the singers sound more distant. Why?
+SA: The channels' post-fader reverb sends have not changed, so the dry sound falls while the reverb stays the same. A DCA lowers both together.
+SQ: What is a mix-minus, and when is it needed?
+SA: A mix containing every source except one. It is needed for remote contributors, or for anyone who would otherwise hear their own delayed voice.
+SQ: Why are send taps planned in odd-even pairs?
+SA: On the X32, the tap setting applies to a pair of buses, and stereo linking also joins odd and even neighbours.
+## Further reading
+- Drew Brashler, articles and videos on X32 output taps and broadcast mixes.
+- Behringer, *X32 User Manual*: bus configuration and matrix sections.
+## Practical
+[] Set up the full bus plan and name each bus.
+[] Build a wedge mix using Sends on Fader, then move the FOH faders and prove the wedge does not change.
+[] Create the vocal subgroup and check the vocals are not reaching Main LR twice.
+[] Assign all eight DCAs and three mute groups: band, vocals, speech.
+[] Mute one channel and note exactly which wedges, IEMs and broadcast feeds go silent.
+## Common mistakes
+- Leaving Sends on Fader active.
+- Channels sent to both a subgroup and Main LR.
+- Reverb sends set pre-fader.
+- Forgetting to send the effects returns to the broadcast buses, leaving the stream dry.
+## Quiz
+Q: Which send should feed a singer's wedge?
+* Pre-fader
+- Post-fader
+- After the DCA
+- From the main bus
+= Pre-fader keeps the wedge steady while you mix FOH.
+Q: You need one compressor across all backing vocals. What do you use?
+- A DCA
+- A mute group
+* A subgroup
+- A fader layer
+= Audio passes through a subgroup, so it can be processed. A DCA only controls level remotely.
+Q: What can feed an X32 matrix?
+- Individual input channels
+* The main bus and the mix buses
+- Only effects returns
+- Only the card
+= A matrix is a mix of mixes.
+Q: Vocals become louder and slightly hollow after you create a subgroup. What did you forget?
+- To link the buses
+* To remove the channels from Main LR
+- To enable phantom
+- To save the scene
+= The channels are arriving both directly and through the bus.
+Q: Why is vocal reverb sent post-fader?
+- It uses less processing
+- It stops feedback completely
+* So the reverb falls when the vocal is pulled down
+- So it reaches the wedges
+= The wet and dry balance stays constant.
+
+=== 8 | Console management
+obj: Save and recall scenes safely; Use snippets, cues and presets; Protect settings with recall safes; Back up and restore the whole desk
+intro: Digital consoles let you return to a perfect mix in one second, or destroy it just as quickly. This lecture treats show files as professional documents, with structure, version control, protection and a tested recovery plan.
+## What a scene stores
+A **scene** is a snapshot of nearly the whole desk: gains, EQ, faders, routing, effects, names. The X32 stores 100 internally.
+Loading a scene changes everything at once, so an old scene can overwrite this morning's gains or a changed routing. Treat scene loading like reversing a car: look first.
+|Item|Stores|Use for|
+|Scene|Nearly the whole console|The starting point for a service type|
+|Snippet|Only the parameters you choose|"Mute band, open pulpit", changing lyrics backing level|
+|Cue|A numbered list that calls scenes and snippets|A planned running order|
+|Channel preset|One channel's processing|Pastor's headset EQ, a singer's settings|
+|Effects preset|One effect's settings|Your worship plate reverb|
+|Routing preset|Routing only|Quick recovery of the patch|
+## A sensible scene set
+1. **00 SAFE START**: all muted, gains set, routing correct.
+2. **01 Worship**
+3. **02 Preaching**
+4. **03 Prayer**
+5. **04 Special event**
+Name with dates when you revise: "Worship 2026-03". Never overwrite the only good copy.
+> For most volunteers it is safer to load one scene before soundcheck and move between worship and preaching with **mute groups**, DCAs or snippets than to load full scenes during a service.
+## Recall safes
+**Scene safe** protects chosen items from being changed when a scene loads. Good candidates:
+- Preamp gains, once soundcheck is complete.
+- Routing.
+- The pastor's channel.
+- Main left/right level.
+- Broadcast buses and matrices.
+Test safes with the amplifiers off: load a very different scene and check the protected items stayed put.
+## X32-Edit
+Behringer's free **X32-Edit** runs on Windows, macOS and Linux and shows the whole desk on a computer. You can:
+- Build a scene at home with no console connected, then load it later.
+- Mix from a laptop in the seats, or give the broadcast engineer their own screen.
+- Save complete files to disk with sensible names.
+When you connect, it asks which way to synchronise.
+! Choosing **PC to mixer** overwrites the live console. If the desk holds this morning's work, choose **mixer to PC**. Save on the desk first.
+Tablets can use X32-Mix or Mixing Station. Give musicians the X32-Q app, which limits each person to their own monitor mix.
+## Backups
+Keep three copies in two places, one of them outside the building.
+1. Save the scene internally.
+2. On the scene page's utility options, export the whole **show** to a USB stick. Export the scene as well.
+3. Copy the files to a cloud folder with the date and a short note of what changed.
+4. Once a quarter, **restore from the backup** to prove it works. An untested backup is a hope, not a backup.
+Power the desk down using the **LOCK/shutdown** option in Setup before switching off, so that the latest state is saved.
+## Firmware
+Check the version in Setup. Update only midweek, after a full backup, with time to test. Re-check routing afterwards. Never update on a Saturday night.
+## The hierarchy of stored data
+|Level|Contains|Typical life|
+|Show|Scenes, snippets, cues and preferences together|Years|
+|Scene|A complete mix state|A season|
+|Snippet|Selected parameters|Permanent tool|
+|Channel preset|Processing for one channel|Per person or microphone|
+|Effects and routing presets|One effect or the patch|Permanent|
+Think of a scene as a *photograph* and a snippet as an *instruction*. A photograph restores the past in full, including things you wanted to keep changed. An instruction changes one thing and leaves all the rest.
+## Building a template scene
+A template removes repeated work and enforces standards.
+1. Initialise the console, then set clock, sample rate and preferences.
+2. Enter routing. Save the routing preset.
+3. Name, colour and order the channels.
+4. Set conservative processing: low cuts on, compressors in with high thresholds, all gates open.
+5. Configure buses, DCAs, mute groups, matrices and effects.
+6. Put limiters on in-ear buses and outputs.
+7. Set all faders down, and mute.
+8. Save as "00 TEMPLATE" and set it to be safe from overwriting by team agreement.
+Every new event starts as a copy of this. When you improve the template, note the change and date.
+## Recall scope and safes in depth
+Two controls decide what a recall changes. **Scope** decides which types of parameter are recalled; **safes** protect named channels, buses or blocks from recall altogether.
+|Situation|Protect|
+|Moving between songs after soundcheck|Preamps, EQ of main vocal, routing, monitor buses|
+|Guest speaker enters mid-service|Everything but the speech channel|
+|Broadcast engineer working separately|Buses 7–8, matrices 1–2, card routing|
+|Loading an older scene for reference|Routing, outputs, main level|
+**Test the safe, never assume it.** With amplifiers off, load the most different scene you have and check each protected item.
+### Worked example: a safe transition from worship to sermon
+Three designs, from riskiest to safest:
+1. *Load the scene "Preaching".* Everything not protected jumps, including monitor levels.
+2. *Load a snippet* holding only mutes for DCAs 1–6 and the pulpit channel. Nothing else changes.
+3. *Press mute group 1 (band and effects) and raise DCA 7.* Nothing is loaded.
+Choose option 3 for new volunteers and option 2 when many small changes are needed. Option 1 is for moments when the platform changes completely.
+## Version control and naming
+Use a fixed pattern: `YYYY-MM-DD_Event_Version_Initials`, such as `2026-03-15_SundayAM_v2_AB`. Dates written this way sort correctly.
+Keep a change log with four columns: date, who, what changed, why. For example: "2026-03-15, AB: raised bus 6 limiter threshold by 2 dB, singer reported dulling." Two months later, that line may save an hour.
+## Offline preparation with X32-Edit
+- Open the last good show file and save it under a new name.
+- Enter the new input list, names and colours.
+- Copy channel presets to regular singers.
+- Set up effects tempo for the song list.
+- Prepare snippets for the running order.
+- Save to USB and to the cloud.
+An hour of preparation at home commonly saves 20 minutes on site, when musicians are waiting.
+## Disaster recovery plan
+|Failure|Recovery|Target time|
+|Scene changed by accident|Reload the last saved scene|15 s|
+|Settings corrupted|Import the show from USB|2 min|
+|Console fails to start|Emergency mixer and one microphone|3 min|
+|Console destroyed or stolen|Hired X32 or M32, import from the cloud|Same day|
+X32 family show and scene files can be used across models with care, since channel processing is shared, but outputs and surface layout differ. Check routing after loading on another model.
+> Save constantly in soundcheck: after gains, after monitors, and after the full run. Use successive names so that you can go back.
+## Security and access
+Lock the console when it is unattended. Restrict the production Wi-Fi password to operators. Remove remote access from former volunteers' devices by changing that password at least once a year. Limit musicians to personal monitor apps.
+## Guided laboratory: prove your recovery plan
+**Aim.** To show that the church's sound can be restored from nothing. Choose a weekday evening, with amplifiers off, and allow 90 minutes.
+1. Export the complete show and the current scene to a USB drive. Copy both to a laptop, and look at the date and file size.
+2. Photograph the routing pages and the patch sheet.
+3. Initialise the console, or load an empty scene if you are not yet comfortable with initialising.
+4. Start a stopwatch. Import the show, load the scene and check clock, routing, names, buses, DCAs and mutes.
+5. Turn on the amplifiers at low level. Test one microphone, one wedge, the main speakers and the broadcast feed.
+6. Stop the watch and record the time. *Expected:* under ten minutes at the first attempt and under three with practice.
+7. Write down everything that did *not* come back. Preferences, network address and user settings are the usual omissions. Add them to the written procedure.
+Repeat every quarter, with a different volunteer each time. The person who built the system should watch in silence.
+## Designing the scene list
+Keep the list short and in service order. A practical set for one church:
+|No.|Name|Purpose|
+|00|TEMPLATE|Never used live|
+|01|SUNDAY START|Loaded once, before soundcheck|
+|02|SUNDAY SAVED|Saved after soundcheck, reloaded only in emergency|
+|03|SPEECH ONLY|Weddings, funerals and meetings|
+|04|ONE OPERATOR|Simplified broadcast from subgroups|
+|05|YOUTH|Separate names and processing, same patch|
+|09|EMERGENCY|One microphone, main speakers, no effects|
+Beyond ten entries, people begin to load the wrong one. Archive old scenes on a computer and remove them from the desk.
+## Questions engineers ask
+**Should every song have its own scene?** Rarely in worship. Songs are repeated, extended and changed. A snippet for tempo and effects gives most of the benefit without the risk.
+**How often should I update firmware?** Once or twice a year, after reading the release notes, with a full backup and at least a week before an important event. Never on a Saturday.
+**Does loading a scene interrupt the sound?** Many changes are silent, but routing, effects types and links can click or drop out. Test, and load while muted or during applause.
+**Is the USB drive on the desk a backup?** Not by itself. Theft, fire or a spilled drink would take the console and the drive together. Keep one copy elsewhere.
+**May visitors save scenes?** Give them a named slot, and safe the routing. Reload your own saved scene afterwards and check it.
+## Case study: the Easter overwrite
+On Easter Saturday, the team built a scene over five hours. On Sunday, a volunteer connected X32-Edit to check something and chose "PC to mixer". The previous November's settings replaced the whole desk 25 minutes before the service.
+**Analysis.** There was one internal copy, saved early on Saturday and not since. X32-Edit had an old file open. Nobody had written down the direction of synchronisation.
+**Solution on the day.** The Saturday scene was reloaded and most channels were rebuilt during worship practice. **Afterwards**, the team introduced three rules: save and export at every break; open X32-Edit only by "mixer to PC"; and one named person controls loading on service days.
+## Professional practice
+Give one person ownership of the show file. Others may propose changes, but the owner merges them into the template once a month, exports the result and announces it. Without an owner, five versions soon exist and nobody knows which is right.
+Before any special event, freeze the file: after the final rehearsal, no changes except to correct faults. Print the scene name and version on the running order, so that anyone can load the right one. Afterwards, archive the event's file with its patch sheet and a few lines about what worked. When the same event returns next year, you will begin with a finished desk and not with a memory.
+When you leave a role, hand over the files, passwords and explanations in a meeting, not in a message. Load the scene together, and let your successor save the first version under their own initials.
+Keep a printed copy of the load procedure beside the desk. Under pressure, people read more reliably than they remember, and a visiting engineer can then recover the system without telephoning anyone.
+## Key points
+- Scenes are photographs; snippets are instructions.
+- Start each event from a maintained template.
+- Protect monitors, routing and broadcast with tested safes.
+- Name files by date and keep a change log.
+- Keep three copies in two places, and rehearse the restore.
+## Short-answer questions
+SQ: Give two reasons for preferring a mute group to a scene change between worship and sermon.
+SA: It changes only mute states, so gains, monitors and broadcast stay as set. It is also instantly reversible with one press and easy to teach.
+SQ: Distinguish recall scope from recall safe.
+SA: Scope selects which kinds of parameter are recalled in general. A safe excludes particular channels, buses or blocks from any recall.
+SQ: Why must a backup be restored as a test?
+SA: Only a restore shows that the file is complete, readable, current and compatible with the firmware, and that someone knows the procedure.
+## Further reading
+- Behringer, *X32 User Manual*: scenes, snippets and cues.
+- Behringer, *X32-Edit* release notes.
+- Atul Gawande, *The Checklist Manifesto*, on why checklists work.
+## Practical
+[] Initialise the desk (after a backup) and build the worship scene from scratch.
+[] Create a snippet that mutes the band and opens the pulpit microphone.
+[] Set recall safes on gains and routing and prove they work.
+[] Export the show to USB, copy it to the cloud, then restore it.
+[] Save channel presets for each regular singer and speaker.
+## Common mistakes
+- Loading last month's scene after soundcheck.
+- Keeping the only copy on the desk.
+- Synchronising X32-Edit in the wrong direction.
+## Quiz
+Q: You only want to mute the band and open the pulpit microphone. What is the best tool?
+- A full scene
+* A snippet
+- A firmware update
+- A routing preset
+= A snippet changes only the parameters you chose.
+Q: The desk is set up perfectly and you connect X32-Edit. Which direction do you sync?
+* Mixer to PC
+- PC to mixer
+- Either
+- Neither; reset first
+= PC to mixer would overwrite the live desk with whatever the software holds.
+Q: What does scene safe do?
+- Makes a backup
+- Locks the screen
+* Stops chosen settings changing when a scene loads
+- Limits the volume
+= Use it for gains, routing and the broadcast path.
+Q: When should you update firmware?
+- An hour before the service
+- During rehearsal
+* Midweek, after a full backup and with time to test
+- Never
+= Updates can reset or change settings, so allow time for testing.
+Q: What proves that a backup is good?
+- The file is large
+- It is on USB
+* You have restored from it successfully
+- It has today's date
+= Test the restore every quarter.

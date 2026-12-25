@@ -1,0 +1,740 @@
+=== 21 | Video fundamentals
+obj: Set exposure, shutter and white balance manually; Match frame rate to your region and system; Frame people well; Position cameras for a small church
+intro: A sound engineer in a church is often asked to run cameras too. The principles are closely parallel: control what enters the sensor, set levels correctly, keep noise low, and match sources to one another. This lecture gives you the working knowledge of a camera operator and shader.
+## Resolution and frame rate
+|Name|Pixels|Use|
+|720p|1280 × 720|Weak upload|
+|1080p|1920 × 1080|Standard for your stream|
+|4K UHD|3840 × 2160|Recording and cropping|
+**Frame rate** is the number of pictures per second. Use the same rate on *every* camera, converter, switcher and OBS. In 50 Hz mains countries use 25 or 50; in 60 Hz countries use 30 or 60. Interlaced formats (the "i" in 1080i) need deinterlacing, so choose progressive ("p").
+## Exposure: three controls
+@fig exposure
+|Control|More light by|Side effect|
+|Aperture (f-number)|Opening it (lower number)|Less depth of field|
+|Shutter speed|Slowing it|More motion blur|
+|ISO or gain|Raising it|More noise|
+For natural motion use a shutter of about **double the frame rate**: 1/50 at 25 fps, 1/60 at 30 fps. Then leave it. Open the aperture next, and raise gain last.
+**Set exposure manually.** On automatic, each change on a projector screen makes the face brighter or darker. Expose for the **face**, not the screen. Use zebra or a histogram if your camera has them; light skin commonly sits around 60–70% and darker skin around 40–55%. Protect detail in the brightest areas of every face and check on a real screen.
+## White balance
+Light has a colour, measured in kelvin. Tungsten is about 3,200 K, daylight about 5,600 K. Set white balance manually on a white card under the *stage* lighting, using the same value on every camera. Mixed daylight and warm lamps cannot be fully corrected; close the blinds or match the lamps.
+## Focus
+Autofocus may hunt when people walk or raise hands. For a fixed wide shot, focus manually and lock it. For the preacher camera, use face-tracking autofocus if reliable, or a smaller aperture for more depth.
+## Framing
+- Put the eyes about one third down from the top.
+- Leave a little headroom, and more space in the direction the person faces.
+- Medium shot (waist up) for preaching; it shows hands.
+- Do not cut at joints: neck, elbows, knees.
+- Keep the lens near eye level. High balcony angles look distant.
+- Leave the lower quarter clear when a lower third is due.
+## Camera positions
+|Camera|Position|Role|
+|1|Centre rear, on a solid stand or wall mount|Preacher medium shot; always safe|
+|2|Side, 30–45°|Worship leader, reactions|
+|3|Wide, fixed|Whole platform; the safety shot|
+If you can afford only one more thing, buy light before a camera. A modest camera with good light beats an expensive one in the dark.
+> Stay on one side of an imaginary line between speaker and congregation, so that people always face a consistent direction between shots.
+## People and consent
+Tell the congregation that filming takes place, offer seats out of shot, and follow your safeguarding policy, especially with children.
+## Light, exposure and stops
+Photographers measure light in **stops**. One stop is a doubling or halving. Each of the three exposure controls can be expressed this way.
+|Control|One stop brighter|Side effect|
+|Aperture|f/4 to f/2.8|Shallower depth of field|
+|Shutter|1/100 to 1/50 s|More motion blur|
+|ISO or gain|+6 dB of gain|More noise|
+The f-number sequence is 1.4, 2, 2.8, 4, 5.6, 8, 11. Each step to the right halves the light, because the f-number is the focal length divided by the opening's diameter, and area depends on the square.
+### Worked example: a dark platform
+The picture is two stops too dark at f/4, 1/50 s, 0 dB gain.
+1. The lens opens to f/2.8: one stop gained.
+2. The shutter should stay at 1/50 s for natural motion.
+3. One stop remains. Add 6 dB of gain, or double the light on the face.
+4. A further LED fixture at the same distance costs little and leaves the noise untouched. **More light is the best camera upgrade.**
+## Shutter speed, frame rate and flicker
+The **180-degree rule** sets the shutter to about twice the frame rate: 1/50 s at 25 fps and 1/60 s at 30 fps. This gives natural movement. LED lights and projectors flicker at rates related to the mains or to their dimming. In countries with 50 Hz mains, 25 or 50 fps with 1/50 or 1/100 s usually removes banding. With 60 Hz mains, use 30 fps and 1/60. If banding persists, use the camera's fine shutter control ("clear scan" or "synchro") while watching the light on screen.
+## White balance and colour
+Colour temperature is measured in kelvin. Candlelight is about 1,900 K, tungsten 3,200 K, daylight 5,600 K, and a cloudy sky 6,500–7,500 K.
+1. Light the platform with *one* colour temperature. Mixed sources cannot be corrected.
+2. Hold a white or grey card where the speaker stands.
+3. Set manual white balance on every camera from the same card.
+4. Compare the cameras side by side on one screen. Adjust all to match the *worst* one.
+5. Lock it. Automatic white balance drifts whenever the slides change.
+LED lights also have a colour rendering score. A **CRI or TLCI above 90** gives healthy skin tones. Dark skin loses detail easily in weak light, so expose for faces, use a large soft source, and avoid bright white backgrounds that make the camera close down.
+## Judging exposure with instruments
+|Tool|What it shows|Use|
+|Histogram|Distribution of brightness|Avoid piling up at either end|
+|Zebra|Stripes above a set level|Set to 95–100% for highlights; 70% for lighter skin|
+|Waveform|Level across the picture|Match cameras; typically lighter skin 60–70%, darker skin 35–55%|
+|Vectorscope|Hue and saturation|Check skin tones and white balance|
+A waveform is to video what a level meter is to sound. Skin varies widely, so these values are a guide to *consistency between cameras* and not a rule for people.
+## Lenses and depth of field
+The **focal length** controls the angle of view. **Depth of field**, the zone in sharp focus, becomes shallower with a wider aperture, a longer focal length, a shorter distance and a larger sensor. For preachers who move, f/4–5.6 gives a forgiving zone. Focus by zooming fully in on the eyes, setting focus, and zooming out.
+**Zoom range.** From the back of a 14 m hall, a waist-up shot needs a long lens: a frame 1.2 m wide at 14 m on a camera with a 5.4 mm wide sensor needs 5.4 × 14,000 ÷ 1,200 = 63 mm. Many cameras described as "20× zoom" reach this; a phone does not. *Digital* zoom only enlarges pixels.
+## Framing and movement
+- **Rule of thirds**: place eyes on the upper third line.
+- **Headroom**: a little space above the head, less in close shots.
+- **Looking room**: leave space on the side the person faces.
+- **Horizon**: keep it level. Check before each service.
+- **Backgrounds**: avoid drum hardware or exit signs growing out of heads.
+|Shot|Frame|Conveys|
+|Wide|Whole platform|Place, community|
+|Medium|Waist up|Conversation, preaching|
+|Close|Head and shoulders|Emotion, emphasis|
+|Detail|Hands on the talking drum, keys|Rhythm and interest|
+Move slowly, start and end with a still frame, and never zoom merely because you can. Change shot *for a reason*: a new idea, a new singer, a new section.
+## A three-camera plan for 120 seats
+|Camera|Position|Task|
+|1|Rear centre, high|Locked wide. Never fails|
+|2|Rear or side aisle, long lens|Preacher and lead vocal|
+|3|Front side, low|Band, choir, congregation from behind|
+Stay on one side of an imaginary line across the platform, so the preacher always faces the same way (the **180-degree line**). Keep cameras away from the aisle and avoid blocking anyone's view.
+## Guided laboratory: matching two cameras
+**Aim.** To set exposure, colour and focus by method. **Equipment:** two cameras, one monitor, a grey or white card, a volunteer. Allow 90 minutes.
+1. Light the preaching area as for a service. Turn off automatic exposure, gain, white balance and focus on both cameras.
+2. Set frame rate, then shutter, using the mains frequency of your country.
+3. Set aperture to about f/4 and gain to 0 dB. Read the brightness of the face. Add light if you can; otherwise open the lens, and use gain last.
+4. Balance both cameras to the card held at the preaching position.
+5. View both pictures side by side on the *same* monitor. Compare skin, then white, then black. Adjust the better camera to match the poorer.
+6. Zoom fully in on the eyes, focus, and zoom out. Ask the volunteer to step forward and back 1 m. Note when focus is lost, since that is your depth of field.
+7. Display a bright blue slide and then a white one behind them. *Expected with manual settings:* the face does not change. Repeat in automatic, and watch it shift.
+8. Write all settings on a card and attach it to the tripod.
+## A camera operator's checklist
+|Before the service|During the service|
+|Tripod level and locked, cables strain-relieved|Move only when off air, or slowly on purpose|
+|Lens clean|Hold each shot until released|
+|Manual exposure, balance and focus|Refocus after each large change of distance|
+|Battery and mains checked|Listen for the director's camera number|
+|Correct frame rate and format|Avoid children and people in prayer|
+|Test shot seen at the desk|Offer a useful shot when idle|
+## Questions engineers ask
+**Is a phone good enough?** For a wide shot in good light, yes. Lock its exposure and focus, keep it on power, and disable calls. For close shots from the back of the hall, you need optical zoom.
+**Do we need 4K?** Not for a 1080p stream. A 4K camera can, however, supply two framings from one position by cropping.
+**PTZ or operated cameras?** Remotely controlled cameras save people and hide well. An operated camera follows movement more naturally. Many churches combine one operated camera with two fixed or PTZ cameras.
+**Why does the picture look noisy on a stream but clean on the monitor?** The encoder spends its data on noise. More light and less gain improve a stream twice over: the picture is cleaner, and it compresses better.
+**How should we film people of very different skin tones together?** Light evenly and softly, expose so that highlights on the lightest face are safe, and add light to the darkest. Check detail in both on the waveform.
+## Case study: the blue pastor
+The pastor's skin looked blue on one camera and orange on the other. Editing could not match them.
+**Analysis.** Daylight from a side window reached camera 3's side of his face, while warm stage lights lit the other. Both cameras were in automatic white balance and changed each time a blue slide appeared.
+**Solution.** A blackout blind went on the window, the front lights were changed to 5,000 K, and both cameras were set manually from a single grey card. The cost was a blind and twenty minutes of work.
+## Professional practice
+Brief camera operators before every service about people who must not be filmed, and mark those seats on the plan. Keep movements quiet, wear dark clothing, and never stand between a worshipper and the platform for the sake of a better shot.
+## Key points
+- Fix light first, then aperture, then gain.
+- Set shutter by frame rate and mains frequency.
+- One colour temperature, manual balance and matching cameras.
+- Expose for faces and check with a waveform.
+- Every shot and every move needs a reason.
+## Short-answer questions
+SQ: Moving from f/2.8 to f/5.6 changes exposure by how many stops, and how much gain would compensate?
+SA: Two stops darker. Two stops equal 12 dB of gain, or four times the light.
+SQ: Why does automatic white balance cause trouble in church?
+SA: The camera reacts to coloured slides and lights by shifting all colours, so skin tones drift during a shot and cameras no longer match.
+SQ: Why might a shutter of 1/500 s look unpleasant for a dancing choir?
+SA: Each frame is too sharp, with no natural motion blur, so movement looks jerky. It also loses over three stops of light compared with 1/50 s.
+## Further reading
+- Blain Brown, *Cinematography: Theory and Practice*.
+- Camera manufacturers' free guides to exposure, waveform and white balance.
+## Practical
+[] Set all cameras to the same frame rate, shutter and white balance. Photograph the settings.
+[] Film a volunteer at the pulpit on automatic and on manual exposure while slides change.
+[] Match two cameras on a face, using a split screen in OBS.
+[] Mark tripod positions with tape.
+## Common mistakes
+- One camera at 30 fps and another at 25, giving juddering movement.
+- Automatic white balance drifting from warm to blue.
+- Digital zoom instead of moving the camera.
+## Quiz
+Q: At 25 fps, what shutter speed gives natural movement?
+- 1/25
+* 1/50
+- 1/500
+- 1/1000
+= Roughly double the frame rate. It also avoids flicker under 50 Hz mains lighting.
+Q: Why turn off automatic exposure?
+- It uses more battery
+* Changes on the screen or lighting would make faces brighten and darken
+- It lowers resolution
+- It breaks autofocus
+= Manual exposure keeps the face constant.
+Q: Which adjustment should come last when a shot is dark?
+- Adding light
+- Opening the aperture
+* Raising gain
+- Checking for a filter on the lens
+= Gain adds noise.
+Q: Where should the eyes sit in a typical shot?
+- In the centre
+* About one third from the top
+- At the very top
+- In the lower third
+= This gives natural headroom.
+Q: What gives the greatest improvement to a dim church picture?
+* Better front light
+- A higher bitrate
+- 60 fps
+- A longer lens
+= Every camera needs light to produce a clean picture.
+
+=== 22 | Video distribution
+obj: Choose HDMI, SDI or NDI for each run; Select capture cards, splitters and converters; Plan a switcher; Avoid HDCP and EDID problems
+intro: A picture has to reach projectors, lobby televisions, the platform and the stream, each some distance away and each with its own expectations. This lecture explains the main video standards, the arithmetic of bandwidth and distance, and a design that will not surprise you on Sunday.
+## The connections
+|Connection|Practical length|Strengths|Limits|
+|HDMI|About 5–10 m passive|Everywhere, cheap|No lock, short, copy protection|
+|HDMI over Cat6 (HDBaseT)|Up to 70–100 m|Long projector runs|Needs matched sender and receiver|
+|Active optical HDMI|Up to 100 m|Long and light|One direction only; fragile bends|
+|3G-SDI|About 100 m on good coax|Locks, robust, no HDCP|Fewer consumer devices|
+|NDI|The size of your network|One cable for video, audio and control|Needs a good network; adds delay|
+|USB webcam|About 3–5 m|Simple|Short, lower quality|
+For cameras more than 10 m from the computer, SDI or NDI saves you trouble.
+## Devices and what they do
+- **Capture card**: turns HDMI or SDI into something a computer can see. Match the card's input to your cameras' format.
+- **Splitter / distribution amplifier**: one input, several identical outputs.
+- **Switcher**: several inputs, one chosen output. A proper *production* switcher synchronises sources and cuts cleanly; a cheap HDMI selector goes black for seconds.
+- **Matrix switcher**: any input to any output.
+- **Converter**: changes HDMI to SDI and so on.
+- **Scaler**: changes resolution or frame rate.
+@fig video
+## NDI
+NDI sends video over an ordinary gigabit network.
+|Type|Bandwidth for 1080p|Notes|
+|Full NDI|About 100–150 Mbps per stream|Low delay; wired only|
+|NDI HX versions|About 8–60 Mbps|More compression, more delay|
+OBS does not receive NDI on its own; add the free **DistroAV** plugin (previously obs-ndi) and the NDI runtime. Use wired gigabit switches and never rely on Wi-Fi for a main camera.
+## Switch in hardware or in OBS?
+|Hardware switcher|OBS switching|
+|Survives a computer crash|No extra cost|
+|Feeds the projector and stream|Unlimited scenes and graphics|
+|Light load on the computer|Needs one capture input per camera|
+A common small-church path: two or three cameras into an entry-level switcher, then its USB output into OBS for graphics and streaming.
+## Two problems to recognise
+**HDCP** is copy protection. A black picture from a media player, phone or some laptops through a capture card often means that HDCP is active. Use sources that let you turn it off, and content you have the right to show.
+**EDID** is the message a display sends to say which formats it supports. If a laptop picks a strange resolution through a splitter, its EDID is confused. Set the resolution manually, power on displays before sources, or use an EDID emulator.
+## Cable discipline
+- Label both ends with the same number.
+- Do not bend coax or optical cable tightly.
+- Leave a service loop and strain relief at each device.
+- Keep one tested spare of each type and length.
+- Keep video and audio cables away from mains cables; cross at 90°.
+## What a video signal contains
+A digital video signal is defined by **resolution**, **frame rate**, **scan type** (progressive or interlaced), **bit depth** and **colour sampling**. Equipment must agree on all of them.
+@eq Data rate ≈ width × height × frame rate × bits per pixel
+### Worked example: 1080p30
+1. 1,920 × 1,080 = 2.07 million pixels.
+2. × 30 = 62.2 million pixels per second.
+3. × 20 bits (10-bit, 4:2:2) = 1.24 Gbps of picture.
+4. With blanking and audio, this travels on **HD-SDI at 1.485 Gbps**.
+5. 1080p60 doubles that, needing **3G-SDI at 2.97 Gbps**.
+A stream at 6 Mbps is therefore about 200 times smaller than the original. Compression explains why fast movement and confetti look poor online.
+## Comparing the options
+|Standard|Cable|Practical distance at 1080p|Latency|Notes|
+|HDMI|HDMI, passive|Up to about 10 m|None|Connectors do not lock; copy protection|
+|HDMI over fibre|Active optical|30–100 m|None|One direction only; fragile bends|
+|HDBaseT|Cat6A, dedicated|Up to 70–100 m by class|Microseconds|Not a network, despite the plug|
+|SDI|75 Ω coax with BNC|HD: up to about 100 m; 3G: about 70 m|None|Locks, robust, simple|
+|NDI|Gigabit network|Any network distance|About 1 frame or more|100–150 Mbps per 1080p stream|
+|NDI HX|Network|Any|Several frames|8–20 Mbps; more delay|
+Distances depend on cable grade and on the equipment's receivers. Use the manufacturer's figures for a purchase.
+**HDCP** is copy protection carried over HDMI. A Blu-ray player or some streaming devices may refuse to pass through a capture device. This is by design. Use content for which you hold rights, from a source that does not require it.
+## EDID: the hidden conversation
+When an HDMI source is connected, it reads **EDID** data from the display and chooses a format. If a splitter or switcher reports something strange, the laptop picks an unexpected resolution, and the camera mixer shows nothing.
+- Set a **fixed EDID** of 1080p on switchers and converters.
+- Start equipment in order: displays, then switchers, then sources.
+- Carry an EDID emulator for awkward visiting laptops.
+- Fix the laptop's external display at 1920 × 1080 at 60 Hz (or your house rate).
+Choose one **house format**, such as 1080p30 or 1080p25, and set every camera, switcher and computer to it. Converters in the chain add delay and faults.
+## Switchers, splitters, matrices and scalers
+|Device|Function|
+|Splitter (distribution amplifier)|One source to several displays|
+|Selector|Several sources to one display|
+|Matrix|Any source to any display|
+|Scaler|Changes resolution to suit the display|
+|Vision mixer|Clean cuts, fades and keys between synchronised sources|
+|Capture card|Converts HDMI or SDI for a computer|
+A splitter cannot give two displays *different* pictures. That needs a matrix, or separate computer outputs.
+## A design for the course's church
+1. **Presentation computer** has three outputs: operator screen, congregation (projector and lobby), and stage display.
+2. **Congregation output** goes through a splitter: one leg by HDBaseT to the projector 18 m away, and one by SDI to the lobby.
+3. **Slides to OBS** by NDI over the wired network, with a capture card as reserve.
+4. **Cameras** by SDI to a small vision mixer or capture card.
+5. **Program output** from OBS to the lobby as an alternative source, through a selector.
+6. **Labels** on both ends of every cable, and a drawing on the wall.
+**Choosing the projector and screen.** Text height should be at least 1/25 of the screen height for normal reading. As a rule, the furthest viewer should be no more than 6 screen heights away for text. For a furthest row at 14 m: 14 ÷ 6 = 2.3 m of image height, about 4.1 m wide at 16:9. If the wall allows only 1.7 m of height, use larger text, or add a second screen.
+**Brightness.**
+@eq Screen illumination in foot-candles = lumens ÷ screen area in square feet
+A 4.1 × 2.3 m screen has 9.4 m², or 101 square feet. With 6,000 lumens the result is about 59, usable in a moderately lit hall. With 3,000 it is about 30, which looks washed out unless the lights are lowered.
+## Latency across the hall
+Projectors take 30–100 ms and NDI adds 30–100 ms. If the projector shows a live camera, viewers in the hall see lips move late, compared with the sound they hear directly. Live camera images on a screen (IMAG) should be under about 80 ms in total, so use SDI and avoid scalers. For lyrics, 100 ms does not matter.
+## Guided laboratory: map and test the video system
+**Aim.** To document your video system and find its weak points. Allow two hours, outside service times.
+1. Walk each cable from end to end. Draw every source, converter, splitter and display, with cable type and length.
+2. Label both ends with the same number.
+3. Write the format at each point: resolution, frame rate and connection. *Expected:* at least one device is running at a different rate from the others.
+4. Set everything to the house format, one device at a time, from displays back to sources.
+5. Turn everything off and on in the documented order. Repeat in the wrong order, and note what fails to appear.
+6. Connect an unfamiliar laptop at the platform input. Time how long it takes to show a picture.
+7. Replace the longest cable with the spare. Does the spare work at its full length and format?
+8. Photograph the rack, and store the drawing with the audio documents.
+**Interpretation.** The points where a format changes are where delay and failures concentrate. Each conversion that can be removed makes the system faster and more dependable.
+## Fault table
+|Symptom|Likely cause|First action|
+|No picture anywhere|Source, first cable or switcher input|Connect the source directly to a display|
+|One display black|Its cable, input selection or power|Swap with a working display|
+|Sparkles or brief black flashes|Cable too long or poor|Shorter cable, lower format|
+|Picture cropped at the edges|Overscan|Change the display to "just scan" or 1:1|
+|Colours pink or green|Colour format mismatch or loose plug|Reseat, fix the output format|
+|Picture on the projector, not in capture|Copy protection or unsupported format|Change source or format|
+|Slide text blurred|Scaling|Match the output to the display's native resolution|
+## Questions engineers ask
+**Are expensive HDMI cables better?** For short runs, any cable certified for the format works. For long runs, choose an active, fibre or HDBaseT solution rather than a dearer passive cable.
+**Can I use my existing network cable for HDBaseT?** If it is a direct run of good quality with no switch or patch panel in between, probably. Test at the full format before relying on it.
+**Is NDI over Wi-Fi possible?** For testing, yes. In a service, no.
+**Projector or LED wall?** Projectors cost less for a given size and need dimmer light. LED walls are bright and clear, but need more budget, structure and power, and can cause patterns on camera.
+**Why does sound come from the lobby television late?** The television processes picture and sound together. Use its game or low-delay mode, or feed the lobby speakers from the console.
+## Case study: "No signal" at a wedding
+A guest's laptop would not appear on the projector, though it worked on a small monitor. Twelve minutes passed as cables were exchanged.
+**Analysis.** The laptop had negotiated 4K at 60 Hz through the splitter. The signal needed four times the data rate, and the 15 m passive HDMI cable could not carry it. The small monitor was on a 2 m cable.
+**Solution.** The display was set to 1080p, and the picture appeared at once. Afterwards the team fitted a fixed EDID at the input plate, replaced the long HDMI with HDBaseT, and placed a card on the lectern: "Set your display to 1080p."
+## Professional practice
+Welcome presenters early, and connect their computer at least 30 minutes before the event. Ask them to show their first slide, one video and one page with small text. Offer to run the presentation from the church's own computer, and keep a copy as a backup, with their permission. Carry adapters for USB-C, HDMI, Mini DisplayPort and VGA in a labelled box, attached with a cord. Visitors will remember how calmly you treated them longer than they remember the picture quality.
+## Key points
+- Agree one house format and force it everywhere.
+- Match the transport to the distance: HDMI short, SDI or HDBaseT long, NDI flexible.
+- EDID and data rate explain most "no signal" faults.
+- Calculate screen size and brightness before buying a projector.
+- Label both ends and post the drawing.
+## Short-answer questions
+SQ: Why can HDBaseT equipment not be connected through a network switch?
+SA: It uses the same type of cable and plug, but its signal is not Ethernet. It needs a direct, dedicated run between transmitter and receiver.
+SQ: A 1080p picture passes over a 15 m HDMI cable but 4K does not. Explain.
+SA: 4K carries four times as many pixels, so the data rate is much higher. The cable's losses at those frequencies are too great, although they are acceptable at 1080p.
+SQ: What image height suits a hall whose last row is 18 m from the screen?
+SA: 18 ÷ 6 = 3 m, for text. Otherwise use larger text or additional screens further back.
+## Further reading
+- NDI documentation: network requirements and bandwidth.
+- HDBaseT Alliance: cable recommendations.
+- SMPTE introductory materials on SDI.
+## Practical
+[] Draw the complete video path: cameras, converters, switcher, OBS, projector.
+[] Measure every run and choose the connection for each.
+[] Label both ends of every video cable.
+[] Unplug each camera in turn and learn what the operator sees.
+## Common mistakes
+- A 20 m passive HDMI cable that "usually works".
+- An optical HDMI cable fitted the wrong way round.
+- A consumer HDMI selector used as a live switcher.
+## Quiz
+Q: A camera is 40 m from the desk. Which cable is the most reliable choice?
+- Passive HDMI
+* SDI
+- USB
+- RCA
+= SDI runs about 100 m with locking connectors.
+Q: What does OBS need in order to receive NDI?
+- Nothing
+* The DistroAV plugin and NDI runtime
+- A second graphics card
+- An ASIO driver
+= OBS has no built-in NDI input.
+Q: A laptop's picture is black through the capture card but fine on a monitor. What is a likely cause?
+- Phantom power
+* HDCP copy protection
+- The wrong sample rate
+- A long shutter
+= Capture cards refuse protected signals.
+Q: What does a splitter do?
+- Chooses one of several inputs
+* Copies one input to several outputs
+- Converts HDMI to NDI
+- Adds graphics
+= A switcher chooses; a splitter copies.
+Q: Why is a cheap HDMI selector poor for live switching?
+* It loses the picture for a moment on every change
+- It lowers the audio level
+- It needs phantom power
+- It only works at 4K
+= It does not synchronise sources, so the display re-locks each time.
+
+=== 23 | Church presentation systems
+obj: Build lyrics, scripture and notices in FreeShow; Create separate outputs for projector, stage and stream; Design readable slides; Configure the projector
+intro: The words on the screen are the congregation's hymn book, Bible and notice board. When they are late, wrong or unreadable, participation falls immediately. This lecture covers design, preparation, operation and integration, using FreeShow as the example. The principles apply equally to ProPresenter, OpenLP and EasyWorship.
+## Why presentation software
+Slides in an office program cannot send one design to the projector, another to the stream and a third to the stage. **FreeShow** is free, open source and made for this. **OpenLP** is a solid simpler alternative.
+## Core ideas in FreeShow
+- A **show** is one item: a song, a reading, a set of notices.
+- A **project** is the running order for a service.
+- A **template** and **theme** set the look, separate from the words.
+- An **output** is a destination. Each can have its own style.
+Menu names can change between versions, so use the built-in help and the documentation for exact steps.
+## Three outputs from one click
+@fig freeshow
+|Output|Style|Goes to|
+|Main|Large text, background|Projector|
+|Stage|Current line, next line, clock, notes|Confidence monitor|
+|Stream|Lower third, transparent background|OBS|
+### Getting lyrics to OBS
+1. In FreeShow create a second output with a lower-third style.
+2. Turn off its background, so it is transparent.
+3. Enable **NDI** for that output.
+4. In OBS add an NDI source (DistroAV plugin) and choose the FreeShow output.
+5. Place it above the camera in the Worship scene.
+If both programs run on one computer, watch the load. Two computers on wired Ethernet are more dependable.
+## Readable slides
+- Two to four lines per slide on the projector; one or two on the stream.
+- Break lines where singers breathe.
+- Sans-serif, bold enough, light text on a dark plain background, or the reverse.
+- Letter height of at least 1/30 of screen height; for a deep room, larger. Go and sit in the back row.
+- Keep a margin of 5–10% at each edge.
+- Avoid moving backgrounds behind long passages.
+- Include the song's copyright line and your licence number as your licence requires.
+> **Operator timing**: change the slide on the *last word or two* of the current line, not after it. The congregation needs to read ahead.
+## Scripture
+Load the Bible translations you are allowed to use. Agree the version with the preacher beforehand. Show the reference and version, and split long passages at natural breaks of thought.
+## Projector and screen
+|Item|Guidance|
+|Resolution|Match output to the projector's *native* resolution|
+|Brightness|For a 3 m wide screen with some lights on, about 5,000 lumens or more|
+|Screen bottom|At least 1.2 m above the floor, so seated people do not block it|
+|Position|Straight on; use the mount and lens shift before digital keystone|
+|Light|Keep stage light off the screen|
+|Displays|**Extend**, not duplicate|
+Set the computer never to sleep, turn off notifications and hide the taskbar on the output display.
+## Confidence monitors
+Put a TV at the back of the room or a screen low on the platform, showing the current and next lines, a clock and messages. Letters should be readable from the platform's furthest point. The preacher should never need to turn around.
+## Designing for legibility
+Readability depends on size, contrast, amount of text and time. A tasteful design that the back row cannot read has failed.
+|Element|Recommendation|Reason|
+|Typeface|Plain sans serif, medium or bold weight|Clear strokes at a distance|
+|Size|At least 1/20 to 1/25 of screen height|Legible from the last row|
+|Lines|2 to 4 per slide|One glance|
+|Words per line|Up to 7|No eye travel|
+|Contrast|White on dark, ratio of 7:1 or higher|Works in ambient light|
+|Case|Sentence case|Word shapes aid reading|
+|Margins|5–10% on each side|Projector overscan and heads|
+|Background|Still or slow, dark behind text|No distraction|
+### Worked example: checking text size
+The screen is 1.7 m high. The back row is 14 m away.
+1. A common guideline is 25 mm of letter height for each 7–8 m of distance as an absolute minimum, and double that for comfort.
+2. For comfort at 14 m, that is about 95 mm.
+3. 95 ÷ 1,700 = 5.6% of screen height, or about 60 pixels of *letter* height on a 1080-line slide.
+4. Font size is larger than letter height, so begin near 85–90 pixels.
+5. Walk to the back row and read it. The test overrules the calculation.
+**Accessibility.** About one man in twelve has a colour vision deficiency. Never rely on red against green. Give printed or large-text copies on request, and provide translations as two languages of *unequal* size, or on separate screens.
+## Breaking lyrics into slides
+Break at the end of a phrase and not where the box is full.
+*Poor:* "Amazing grace how sweet / the sound that saved a / wretch like me"
+*Good:* "Amazing grace! How sweet the sound / That saved a wretch like me"
+- Keep rhyming lines together.
+- Repeat a chorus as real slides in the running order, rather than jumping back.
+- Remove punctuation at the ends of lines, except question and exclamation marks.
+- Put title, authors and licence number on the first or last slide, as the licence requires.
+- Check spelling against an authoritative source. Diacritics matter in Yoruba, Igbo and other languages, because they change meaning. Choose a font that contains them, and test it.
+## Operating: timing is everything
+Singers need words *before* they sing them. Advance the slide on the **last word or two** of the current one, which is about 0.5–1 s early in a medium tempo. Take account of the projector's delay.
+1. Know the songs. Attend rehearsal, or listen to the set list.
+2. Watch the leader's body language. A lifted hand or a breath often signals a repeat.
+3. Keep a finger on the next key and use section shortcuts: V1, C, B.
+4. If lost, go to *blank* or to the chorus. A wrong verse is worse than none.
+5. Do not hurry to correct a small spelling error live.
+## Building a service in FreeShow
+1. Create a *project* named by date.
+2. Add shows in running order: countdown, welcome, songs, scriptures, sermon points, notices, closing.
+3. Apply the template for each output.
+4. Create outputs: **Main** (projector), **Stage** (platform display), **Stream** (transparent background, lower third).
+5. Turn on NDI for the Stream output if it goes to OBS over the network.
+6. Set the stage layout: current slide large, next slide small, clock, timer.
+7. Run through *every slide* once.
+8. Export a backup, and copy it with media to a USB drive.
+### Styles for each output
+|Output|Text|Background|
+|Projector|Full, 2–4 lines|Dark still or slow motion|
+|Stage|Largest possible, with chords if wanted|Black|
+|Stream|1–2 lines in the lower third|Transparent|
+In OBS, add the NDI source from the Stream output above the camera. Do not capture the projector picture and shrink it: the text will be too small on a phone.
+## Scripture and sermon support
+Ask the preacher for references by Friday. Prepare each passage in the version they will read. Show no more than 40 words at a time. For unexpected references, keep a Bible search open on the operator's screen, and agree a signal so the preacher can wait two seconds. Copyrighted translations have display limits and notice requirements; check your version's terms.
+## Playback of video and sound
+- Copy files onto the local drive. Never stream them from a website during a service.
+- Use H.264 MP4 at 1080p with 48 kHz audio.
+- Route computer audio to the console by a stereo DI or a USB interface, and disable system sounds.
+- Play *each* video from start to finish on the real system before the service.
+- Set level against speech: peaks similar to the pastor's.
+## Guided laboratory: a service from nothing
+**Aim.** To prepare and run a full presentation with three different outputs. Allow two hours.
+1. Take last Sunday's running order. Enter two songs, one scripture reading, five sermon points and one notice.
+2. Break the lyrics by phrase. Read each slide aloud in one breath. If you cannot, it is too long.
+3. Set up the projector, platform and stream outputs with their own styles.
+4. Stand in the last row. Read each slide, first with lights as in worship and then with full light. Increase size or darken the background until it is effortless.
+5. Play a recording of the song and advance slides in time. Record the screen with a phone.
+6. Watch the recording. *Expected at the first attempt:* many changes come late. Practise until each line appears just before it is sung.
+7. Ask a colleague to skip a verse without warning. Recover within one line.
+8. Export the project and open it on the backup computer. Check fonts and videos in particular.
+## Quality checklist for every slide
+|Question|Standard|
+|Can the back row read it?|Yes, in full light|
+|Is it one idea or phrase?|Yes|
+|Is spelling checked against a source?|Yes, including diacritics|
+|Is contrast strong on *every* background frame?|Yes|
+|Is attribution present where required?|Yes|
+|Does it work on the stream output?|Yes, over a bright and a dark picture|
+## Questions engineers ask
+**Moving or still backgrounds?** Still backgrounds are safer for reading. If you use motion, make it slow, dark and without sharp detail.
+**Should we show the chords on the platform display?** If your musicians use them, yes. Keep the words largest.
+**How do we handle songs that are not planned?** Keep a well-organised library with exact titles and first lines, so any song can be found in a few seconds. Practise searching.
+**What about people who prefer books?** Keep some printed copies. Screens fail, and some worshippers read more easily on paper.
+**May we photograph song books for our slides?** Usually not. Use licensed sources and record your usage as your licence requires.
+**Who decides on design?** Agree one template with the leaders and use it for six months. Frequent changes in style distract, and they take up time that is better spent on accuracy.
+## Case study: always a word behind
+Visitors remarked that singing was hesitant. The band and sound were good.
+**Analysis.** A recording showed slides changing on the *first* word of each line. Allowing for reaction time and projector delay, words appeared 0.9 s late. Regular members knew the songs, and visitors did not.
+**Solution.** The operator joined band rehearsal, practised advancing on the penultimate word, and moved from the back room to a seat with a view of the leader. Within a month, visitors were singing.
+## Professional practice
+Presentation operators handle personal information, such as names of the sick, the bereaved and children. Ask for permission before showing names or photographs, and remember that whatever appears on the hall screen may also appear on the stream. Preview notices on a private output.
+Agree a simple rule for corrections. If an error could offend, mislead or embarrass somebody, blank the slide at once. If it is a small spelling mistake, correct it after the song. Record each error so that the library is repaired during the week and the mistake is never repeated. Finally, sit with the preacher once every few months and ask what helped and what distracted.
+## Key points
+- Readable from the back row is the first test of any design.
+- Break lyrics by phrase, 2–4 lines at a time.
+- Advance *before* the line ends.
+- Give the projector, platform and stream different layouts of the same content.
+- Test every slide and video on the real system.
+## Short-answer questions
+SQ: Why is a separate stream output better than capturing the projector's image?
+SA: The stream needs short lower-third text over the camera, with a transparent background. A shrunken full slide is unreadable on a phone and covers the picture.
+SQ: An operator advances on the first word of each new line. What do the congregation experience?
+SA: They read each line late, after reaction time and display delay, and so miss the first words. Uncertain singers stop singing.
+SQ: State three checks for lyrics in a language with diacritics.
+SA: Confirm the text with a fluent reader, choose a font containing all the characters, and view the result on the actual outputs.
+## Further reading
+- FreeShow documentation (freeshow.app).
+- W3C, *Web Content Accessibility Guidelines*: contrast.
+- CCLI or your local licensing body: song display and streaming licences.
+## Practical
+[] Enter five songs with correct line breaks and copyright details.
+[] Create main, stage and stream outputs from one project.
+[] Test legibility from the back row with the lights at service level.
+[] Run lyrics for a full rehearsal, changing on the last word.
+[] Export or back up the FreeShow library.
+## Common mistakes
+- Duplicated displays, so that everyone sees the operator's screen.
+- Eight lines per slide.
+- Editing words during the song on the live output.
+## Quiz
+Q: When should the operator change to the next lyric slide?
+- After the line ends
+* On the last word or two of the current line
+- At the start of the line
+- When the singer nods
+= The congregation reads ahead of its singing.
+Q: How can FreeShow send transparent lower thirds to OBS?
+- Through the X32
+* As a separate output over NDI
+- By filming the projector
+- By email
+= A stream-styled output with no background can be layered over the camera.
+Q: Which Windows display mode is needed?
+- Duplicate
+* Extend
+- Second screen only
+- PC screen only
+= Extend lets the operator's screen and the outputs differ.
+Q: What should a stage display show?
+- The same as the projector
+* Current and next lines, a clock and messages
+- The OBS preview
+- The X32 meters
+= Performers need what comes next.
+Q: Why avoid heavy digital keystone correction?
+* It wastes pixels and softens the image
+- It increases noise
+- It changes colour temperature
+- It disables HDMI
+= Physical alignment keeps the full resolution.
+
+=== 24 | Integrated AV production
+obj: Feed the projector and the stream independently; Direct camera switching; Use intercom and cue calls; Light faces properly
+intro: By now you can operate sound, video, slides and stream one at a time. Integrated AV is the art of making them one system with one timeline, one language and one leader. This lecture deals with synchronisation, lighting, communication, cue writing and rehearsal.
+## One service, four audiences
+|Audience|Needs|
+|Congregation|Words, clear speech, occasional video|
+|Musicians|Monitors, stage display, clock|
+|Online viewers|Cameras, lower thirds, full stereo mix|
+|Overflow room|Picture and full-range sound|
+Each has its own output. The rule is: **shared sources, separate outputs**.
+@fig arch
+## Keeping outputs independent
+- FreeShow's main output goes to the projector only.
+- OBS receives cameras plus FreeShow's stream output, and goes online only.
+- To play a video in both places, play it once in the presentation computer. Send its picture to the projector and to OBS, and its sound into an X32 aux input, and from there to FOH **and** buses 7–8.
+> The fault that viewers notice most is silent videos. Put "video sound in the stream" on your pre-service checklist.
+## Directing cameras
+- Change shots for a reason: a new speaker, a new section, a reaction.
+- In preaching, hold for 15–40 seconds. In worship, 5–12 seconds, following the music.
+- Cut on the beat or the start of a phrase.
+- Never cut to a camera that is moving to its next position.
+- Preview first. Always have a safe wide shot ready.
+Use standard calls: **"Stand by camera 2 … take 2."** The word *take* is the trigger; never use it in ordinary conversation. Other calls are "lose lyrics", "ready lower third … in … out", and "roll video".
+## Communication
+|Option|Cost|Notes|
+|Wired intercom|Medium|Most dependable|
+|Wireless intercom|Higher|Freedom of movement|
+|Phone group call with earpieces|Free|Delay and battery risk|
+|Two-way radios with headsets|Low|One at a time; licence rules vary|
+|X32 talkback to an IEM|Free|One way, to musicians|
+Only the director should talk during the service. Everyone else answers briefly.
+## Basic lighting
+@fig light
+**Three-point lighting**
+- **Key**: the main light, about 45° to one side and 35–45° above.
+- **Fill**: opposite, about half the brightness.
+- **Back light**: from behind and above, to separate the head from the background.
+For a small platform, two matched front lights at 45° each, plus one back light, cover most needs. Aim for even brightness everywhere the preacher walks. Use lamps with a high CRI (90+) and the same colour temperature. Check that dimmed LEDs do not flicker on camera.
+! Lights and speakers overhead need rated fixings and safety bonds, installed by a competent person.
+## The run sheet
+|Time|Item|Audio|Slides|Cameras/OBS|
+|10:25|Countdown|Playback|Countdown|Starting soon|
+|10:30|Welcome|Host mic|Welcome slide|Cam 1|
+|10:33|Worship|Band up, FX on|Lyrics|Cams 1–3|
+|10:55|Notices|Band mute, FX off|Video|Slides full|
+|11:00|Sermon|Pastor mic, DCA 7|Scripture|Cam 1 / 3|
+|11:40|Prayer|Keys pad, −15 dB|Prayer slide|Wide|
+Share it by Friday and update it once.
+## The system as a whole
+Draw the building as four connected layers.
+|Layer|Contains|Failure affects|
+|Power|Circuits, sequencing, UPS|Everything|
+|Network|Switch, router, Wi-Fi|Remote control, NDI, streaming|
+|Signal|Audio, video, lighting control|One discipline|
+|People|Roles, cues, talkback|Coordination|
+Most serious incidents come from the first and the last. Engineers tend to study only the third.
+## Synchronisation: a common clock for eyes and ears
+People notice errors in lip sync asymmetrically, because in nature sound always arrives *after* light. Broadcasting recommendations put the point of detection near 45 ms when sound is early and 125 ms when it is late.
+### Worked example: a delay budget
+|Path|Stage|Delay|
+|Video|Camera processing|33 ms|
+|Video|Vision mixer|33 ms|
+|Video|Capture and OBS|50 ms|
+|**Video total**||**116 ms**|
+|Audio|X32 and USB buffer|10 ms|
+|Audio|OBS buffer|20 ms|
+|**Audio total**||**30 ms**|
+1. Difference: 116 − 30 = 86 ms, with sound early. That is noticeable.
+2. Delay the broadcast audio by 86 ms, in OBS *or* on the X32 output, but not both.
+3. In the hall, live camera on screen: 66 ms of camera and mixer plus 50 ms of projector = 116 ms. A listener 14 m from the platform hears sound 41 ms late. The remaining difference is 75 ms with sound early. Do *not* delay the PA to fix this, since musicians and singers would suffer. Use faster video equipment, or show the live camera only as wide shots.
+## Lighting for people and cameras
+**Three-point lighting.** The **key** is the main light, 30–45° to one side and 30–45° above. **Fill**, opposite, is about half its brightness. **Back light** separates the person from the background.
+|Measure|Target|
+|Face illumination|500–1,000 lux, even across the preaching area|
+|Key to fill ratio|2:1, up to 3:1 for more shape|
+|Colour temperature|One value, 4,000–5,600 K|
+|Background|1–2 stops darker than the face|
+|Spill on the screen|As low as possible|
+Use a phone light meter to walk the platform. Look for places where the level falls by more than one stop, and mark the safe area for the preacher.
+**DMX basics.** Up to 512 channels, called a *universe*, pass along one line. Each fixture has a start address and uses consecutive channels. Three fixtures with 7 channels each could start at 1, 8 and 15. Use 120 Ω DMX cable, connect in a chain, and fit a terminator at the end. Microphone cable often works until the day it does not.
+**Lighting and worship.** Change with musical sections and avoid strobing: flashes between 3 and 30 per second can trigger seizures. Keep enough light on the congregation for reading and safety.
+## Communication and command
+Every service has one **technical director (TD)**, even if that person also operates something. Use this vocabulary:
+|Word|Meaning|
+|"Stand by"|Prepare; the cue is within 30 seconds|
+|"Standing by"|The operator is ready|
+|"Go"|Do it now. Never say this word at any other time|
+|"Hold"|Stop where you are|
+|"Clear"|The cue is finished|
+Say the cue in full: "Stand by sound, slides and camera 2 for the video." Then: "Sound, slides, camera 2: go." A wired or wireless intercom is best. A group call on phones with one earbud each works for small teams, although it depends on the network.
+## The cue sheet
+|Time|Item|Sound|Slides|Cameras and stream|Lights|
+|09:55|Countdown|Music at −20 dB|Countdown|Starting soon|House full|
+|10:00|Welcome|Host microphone, music out|Welcome|Cam 1 wide, then Cam 2|Platform up|
+|10:05|Song 1|Band unmuted, FX on|Lyrics|Cam 3, 2|Look A|
+|10:32|Reading|MG1, reader up|Scripture|Cam 2 + slide|Neutral|
+|10:35|Sermon|Pastor up, automix|Points|Cam 2|Bright, even|
+|11:20|Video|Pastor down, playback up|Video|Full slide feed|Platform down|
+|11:25|Prayer|Pad low|Blank|Wide or still|Warm, low|
+|11:40|Close|Host, then music|Contacts|Closing|House full|
+Write each action so that a stranger could carry it out. "MG1 on" is better than "sort the band".
+## Rehearsing transitions
+Rehearse the *joins* and not the songs. Eight transitions of one minute each cost ten minutes and prevent most visible mistakes. For each: who starts, on what word, and what happens if the previous item runs long. Speak the cues aloud as you would live.
+## Guided laboratory: ten minutes, one team
+**Aim.** To run a short but complete segment under a director. You need four people or more. Allow two hours.
+1. Choose a segment: end of a song, prayer, a video, start of the sermon. Write a cue sheet with one line for each action.
+2. Assign a director, sound, slides, and stream or camera. The director touches no equipment in the first round.
+3. Walk through the cues slowly, speaking every word: "Stand by video. Video, go."
+4. Run it at normal speed and record the stream, the hall and the talkback if possible.
+5. Watch together. For each join, ask: who was late, and which *word* or *action* should have triggered it?
+6. Rewrite the unclear cues, exchange roles and run again. *Expected:* the second run is noticeably smoother, although nobody's technical skill has changed.
+7. Introduce a surprise: the video does not start. The director chooses between waiting, skipping and filling. Decide in advance what the policy will be.
+## Measuring the sync of the whole system
+1. Film a clapperboard or clapping hands at the preaching position, using the normal camera path.
+2. Record the stream at the platform, and also a phone picture of the hall screen.
+3. Count frames between contact and sound in both recordings.
+4. Correct the stream in OBS. For the hall screen, reduce video processing, since the live sound cannot be delayed.
+5. Write the results in the system documents, with the date and the camera used.
+Do this for *every* camera. A single uncorrected camera is more disturbing than a constant small error, because the viewer notices each change.
+## Questions engineers ask
+**Who should direct?** Someone calm who knows the service, not necessarily the best technician. The director needs a clear view and a clear voice.
+**How much detail belongs in a cue sheet?** Enough for a substitute to run the service. If a line cannot be acted upon, remove it.
+**What if the pastor changes the order?** Expect it. Mark safe points on the sheet to which everyone can return, and prepare a neutral scene, light and sound state that suits any moment.
+**Should lights be dimmed for worship?** Consider who is present. People with poor sight, parents with children and older members need light. The cameras need it on the platform. A moderate level usually serves everyone.
+**How do we include people who are deaf or hard of hearing?** Provide a hearing loop or infrared system fed by a speech-weighted matrix, live captions if possible, and a well-lit interpreter visible in both hall and stream.
+**Is a rehearsal necessary every week?** A ten-minute walk through the joins is. Full rehearsals are for special events.
+## Case study: thirty seconds of nothing
+At the end of a song set, the band stopped, the screen went blank, the preacher walked up in silence, and his microphone was muted for the first sentence. The stream showed an empty lectern.
+**Analysis.** Every operator had performed correctly by their own idea of the cue. Slides reacted to the end of the song, cameras to the preacher's movement and sound to his first word.
+**Solution.** The keyboard player continues a pad until the preacher speaks. The TD gives "stand by" at the last chorus. The preacher's microphone is raised on the *final chord*, not at the first word. The camera holds wide until he arrives. After one rehearsal, the join became invisible.
+## Professional practice
+Hold a five-minute briefing at the same time every week. The director reads the order of service aloud, names each person responsible, points out the two riskiest joins, and asks one question: "What could go wrong that we have not mentioned?" Afterwards, hold a five-minute debrief before anybody leaves. Begin with what went well. Keep both short, regular and kind. Teams that talk briefly every week rarely need long meetings about failures. Thank people by name.
+Rotate the role of director among two or three suitable people. Each will notice different things, and the team learns to follow the *cue sheet* and not one person's habits. Keep every cue sheet for a year. When a similar service returns, last year's sheet with its handwritten corrections is the best possible starting point.
+## Key points
+- Power and people cause the largest failures. Plan them first.
+- Budget delay for each path, then correct once.
+- Light faces evenly at one colour temperature.
+- One person calls cues, using fixed words.
+- Rehearse transitions.
+## Short-answer questions
+SQ: Why is early sound more disturbing than late sound by the same amount?
+SA: In nature light always arrives first, so we are used to sound arriving late with distance. Early sound never occurs naturally, and the brain notices it at once.
+SQ: Four LED fixtures each use 9 DMX channels. What start addresses can they have, in sequence?
+SA: 1, 10, 19 and 28.
+SQ: Why should "go" be reserved for cues?
+SA: Operators act on it by reflex. Using it in normal conversation can trigger an action at the wrong moment.
+## Further reading
+- ITU-R BT.1359, relative timing of sound and vision for broadcasting.
+- Richard Cadena, *Automated Lighting: The Art and Science of Moving Light*.
+- ESTA / USITT DMX512-A overview.
+## Practical
+[] Play one video so that picture and sound reach the room and the stream correctly.
+[] Run a ten-minute rehearsal using only the standard calls.
+[] Light the pulpit, then check exposure as the speaker walks 2 m either way.
+[] Write a run sheet for next Sunday.
+## Common mistakes
+- Sending the OBS programme to the projector, so the congregation watches itself with delay.
+- Cutting every three seconds in the sermon.
+- Everyone talking on the intercom.
+## Quiz
+Q: Which word triggers a camera change in standard calls?
+- Go
+- Ready
+* Take
+- Now
+= "Stand by" prepares; "take" executes.
+Q: A video plays in the room but is silent online. What was probably missed?
+- The projector's volume
+* Sending the playback channel to broadcast buses 7–8
+- The stream key
+- The camera's white balance
+= Playback must be in both mixes.
+Q: Where does the key light go?
+- Straight overhead
+- Behind the speaker
+* About 45° to the side and 35–45° up
+- On the floor
+= It gives shape to the face without deep eye shadows.
+Q: Why not feed the OBS programme to the projector?
+* The congregation would see delayed video of what is in front of them, plus stream graphics
+- OBS has no second output
+- It stops the stream
+- Projectors cannot show 1080p
+= Room and stream need separate outputs.
+Q: How long should a typical shot last during preaching?
+- 1–3 seconds
+* 15–40 seconds
+- 5 minutes
+- The entire sermon
+= Calm pacing supports listening.

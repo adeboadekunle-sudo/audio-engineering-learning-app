@@ -1,0 +1,793 @@
+=== 25 | Audio and video networking
+obj: Plan IP addresses for a production network; Explain DHCP, static addresses and switches; Keep AES50, Ultranet, Dante and Ethernet apart; Set up remote control of the X32
+intro: Modern consoles, lights, video and streaming all share a network. When it is well designed, nobody notices it. When it is not, everything fails at once. This lecture teaches enough networking to design, document and repair a small production network with confidence.
+## Why it matters
+Your lighting, lyrics, cameras, tablets, stream and console control may all share one network. When it fails, everything fails at once.
+@fig network
+## IP addresses in five minutes
+Every network device needs a unique **IP address**, such as 192.168.10.20. The **subnet mask** 255.255.255.0 means that devices sharing the first three numbers can talk directly. The **gateway** is the router's address, the way out to the internet.
+- **DHCP**: the router hands out addresses automatically. Easy, but they can change.
+- **Static**: you set the address by hand. Predictable.
+- **DHCP reservation**: the router always gives the same device the same address. Often the best of both.
+### An example plan
+|Device|Address|
+|Router / gateway|192.168.10.1|
+|X32|192.168.10.10|
+|Streaming computer|192.168.10.20|
+|Presentation computer|192.168.10.21|
+|Cameras|192.168.10.31–39|
+|Companion computer|192.168.10.40|
+|DHCP range for tablets|192.168.10.100–199|
+Set the X32's address in SETUP → Network, with the same mask and gateway. Static addresses must be outside the DHCP range, or two devices may claim one address.
+## Building a dependable network
+- A dedicated gigabit **wired** switch for production.
+- A separate router or VLAN, so guest phones cannot fill it.
+- Wi-Fi only for tablets, on 5 GHz with its own password.
+- Every critical device wired: streaming computer, presentation computer, X32.
+- Switch and router on a small UPS.
+! The X32's network control has **no password**. Anyone on the same network can change your mix. Never put it on guest Wi-Fi.
+## Know your connectors
+Four systems use the same RJ45 shape and are *not* interchangeable:
+|System|What it carries|Through a switch?|
+|Ethernet|Control, NDI, internet|Yes|
+|AES50|48 × 48 audio, X32 to stage box|**No**|
+|Ultranet|16 channels to P16 mixers|**No**; use P16 distribution|
+|Dante|Audio over IP|Yes, on gigabit switches|
+Colour-code the cables: for example blue for Ethernet, red for AES50, yellow for Ultranet.
+## Dante fundamentals
+Dante sends many channels of audio over standard gigabit Ethernet. The X32 needs an optional Dante card. Key ideas:
+- **Dante Controller** (free) is a grid that connects transmitters to receivers.
+- One device is elected **clock leader**.
+- **Latency** is set per receiver, often 1 ms on a small network.
+- Turn off *Energy Efficient Ethernet* on switches; it disturbs the clock.
+- Audinate offers free online certification.
+You do not need Dante for one X32 and one stage box. Consider it when you connect several rooms or brands.
+## NDI on the network
+At 100–150 Mbps per full-NDI stream, three cameras use about half of a gigabit link. Keep NDI on the production switch, use HX if you are limited, and check that no link has dropped to 100 Mbps.
+## Layers: a map for fault-finding
+Networks are described in layers. For our purposes, five are enough. Always test from the bottom.
+|Layer|Question|Tool|
+|Physical|Is there a link light? Is the cable good?|Eyes, cable tester|
+|Ethernet / Wi-Fi|Is the device joined to the right network?|Switch lights, Wi-Fi name|
+|IP|Does it have an address in the right range?|ipconfig, ping|
+|Transport|Is the right port open?|Application, firewall|
+|Application|Is the software set to the right address?|The program itself|
+Four out of five faults are in the bottom three layers.
+## Addresses, masks and gateways in depth
+An IPv4 address has 32 bits, written as four numbers from 0 to 255. The **subnet mask** says which part names the network. With 255.255.255.0 (also written /24), the first three numbers are the network and the last names the device. Two devices can speak directly only if their network parts match.
+### Worked example: will these connect?
+|Device|Address|Mask|
+|X32|192.168.10.10|255.255.255.0|
+|Tablet|192.168.10.57|255.255.255.0|
+|Laptop|192.168.1.20|255.255.255.0|
+1. The X32 and tablet share the network part 192.168.10. They can communicate.
+2. The laptop's network part is 192.168.1. It cannot reach the X32 without a router between them.
+3. Setting the laptop to 192.168.10.20, or to obtain an address automatically from the production router, solves it.
+With a /24 mask there are 254 usable addresses: .0 names the network and .255 is broadcast to all.
+**DHCP** gives addresses automatically. **Static** addresses are fixed by hand. A **DHCP reservation** gives a device the same address every time, but keeps the record in one place, the router. It is the neatest method for equipment that supports DHCP; for a console, use a static address *outside* the DHCP range.
+An address beginning **169.254** means that the device asked for an address and got no answer. Look at the cable, switch and router, not at the console.
+## An address plan
+|Range|Use|
+|192.168.10.1|Router|
+|.2 – .9|Switches and access points|
+|.10 – .29|Consoles and stage equipment|
+|.30 – .49|Computers|
+|.50 – .69|Cameras, NDI, video|
+|.70 – .89|Lighting nodes|
+|.100 – .199|DHCP: tablets and phones|
+|.200 – .254|Spare|
+Print it, and tape it inside the rack door.
+## Bandwidth budgeting
+|Traffic|Approximate rate|
+|X32-Edit or tablet|Under 5 Mbps|
+|Dante, one stereo pair at 48 kHz, 24-bit|about 3 Mbps|
+|Dante, 32 channels|about 50 Mbps|
+|NDI, 1080p30–60|100–150 Mbps per stream|
+|NDI HX|8–20 Mbps|
+|Outgoing stream|6–8 Mbps|
+### Worked example
+Three full NDI cameras (125 Mbps each), one NDI slide output (125 Mbps), and Dante with 32 channels (50 Mbps) all go to one streaming computer.
+1. Total: 4 × 125 + 50 = 550 Mbps.
+2. A gigabit link carries about 940 Mbps of real data, so use is about 59%.
+3. Good practice is to stay below about 70%. This is acceptable. A fifth camera would leave little reserve.
+4. Over Wi-Fi it would be out of the question.
+## Wi-Fi in a full room
+Phones search for networks constantly, and human bodies absorb 2.4 GHz strongly. A tablet that worked in an empty hall may drop out when it is full.
+- Use the **5 GHz** band for control. It has more channels and less congestion.
+- Put the access point high, near the platform and mix position, in line of sight.
+- Choose a fixed channel after a scan. On 2.4 GHz, only channels 1, 6 and 11 avoid overlapping each other (at 20 MHz width).
+- Use a separate name and a strong WPA2 or WPA3 password for production.
+- Never depend on Wi-Fi for anything essential. The console surface must always be sufficient.
+## Audio over IP: timing and priority
+Dante sends uncompressed audio in small packets. Every device follows one **clock leader**, chosen automatically and synchronised with the Precision Time Protocol. Typical latency is set at 0.25–1 ms on a simple gigabit network.
+- Use managed switches with **QoS** set as the maker recommends, giving priority to clock, then audio.
+- Turn off **Energy Efficient Ethernet**, which lets links sleep.
+- In large systems, enable **IGMP snooping** with one querier, so that multicast reaches only those who want it.
+- Never loop two switches with two cables unless a redundancy protocol is configured. The loop floods the network.
+AES50 is *not* Dante and *not* Ethernet. An X32 needs an expansion card to join a Dante network. Compare the two before choosing.
+|Property|AES50|Dante|
+|Topology|Point to point|Any network|
+|Switches|No|Yes|
+|Channels|48 each way per link|Hundreds|
+|Set-up|Very simple|Needs planning|
+## Security for churches
+1. Change every default password.
+2. Separate the guest network. Use a guest feature or a VLAN.
+3. Turn off remote administration from the internet.
+4. Update firmware twice a year, never in the days before a major event.
+5. Keep streaming keys secret. Anyone who has the key can broadcast on your channel. Reset it if exposed.
+6. Use two-factor authentication on the church's video accounts, with two trusted administrators.
+## A repeatable diagnostic routine
+1. Look: link lights on both ends?
+2. `ipconfig` (Windows) or network settings: is the address in the right range?
+3. `ping 192.168.10.1`: does the router answer?
+4. `ping 192.168.10.10`: does the console answer?
+5. If the ping works but the app does not, check the address in the app, the firewall, and whether too many remote clients are connected.
+6. If ping times jump from 2 ms to 300 ms, the Wi-Fi is congested.
+## Guided laboratory: build a production network
+**Aim.** To set up, document and test a small network from its parts. **Equipment:** router, gigabit switch, access point, X32, laptop, tablet, cables. Allow 90 minutes.
+1. Write the address plan before connecting anything.
+2. Give the router its address, and set the DHCP range from .100 to .199. Change the administrator password.
+3. Set the console's address by hand on its network page: address, mask and gateway.
+4. Connect the laptop by cable. Check that it received an address in the range.
+5. Ping the router, then the console. *Expected:* replies in under 2 ms by cable.
+6. Open X32-Edit, enter the console's address and connect, choosing the direction of synchronisation with care.
+7. Join the tablet to the 5 GHz network. Walk around the hall while pinging or moving a fader. Mark where the response becomes slow.
+8. Now cause a fault: give the laptop the console's address. Observe the symptoms, then restore. This is the case study below, and you will recognise it in future.
+9. Turn off the internet connection. *Expected:* console control continues, because local traffic does not need the internet.
+10. Print the plan and place it in the rack.
+## Questions engineers ask
+**Do we need internet for console control?** No. A router with no internet connection is enough, and is safer.
+**Can one switch carry everything?** In a small church, a good managed gigabit switch can carry control, NDI and Dante if it is configured properly. Separate switches are simpler for volunteers to understand.
+**What is a VLAN?** A way of dividing one switch into several independent networks. Guests, production and lighting can share cables without seeing each other.
+**Are cheap "green" switches a problem?** Their power saving can disturb audio over IP. Check that the feature can be disabled.
+**Should firmware updates be automatic?** Not on production equipment. Update deliberately, one device at a time, and test.
+## Case study: two devices, one address
+X32-Edit worked every week until a new lighting node was installed. Now it connected for a minute, then failed, at random.
+**Analysis.** The node had been given 192.168.10.10 by hand, the console's own address. Whichever device had spoken most recently received the traffic. Unplugging the console and pinging its address still produced a reply, which proved it.
+**Solution.** The node was moved to .70, and an address plan was written. The rule became: nobody assigns an address without writing it down first.
+## Professional practice
+Label every network cable with its number and purpose at both ends, and use one colour for each function: for example, blue for control, green for NDI, red for AES50. A red cable must never enter a switch. Store the router's settings as an exported file with your console backup. Before a big event, freeze the network: no new devices, no updates and no changes of password. Give visiting technicians a written address, rather than letting them choose one. Afterwards, remove their access.
+Keep one spare switch, already configured and labelled, in a cupboard near the rack. A failed switch can disable control, video and streaming together, yet it is one of the cheapest items in the building. With a prepared spare and a clear drawing, a volunteer can restore service in about five minutes.
+## Key points
+- Test from the physical layer upwards.
+- Matching network parts are required for direct communication.
+- Plan addresses, and keep static devices outside the DHCP range.
+- Budget bandwidth, and keep NDI and Dante on wired gigabit.
+- Separate guests, protect keys and document everything.
+## Short-answer questions
+SQ: A laptop shows 169.254.33.8. What does this tell you?
+SA: It requested an address by DHCP and received no reply. Check the cable, switch and router, or set a suitable static address.
+SQ: Can an NDI camera at 125 Mbps work through a 100 Mbps switch?
+SA: No. The stream exceeds the port's capacity, so frames will be lost. Use gigabit equipment, or NDI HX at a lower rate.
+SQ: Why should DHCP and static ranges not overlap?
+SA: The router might give a phone the same address as the console, causing an address conflict and intermittent failure.
+## Further reading
+- Audinate, Dante Certification Program (free online).
+- NDI, network recommendations.
+- Cisco Networking Academy, introductory courses.
+## Practical
+[] Write an address plan for all your devices and apply it.
+[] Connect X32-Edit over the network and by tablet.
+[] Ping the X32 from a computer and note the response time.
+[] Colour-code and label every RJ45 cable.
+[] Complete Dante Certification Level 1 (free, online).
+## Common mistakes
+- AES50 plugged into the office switch.
+- Two devices with one address, giving faults that come and go.
+- Production gear on the guest Wi-Fi.
+## Quiz
+Q: Two devices suffer faults that come and go, and both use 192.168.10.20. What is wrong?
+- The cable is too long
+* They have the same IP address
+- The subnet mask is too big
+- DHCP is off
+= Addresses must be unique on a network.
+Q: Which of these can go through an ordinary network switch?
+- AES50
+- Ultranet
+* Dante
+- None of these
+= Dante is built on standard Ethernet. AES50 and Ultranet are not.
+Q: Why keep the X32 off guest Wi-Fi?
+* Its control protocol has no password
+- It slows the console's audio
+- It drains the battery
+- It changes the sample rate
+= Anyone on that network could control the desk.
+Q: What does a DHCP reservation do?
+- Blocks a device
+* Gives a device the same address each time
+- Speeds up Wi-Fi
+- Creates a VLAN
+= The device stays on automatic settings but has a predictable address.
+Q: Static addresses should be...
+- Inside the DHCP range
+* Outside the DHCP range, on the same subnet
+- On a different subnet from the router
+- The same as the gateway
+= This prevents the router giving one of them to another device.
+
+=== 26 | Multitrack recording
+obj: Record 32 tracks from the X32; Run a virtual soundcheck; Edit and mix in a DAW; Archive recordings sensibly
+intro: A multitrack recording of each service is the most valuable training resource your church owns. It allows careful remixing, realistic practice without musicians, and honest review. This lecture explains the technology, a dependable workflow, and the virtual soundcheck.
+## What it gives you
+- **Virtual soundcheck**: practise mixing your own band on any weekday.
+- A remixed broadcast or album.
+- Evidence of what went wrong.
+- Training material for volunteers.
+@fig multitrack
+## Two ways to record
+|Method|Channels|Notes|
+|USB to a computer (X-USB or X-LIVE card)|32 × 32|Needs a DAW and stable computer|
+|SD cards in an X-LIVE card|Up to 32|No computer; check the card's approved SD list and time limits|
+The X32's front USB stick recorder captures **stereo only**.
+## Recording to a DAW
+Free options: **Waveform Free** has no track limit; **Audacity** suits simple editing. Reaper is inexpensive with a long trial.
+1. Set the card's USB mode to 32 × 32.
+2. In ROUTING → Card Out, assign the source blocks for inputs 1–32. Recording is taken **straight after the preamp**, before EQ and faders, which is what you want.
+3. In the DAW select the X-USB/X-LIVE device, at 48 kHz, 24-bit. Use a large buffer (512–1024); latency does not matter when recording only.
+4. Create 32 mono tracks, each with its own input. Save it as a **template**.
+5. Arm, check every meter and start early.
+**Storage**: 48 kHz × 24-bit is about 0.52 GB per track per hour, so 32 tracks need about 16.6 GB an hour. Record to an SSD.
+> Leave channels for congregation microphones. A live recording without the room is disappointing. If card channels 1–2 carry your broadcast mix, you have 30 left for inputs.
+## Virtual soundcheck
+1. In the DAW, route each track to the matching card channel: track 1 to USB 1, and so on.
+2. On the X32, change the input routing blocks from Local/AES50 to **Card 1–32**. Save this as a *routing preset* called VIRTUAL.
+3. Press play. The desk now behaves as if the band were playing.
+4. Work on EQ, compression, effects, subgroups and scenes.
+5. **Restore the live routing** and check with a real microphone.
+! Preamp gain has no effect in a virtual soundcheck, because the signal joins after the preamp. Microphone position, spill to wedges and feedback are also missing. EQ and balance will be about 80% right; finish with the band.
+## Editing and mixing
+1. Trim, label and colour the tracks.
+2. Cut noise between songs; add short fades to every edit.
+3. Rough balance first, then EQ, compression and effects, as in phases 3 and 4.
+4. Add congregation tracks. Move them earlier by the distance delay if they sound echoey.
+5. Automate the vocal.
+6. Limit and measure: −14 LUFS, −1 dBTP.
+For video, DaVinci Resolve (free) can sync your finished mix to camera footage by waveform.
+## Archiving
+Name folders by date and event: `2026-03-15_Sunday-AM`. Keep raw tracks, session and final mix. Follow **3-2-1**: three copies, two types of storage, one off site. Get permission from performers before you publish.
+## Two-track, multitrack and stems
+|Type|Contents|Use|
+|Two-track|The finished stereo mix|Quick publishing, backup|
+|Stems|Groups: vocals, band, speech, congregation|Simple remixing|
+|Multitrack|Every input separately|Full remix, virtual soundcheck|
+Record two-track *always* and multitrack *whenever possible*. They answer different needs.
+## Data rates and storage
+@eq Size in bytes = sample rate × bytes per sample × channels × seconds
+### Worked example
+32 channels at 48 kHz, 24-bit, for 2 hours:
+1. 48,000 × 3 bytes = 144,000 bytes per second per channel.
+2. × 32 = 4.6 MB per second.
+3. × 7,200 s = 33.2 GB.
+4. A year of 52 services: 1.7 TB. Keep selected services only, or store as FLAC, which typically saves 30–50% without loss.
+A drive needs just 4.6 MB/s on average, which any SSD exceeds easily. Failures come from *interruptions* such as a sleeping disk, background updates or a full drive.
+**Bit depth and level.** Record in 24-bit with peaks between −18 and −6 dBFS. There is no benefit in recording "hot". Many DAWs also offer 32-bit float files, but the X32's converters are 24-bit, so clipping at the preamp is still permanent.
+## Preparing the computer
+1. Use the manufacturer's ASIO driver on Windows. macOS and Linux use the class-compliant driver built in.
+2. Set buffer size to 256–1,024 samples. When only recording, latency is irrelevant, so choose stability.
+3. Turn off sleep, screen saver, Wi-Fi (if not needed), updates and notifications.
+4. Record to an internal or external SSD with at least twice the expected space free.
+5. Connect power. A laptop on battery may slow itself down.
+@eq Buffer delay in ms = buffer samples ÷ sample rate × 1,000
+A 512-sample buffer at 48 kHz adds 10.7 ms in each direction.
+## A template session in REAPER
+1. Project settings: 48 kHz, 24-bit WAV, folder "YYYY-MM-DD Service".
+2. Create 32 tracks. Set inputs 1–32 in order and name them from the patch sheet. Use the same colours as the console.
+3. Turn monitoring off on all tracks, to prevent a loop back into the desk.
+4. Arm all tracks. Lock them.
+5. Add markers with a shortcut key for each song and for the sermon.
+6. Save as a *project template*.
+**During the service**: check after one minute that every track shows a waveform and the file size is growing. Add markers. Do not use the computer for anything else.
+**Afterwards**: stop, save, copy to a second drive, and open the copy to confirm that it plays.
+## Virtual soundcheck: step by step
+Virtual soundcheck plays the recorded inputs back through the console as if the band were present.
+1. Mute wedges and in-ears if nobody is there. Warn anyone in the hall.
+2. Save the live scene.
+3. In the DAW, route track 1 to output 1 and so on. Set all DAW faders to 0 dB with no processing.
+4. On the X32, change input blocks from the preamps to Card, 1–8, 9–16, 17–24 and 25–32. Save this as a routing preset, "VIRTUAL SC".
+5. Play. Channel meters should match the levels seen in the service.
+6. Work on EQ, dynamics, effects, balance and the broadcast mix.
+7. When finished, load the "SERVICE" routing preset, **tap a live microphone**, and check that it arrives.
+> The preamp gains in the recording are fixed. In a virtual soundcheck, alter processing and faders freely, but do not evaluate gain. If a recorded level was wrong, correct it at the next live soundcheck.
+**What it can and cannot teach.** It is ideal for balance, EQ, effects, stream mixing, scene design and training. It cannot show feedback, stage volume or microphone placement, because no microphones are open.
+## Remixing for release
+1. Tidy: cut silent sections, and crossfade edits by 5–20 ms.
+2. Time: check close microphones and overheads for phase.
+3. Balance with faders only.
+4. EQ and compress as learned in weeks 9 to 12.
+5. Automate the vocal line by line.
+6. Add congregation tracks delayed or advanced to suit, and low when the PA dominates.
+7. Reference, revise, rest, and return the next day.
+8. Master: gentle EQ, 1–2 dB of compression, limiter to −1 dBTP, −16 to −14 LUFS.
+9. Export 24-bit WAV master, then MP3 or AAC.
+## Permissions and ethics
+Ask musicians before you publish their isolated performance. A solo vocal track is a private rehearsal tool. Do not play it for amusement. Recording and distributing copyrighted songs normally requires a licence beyond that for congregational singing.
+## Guided laboratory: a complete virtual soundcheck
+**Aim.** To record, replay and improve a real service. Spread over two sessions, one at a service and one on a weekday.
+**Session 1**
+1. Prepare the template and complete the one-minute track check with a colleague.
+2. Record the whole service, adding markers.
+3. Copy the project to a second drive, and open the copy.
+**Session 2**
+1. Save the live scene, then switch the inputs to the card returns with your preset.
+2. Play a full song. Compare channel meters with your notes from the service. *Expected:* they agree within a decibel. If not, a DAW fader or a trim is not at unity.
+3. Listen once without touching anything, and write down the three weakest points.
+4. Correct only these three. Save as a new scene.
+5. Move to the congregation's seats and listen at service level.
+6. Build a broadcast mix of the same song on headphones, and record it.
+7. Restore the live inputs, *tap a microphone*, and check the main and broadcast paths.
+**Report.** Three problems, three solutions, and what you will do differently at the next live soundcheck.
+## Making recordings useful for training
+|Exercise|Skill|
+|New operator mixes one song in ten minutes|Balance under time pressure|
+|Two operators mix the same song and compare|Taste and vocabulary|
+|Mix with the vocal channel hidden, then add it|Leaving space|
+|Rebuild a broadcast mix using speech only|Dynamics and noise|
+|Find a fault introduced by the trainer|Routing and logic|
+One good recording can train a team for a year. Choose a typical Sunday and not a perfect one.
+## Questions engineers ask
+**Can the desk record without a computer?** The front USB port records a stereo file to a drive. An X-LIVE card records multitrack to SD cards. Both are valuable as an independent backup.
+**Should I record processed or raw signals?** Raw. You can always repeat the processing, but never remove it.
+**Why do the tracks drift apart from the camera's sound?** The camera and console run on separate clocks. Over an hour the difference can reach several frames. Align at the start, check at the end, and stretch slightly or cut in pauses.
+**Is it worth recording rehearsals?** Yes. Mistakes are more instructive, and nobody is worried about publication.
+## Case study: thirty-one perfect tracks and no pastor
+The team recorded a conference in multitrack. Editing began, and track 17, the pastor, was silent throughout.
+**Analysis.** The pastor's channel used a User In patch from local input 25. The card output block carried Local 17–24, so card channel 17 recorded an empty socket. Everybody had looked at the first 16 tracks only.
+**Solution.** The two-track recording rescued the sermon. The team now follows a one-minute check, in which one person taps *each* microphone while another watches *each* track, and the patch sheet has a "card channel" column.
+## Professional practice
+Tell musicians and speakers that you record, why, who can hear the tracks and when they will be deleted. Put this in the volunteer agreement, so that nobody is surprised. Name files so that a stranger can understand them: date, event, song and version. "Final mix new 2" helps nobody.
+Set a storage rule, for example: raw multitracks for three months, selected training sessions permanently, finished mixes permanently. Check every archive drive once a year by opening a file from it, because drives fail in cupboards too. When the archive exceeds a single drive, copy it to a new one before the old one is five years old. Review your own early mixes yearly. Hearing how far you have come is a strong encouragement, and hearing the same mistake twice is a useful warning.
+When you share a mix with the team, ask two precise questions: "Which words did you miss?" and "Which instrument was too loud?" General requests for opinions bring polite answers. Specific questions bring useful ones. Record the replies beside the session, and check at the next recording whether the same points appear again. Improvement becomes visible, and the musicians see that their comments are taken seriously.
+## Key points
+- Always record two-track, and add multitrack for learning.
+- Calculate storage, and favour stability over low latency.
+- Verify every track in the first minute, and copy before leaving.
+- Save separate routing presets for service and virtual soundcheck.
+- Virtual soundcheck teaches everything except gain, feedback and stage sound.
+## Short-answer questions
+SQ: How much storage do 16 channels at 48 kHz, 24-bit use in 90 minutes?
+SA: 144,000 × 16 × 5,400 = 12.4 GB.
+SQ: Why should DAW monitoring be off when all tracks are armed?
+SA: The computer could return the live inputs to the console through the card, producing echoes, comb filtering or a feedback loop.
+SQ: Give one thing that a virtual soundcheck cannot reveal, and explain why.
+SA: Feedback. The sources are recordings, so no live microphones are receiving the loudspeakers' sound.
+## Further reading
+- REAPER User Guide (free PDF, reaper.fm).
+- Bobby Owsinski, *The Recording Engineer's Handbook*.
+- Behringer, X-USB and X-LIVE card guides.
+## Practical
+[] Record a complete rehearsal to 32 tracks (or as many as your card and routing allow).
+[] Run a virtual soundcheck and rebuild the vocal chain.
+[] Restore live routing and prove that microphone 1 works.
+[] Mix one song in a DAW and compare it with the live stream version.
+## Common mistakes
+- Forgetting to restore live routing, and finding no microphones on Sunday morning.
+- Recording to a USB stick or nearly full drive.
+- Recording after processing, which fixes mistakes permanently.
+## Quiz
+Q: In a virtual soundcheck, what does the X32 use as its inputs?
+- The microphones
+* The card returns from the DAW
+- The matrix
+- AES50 only
+= Input routing is switched from Local to Card.
+Q: Which control has no useful effect during a virtual soundcheck?
+- EQ
+- Fader
+* Preamp gain
+- Compressor threshold
+= Playback enters after the preamp.
+Q: About how much space do 32 tracks at 48 kHz/24-bit use in an hour?
+- 1.7 GB
+* 17 GB
+- 170 GB
+- 500 MB
+= 48,000 × 3 bytes × 3,600 s × 32 ≈ 16.6 GB.
+Q: What must you do after a virtual soundcheck?
+* Restore the live input routing and test a microphone
+- Update the firmware
+- Delete the recording
+- Reset every channel
+= It is the most common cause of a silent desk the next morning.
+Q: Why record straight after the preamp?
+- It is louder
+* You keep unprocessed tracks and can change every decision later
+- It uses less space
+- The X32 cannot record any other way
+= Processing that has been recorded cannot be undone.
+
+=== 27 | Production automation
+obj: Explain MIDI, OSC and hotkeys; Control the X32 remotely; Build useful Companion buttons; Automate without losing manual control
+intro: Automation removes repeated actions, so operators can listen and think. Badly designed, it removes control at the worst moment. This lecture surveys the tools, shows how they connect, and gives a design method in which every automatic action has a manual alternative.
+## What automation is for
+Automation removes repeated steps that people forget. "Sermon" might mean: mute the band, mute effects, open the pastor's microphone, switch camera, clear lyrics. That is five operators' actions on one button.
+The rule: **automate the routine, not the judgement**, and always keep a manual way to do each step.
+## The languages
+|Method|What it is|Example|
+|MIDI|Short musical control messages|A keyboard or DAW changes a scene|
+|OSC|Named messages over the network|Set channel 1's fader|
+|Hotkeys|Keyboard shortcuts|F1 for the Wide scene in OBS|
+|obs-websocket|OBS's built-in remote control|Companion switches scenes|
+## OSC and the X32
+The X32 listens for OSC on **UDP port 10023** and replies to the port that sent the message.
+|Message|Effect|
+|`/ch/01/mix/fader` 0.75|Channel 1 fader to 0 dB|
+|`/ch/01/mix/on` 0|Mutes channel 1|
+|`/ch/01/mix/on` 1|Unmutes channel 1|
+|`/dca/7/on` 1|Unmutes DCA 7|
+|`/xremote`|Asks for updates for about 10 seconds; must be repeated|
+Fader values run from 0 to 1 and are not linear in dB; 0.75 is 0 dB. Note that `on` means the channel is *on*, so 0 is muted. Test every command on a rehearsal scene first.
+> You rarely need to write these. Companion's X32 module offers the same actions as menus.
+## Bitfocus Companion
+Companion is free and turns an Elgato Stream Deck, a tablet or a web page into a control surface for the X32, OBS, cameras and many other devices.
+1. Install it on a computer that is wired to the production network.
+2. Add a connection for the X32 (its IP address) and one for OBS (address, port 4455 by default, and password).
+3. Create a button, add actions, choose text and colour.
+4. Add **feedback**, so that the button shows the true state, such as red when muted.
+5. Export the configuration as a backup.
+### A starter page
+|Button|Actions|
+|WORSHIP|Unmute band and FX groups; OBS scene Worship|
+|SERMON|Mute band and FX; unmute DCA 7; OBS Preacher|
+|SCRIPTURE|OBS Preacher + scripture|
+|PRAYER|Mute drums; keys to −15 dB; OBS Wide|
+|VIDEO|Unmute playback; OBS Slides full|
+|PANIC|OBS Technical difficulty; mute broadcast matrix|
+## Other links worth using
+- FreeShow can trigger, and be triggered by, other software, for example to change OBS scene with a slide.
+- X32 **snippets and cues** do much of this without a computer. Use them first.
+- X32 assignable buttons can send MIDI or recall snippets.
+- A DAW with a click and backing tracks can send MIDI to change lyrics in time.
+## Safe automation
+- Name everything clearly.
+- Add delays between steps where order matters: mute first, then switch.
+- Never automate preamp gain, phantom power or routing in a service.
+- Rehearse the failure: what do you do if Companion stops?
+- Change one thing at a time and record it.
+## When to automate
+|Automate|Do by hand|
+|Actions repeated every week|Creative balance|
+|Several changes at one instant|Anything depending on emotion or timing|
+|Steps often forgotten|Anything untested|
+|Safe resets|Irreversible actions|
+@eq Value = time saved × how often − time to build and maintain
+A ten-second task done once a month does not deserve three hours of programming. A mute sequence missed twice a year in front of the whole church does.
+## Building blocks on the X32
+|Tool|Strength|Weakness|
+|Mute group|Instant, visible, reversible|Only mutes|
+|DCA|Smooth and manual|Needs a hand|
+|Snippet|Precise set of changes|Must be tested|
+|Scene|Complete change|Easily changes too much|
+|Cue list|Ordered sequence with "GO"|Depends on following the order|
+|Assignable controls|One touch|Easily forgotten; label them|
+|MIDI and OSC|Links to other systems|More complex|
+|Automix|Continuous and automatic|Speech only|
+Start at the top. Use a lower item only if a higher one cannot do the job.
+## Automatic mixing explained
+With several open microphones, each doubling of number costs 3 dB of gain before feedback. A **gain-sharing** automixer, the principle devised by Dan Dugan, keeps the *total* gain equal to one open microphone.
+@eq Channel gain in dB = channel level − total level of all channels in the group
+### Worked example
+Three panel microphones: the speaker's channel reads −20 dBFS; the other two pick up −40 dBFS each.
+1. The sum of the powers is about −19.9 dBFS.
+2. Speaker's gain: −20 − (−19.9) = about −0.1 dB. Practically untouched.
+3. Others: −40 − (−19.9) = −20.1 dB each.
+4. When nobody speaks, three equal levels each get −4.8 dB. Total gain is constant, and the room tone does not jump.
+No threshold is needed, and no word is cut off. Set equal gains, use similar microphones, and adjust *weight* only for a priority speaker. Do not use it for singers.
+## Remote control protocols
+**MIDI** sends notes, program changes and control changes on 16 channels. **OSC** sends readable addresses over the network, for example:
+`/ch/01/mix/on ,i 0` mutes channel 1 on an X32 (0 is off).
+`/ch/01/mix/fader ,f 0.75` sets its fader to 0 dB.
+`/-snap/load` and related commands recall stored data. Consult a current protocol document for your firmware.
+The X32 listens on **UDP port 10023**. UDP does not confirm arrival, so a program should *read back* the value when it matters. To receive updates, a client sends `/xremote` about every ten seconds or less.
+## Bitfocus Companion and similar systems
+Companion runs on a computer and turns a button device, tablet or web page into a control surface for many products.
+### Building a "Sermon" button
+1. Add connections for the X32 (address 192.168.10.10), OBS (WebSocket, with a password) and the presentation program.
+2. Create the button and label it "SERMON" with a clear colour.
+3. Actions in order: X32 mute group 1 on; X32 DCA 7 to 0 dB, over 1 s if supported; presentation goes to sermon title; OBS switches to scene 5.
+4. Add *feedback*: the button turns green only if mute group 1 is truly on and OBS is really in scene 5.
+5. Create "WORSHIP" as its counterpart. Test 20 times in a row.
+6. Protect dangerous buttons, such as "stop stream", with a two-second hold.
+**Feedback is essential.** A button that lights because it was *pressed* tells you nothing. A button that lights because the console *reports* the change tells you the truth.
+## Timed and triggered events
+- OBS scene hotkeys and automatic scene switcher.
+- Countdown timer that ends in the first scene.
+- DAW timecode for backing tracks, lights and lyrics.
+- Scheduled start of recording, 10 minutes early.
+**Timecode and click** suit prepared concerts. For free worship they are a restriction. The band and the Spirit of the moment set the pace, and automation should follow.
+## Fail-safe design
+Ask five questions before any automated action goes live.
+1. What happens if it runs twice?
+2. What happens if it runs at the wrong moment?
+3. What happens if the network fails in the middle?
+4. How does an operator know that it worked?
+5. What is the manual method, and is it printed beside the button?
+Prefer *absolute* commands ("mute on") to *toggles* ("change mute"), since repeating an absolute command does no harm.
+## Guided laboratory: automate one transition
+**Aim.** To design, build and prove one automatic action, from paper to service. Allow two hours.
+1. Watch the last three recorded services. Choose *one* transition in which something was late or forgotten.
+2. List every manual action, in order, with the operator and the time each takes.
+3. Mark which actions are always the same. Only these are candidates.
+4. Choose the simplest tool: mute group, snippet, or a button controlling several systems.
+5. Answer the five fail-safe questions in writing.
+6. Build it with amplifiers off. Test each action alone, then together.
+7. Run it 20 times, including pressing it twice quickly and pressing it at the wrong moment. *Expected:* the final state is the same every time.
+8. Unplug the network halfway. Restore the correct state by hand, using your printed instructions.
+9. Use it in rehearsal for two weeks before using it in a service.
+**Report.** Time saved, errors prevented and what the manual method is. If the saving is small, remove the automation. Fewer parts mean fewer faults.
+## Example: a safe button page
+|Button|Action|Lit when|
+|BAND ON|Mute group 1 off|Console reports it off|
+|BAND OFF|Mute group 1 on|Console reports it on|
+|FX OFF|Mute group 2 on|Console reports it on|
+|CAM WIDE|OBS scene 2|OBS reports the scene|
+|PREACHER|OBS scene 5|OBS reports the scene|
+|LYRICS CLEAR|Presentation clears text|Output is empty|
+|FAULT CARD|OBS scene 9|OBS reports the scene|
+There are only seven buttons. There is none that can silence the pulpit, and none that ends the stream without a deliberate long press. A page like this can be taught in ten minutes.
+## Questions engineers ask
+**Does automation replace an operator?** It reduces the number of hands needed for routine actions. It cannot notice that the choir has begun a song which is not on the list.
+**Can the X32 play a sequence of cues?** Yes, it offers a cue list that recalls scenes and snippets in order. It suits drama and concerts better than free worship.
+**What happens if the control computer crashes?** The console, OBS and slides continue in their present state. Practise returning to manual control.
+**Should DCA moves be automated?** Mutes and scene changes, yes. Fader rides follow people, so keep them by hand.
+**How should automations be documented?** One page each: purpose, actions, trigger, manual method, date tested and author.
+## Case study: the toggle that muted the preacher
+A church had a button that *toggled* mute group 1, which held the band. A new operator, unsure if it had worked, pressed it twice. The band was live again, with an open guitar pedal humming under the sermon. He then pressed a neighbouring toggle, and the pulpit went off.
+**Analysis.** Two faults of design: toggles instead of absolute states, and no feedback. The buttons were also adjacent and the same colour.
+**Solution.** Each state received its own button ("BAND OFF", "BAND ON"), lit only by the console's real state. The pulpit's mute was removed from the panel completely. Nothing on the panel can now silence speech.
+## Professional practice
+Introduce automation to the team slowly. Show the manual method first, let everyone perform it, and only then show the button. People who have never done the task by hand cannot recover when the button fails.
+Hold a review every six months. Ask of each automation: is it still used, does it still match the equipment, and has the person who built it explained it to somebody else? Delete anything that fails this test. Keep a copy of the control software's configuration with the console backup, dated in the same way. Changes to automation follow the same rule as changes to scenes: never on the day of a service, and never without a test by a second person.
+Finally, tell the pastor and musicians which actions are automatic. They will then understand why a certain pause or signal matters.
+## Key points
+- Automate the repetitive, and keep the expressive manual.
+- Prefer the simplest tool that does the job.
+- Gain-sharing automix keeps total gain constant without thresholds.
+- Use absolute commands and true feedback.
+- Print a manual method beside every automatic one.
+## Short-answer questions
+SQ: Two equal microphones are open in a gain-sharing automixer and both people talk at the same level. What gain does each get?
+SA: The total is 3 dB above either one, so each is reduced by 3 dB. The combined gain equals one open microphone.
+SQ: Why is an absolute command safer than a toggle?
+SA: Repeating it leaves the system in the same known state. A toggle's effect depends on the previous state, which may not be what the operator thinks.
+SQ: Why should a network program read back a parameter after setting it on the X32?
+SA: UDP does not guarantee delivery. Reading back confirms that the console received and applied the command.
+## Further reading
+- Patrick-Gilles Maillot, *Unofficial X32/M32 OSC Remote Protocol*.
+- Bitfocus Companion user guide.
+- Dan Dugan Sound Design, articles on automatic microphone mixing.
+## Practical
+[] Set OBS hotkeys for all scenes.
+[] Connect Companion to the X32 and OBS and build the six buttons.
+[] Add feedback for mutes and the active scene.
+[] Unplug the Companion computer in rehearsal and run manually.
+## Common mistakes
+- Buttons that toggle. "Mute toggle" does the reverse if the state is not what you expect; use separate explicit on and off actions.
+- Address changes that break every button. Use static addresses.
+- Automation only one person understands.
+## Quiz
+Q: Which port does the X32 use for OSC?
+- UDP 80
+- TCP 4455
+* UDP 10023
+- UDP 5353
+= Port 4455 is the obs-websocket default.
+Q: What does `/ch/01/mix/on` with value 0 do?
+- Turns on channel 1
+* Mutes channel 1
+- Sets the fader to 0 dB
+- Selects channel 1
+= "On" is the opposite of mute, so 0 means muted.
+Q: Why avoid toggle buttons for mutes?
+* If the state differs from your assumption, they do the opposite of what you want
+- They use more network traffic
+- OBS does not allow them
+- They change gain
+= An explicit "mute" action gives the same result every time.
+Q: What does button feedback provide in Companion?
+- Audio monitoring
+* The real state of the device shown on the button
+- A backup
+- Faster switching
+= You can see whether the action really happened.
+Q: Which of these should not be automated during a service?
+- Camera scenes
+- Effects mutes
+* Phantom power and routing
+- Lower thirds
+= Mistakes there cause loud thumps or lost channels.
+
+=== 28 | Troubleshooting
+obj: Use a repeatable fault-finding method; Diagnose hum, feedback, dropouts and silence; Recover quickly in a service; Build a spares kit
+intro: Everyone's system fails eventually. What distinguishes a professional is the time taken to restore service and the calm with which it is done. This lecture teaches fault-finding as a logical method, and applies it to the most common failures in a church.
+## Method beats memory
+1. **Protect** ears and equipment: mute first.
+2. **Define** the fault: what, where, since when?
+3. **Ask what changed.** Most faults follow a change.
+4. **Halve the path.** Test the middle to find which half is faulty.
+5. **Swap one thing at a time** with a known good item.
+6. **Fix** or bypass.
+7. **Record** it and tag the broken item.
+In a service, *restore first and diagnose later*. Hand over the spare microphone, then investigate after the blessing.
+@tool faults | Practise with the fault-finding trainer
+## No sound from a channel
+@fig faultpath
+1. Is there an input meter reading? **If not**: microphone switch, battery, cable, stage box socket, phantom, routing.
+2. If there is, is the channel muted, or a DCA or mute group? Is the fader up?
+3. Is it assigned to Main LR?
+4. Does Main LR show a signal? If so, the fault is after the desk: output routing, cable, amplifier, speaker.
+## Hum and buzz
+|Sound|Likely cause|Try|
+|Steady 50/60 Hz hum|Ground loop|DI ground lift, isolation transformer, same mains circuit|
+|Bright buzz|Dimmers, power supplies|Separate power and audio cables|
+|Buzz stops when the player touches the strings|Guitar shielding or earth|Service the guitar; check its cable|
+|Buzz with one laptop|Its power supply|DI with ground lift; test on battery|
+|Rhythmic chirping|Phone near a cable|Move the phone|
+! Never remove the mains earth to cure hum. It can kill. Break the loop on the **audio** side with a DI or transformer.
+## Feedback in a service
+1. Pull down the fader most likely responsible: the last one raised, or an open microphone near a speaker.
+2. If you do not know, lower the main by 6 dB; this stops nearly all of it at once.
+3. Find it, fix the position, and then restore the level.
+Low howl: 100–500 Hz. Mid honk: 500 Hz–2 kHz. Whistle: 2–8 kHz.
+## Digital dropouts, clicks and pops
+- AES50: replace the cable with a shielded one, reseat it, check the sync indicator.
+- Clock: one master only; everything at 48 kHz.
+- USB: raise the buffer, change the port or cable, turn off power saving.
+- Repeating clicks usually mean clocking. Random crackle usually means a connector.
+## Wireless microphones
+- Fit fresh or fully charged batteries before each service.
+- Keep line of sight to the antennas and get them out of the rack.
+- Scan for clear frequencies and use a co-ordinated set. Other users and TV signals change.
+- Turn on transmitters one at a time to find interference.
+- Follow your country's licence rules. In the UK, channel 70 (863–865 MHz) is licence-free and channel 38 needs a shared licence.
+## Stream faults
+|Symptom|First check|
+|No audio online, meters on desk|Matrix master, card routing, OBS mute|
+|OBS meter moves, viewers hear nothing|Stream audio track, platform mute|
+|Picture freezes|Upload and dropped frames|
+|Echo online|Two audio sources, or monitoring loop|
+|Black camera|Cable, HDCP, camera sleep|
+## If the desk itself fails
+Power off, wait ten seconds and restart; the X32 starts in under a minute. Know in advance how to run **one microphone straight into a powered speaker**. Keep a small analogue mixer, or at least an active speaker with a microphone input, for this.
+## The spares kit
+Two XLR cables of each length, a tested dynamic microphone and stand, DI box, batteries, HDMI and SDI cables, USB cable, adapters, gaffer tape, torch, multitool, cable tester, headphones, small USB audio interface, printed patch sheet, USB stick with the scene.
+## The scientific method, under pressure
+1. **Define.** What exactly is wrong? For whom? Since when?
+2. **Protect.** Is anyone at risk? Turn down anything that is hurting people. Keep the service going.
+3. **Observe.** Meters, lights, ears. Do not touch anything yet.
+4. **Hypothesise.** Which single fault would explain *all* the symptoms?
+5. **Test** the most likely *or* the quickest to check.
+6. **Change one thing.** If it does not help, put it back.
+7. **Confirm** the repair.
+8. **Record** and prevent.
+The fifth step deserves thought. If one test takes 2 seconds and has a 20% chance of finding the fault, do it before a test that takes 3 minutes with a 40% chance.
+## Half-splitting
+In a chain of components, test the *middle* first. Each test removes half of the possibilities.
+@eq Tests needed ≈ log₂(number of stages)
+### Worked example: no sound from the left speaker
+The chain has eight stages: microphone, cable, stage box, preamp, channel, main bus, output, speaker.
+1. Test the middle: does the main bus meter move on the left? *Yes.* Stages 1–6 are good. (One test removed six stages.)
+2. Swap the left and right output cables at the console. The fault *stays* on the left speaker. The output is therefore good.
+3. Swap the cables at the speaker end. The fault stays with the left speaker. The cable is good.
+4. The speaker, or its power, is at fault. The mains lead was loose.
+Three tests in 40 seconds. Testing one stage at a time from the microphone would have taken eight.
+**Swap tests** are powerful since they need no instruments: exchange a suspect with a known good part, and see whether the fault *moves* or *stays*.
+## Reading symptoms
+|Pattern|Suggests|
+|One channel affected|Cable, microphone, socket, channel setting|
+|Eight channels affected|Routing block|
+|16 or 32 affected|Stage box, AES50 cable, its power|
+|Everything affected|Power, main mute, clock, output routing|
+|Intermittent with movement|Cable or connector|
+|Intermittent with time|Heat, radio, battery, computer|
+|Began after a change|That change|
+## Hum, buzz and noise
+|Sound|Source|Action|
+|Smooth hum, 50 or 60 Hz|Magnetic field, faulty shield|Move cable, change cable|
+|Buzz with 100/120 Hz and harmonics|Ground loop, power supply|Isolate, one power source|
+|Rasping that changes with lights|Dimmers|Separate power, cross cables at 90°|
+|Hiss, steady|Too much gain, noisy source|Rebuild gain structure|
+|Whine that changes with laptop activity|Laptop's charger|DI with ground lift, isolated USB|
+|Clicks at regular intervals|Digital clock|One master, check sample rate|
+|Crackle on movement|Connector, dirty control|Replace, clean|
+Trace hum by *disconnecting*, starting from the speaker: lower or unplug its input. If hum stops, go back one stage. The point at which it starts again reveals the place.
+! Never remove the safety earth from a mains plug to stop hum. It has killed musicians. Use audio transformers, ground-lift switches on DIs, and correct power distribution.
+## Feedback in a live service
+1. Lower the channel most recently raised by 3–6 dB. If unsure, lower the main by 3 dB for a moment.
+2. Identify the pitch. *Hoot* (250–500 Hz), *honk* (800 Hz–1 kHz), *squeal* (2–5 kHz), *whistle* (above 6 kHz).
+3. Find the cause. Is a hand around the grille? Has somebody walked in front of the PA? Is a wedge too high?
+4. Correct the cause, or make a narrow cut of 3–6 dB.
+5. Return the level slowly.
+## Wireless problems
+|Symptom|Likely cause|Response|
+|Short dropouts in one place|Multipath, blocked antenna|Move receiver antennas; keep line of sight|
+|Loss everywhere|Battery, wrong frequency|Swap to the backup microphone, then examine|
+|Bursts of noise|Interference|Scan and change frequency after the service|
+|Works, but weak|Transmitter gain or antenna|Compare RF and audio meters|
+Two meters exist on a receiver: **RF** (radio) and **AF** (audio). Good RF with no AF means a mute switch, capsule or its cable. No RF means battery, frequency or power.
+## The essential toolkit
+Cable tester; multimeter; known good microphone and 10 m cable; spare XLRs of several lengths; active DI; transformer isolator; adapters (6.35 mm, 3.5 mm, RCA, XLR); headphones; fresh batteries; torch; gaffer tape, labels and pen; screwdrivers and hex keys; USB drive with show files; spare AES50 cable; spare HDMI cable; phone charger. Check the kit every quarter.
+## Preventing the next failure
+Keep a **fault log**: date, symptom, cause, time to restore, prevention. Look at it each quarter. When a fault appears twice, change the *system* and not merely the part.
+@eq Availability = time working ÷ (time working + time failed)
+Reduce failure *frequency* through maintenance, and failure *duration* through spares and practice. For most churches the second is cheaper.
+## Guided laboratory: a fault-finding competition
+**Aim.** To practise method under time pressure. Work in two teams, with a prepared system and moderate level. Allow 90 minutes.
+1. Each team secretly introduces one fault for the other: a muted DCA, a pulled cable, a changed block, a dead battery, a wrong OBS source, an engaged pad, reversed left and right.
+2. The solving team gets one sentence, as a pastor would say it: "I can't hear the choir."
+3. They must *say their reasoning aloud* at each step. An observer writes down each test and what it proved.
+4. Stop the clock when the fault is cured *and* the cause explained.
+5. Discuss: which test removed the most possibilities? Which was wasted?
+6. Score five points for method, three for time and two for clear communication. Method counts most, because luck does not repeat.
+*Expected:* teams that touch equipment first are generally slower than teams that spend five seconds looking at meters.
+## Questions engineers ask
+**How do I stay calm?** Breathe out, look at the meters and speak slowly. Having a written sequence in front of you helps more than courage. Everyone finds this difficult at first.
+**Should I tell the congregation?** For anything over about 20 seconds, ask the leader to speak, pray or sing without amplification. Silence seems longest to those at the desk.
+**Is it right to restart the console during a service?** Only if it has truly stopped, and after the emergency microphone is working. A restart takes time and may not cure the fault.
+**How can I find an intermittent fault?** Change conditions one at a time: movement, temperature, time and load. Record when it happens. If it cannot be found, replace the most likely part and keep the old one *labelled as suspect*.
+**What should be repaired first after the service?** Whatever could harm someone, then whatever affects speech, then the rest.
+## Case study: the hum that came at 11:15
+A hum appeared in the PA every Sunday at about 11:15 and vanished after the service. In weekday tests there was none.
+**Analysis.** The log showed its time but not its cause. The team asked, "What else happens at 11:15?" The kitchen switched on two tea urns. They shared a circuit with the stage box. A volunteer switched on an urn on a Tuesday, and the hum appeared.
+**Solution.** An electrician supplied the audio system from its own circuit. In the meantime, the urns used an extension from another part of the building. The lesson was that a fault with a *schedule* has a cause with the same schedule.
+## Professional practice
+Report faults without blame. "The cable to input 5 failed at the connector" is useful, whereas "someone broke it" is not. A team that fears criticism hides small faults until they become large ones.
+## Key points
+- Define and observe before touching.
+- Split the chain in half, and use swap tests.
+- Let the *number* of affected channels point to the cause.
+- Never defeat a safety earth.
+- Restore first, repair later, and log everything.
+## Short-answer questions
+SQ: Eight channels, 9 to 16, fail at once. All others work. What are your first two checks?
+SA: The input routing block for channels 9–16, and then the source of that block, such as the second half of a stage box. A shared fault in a group of eight is very unlikely to be cables.
+SQ: A receiver shows full RF, but no AF. Where is the fault?
+SA: Between the capsule and the transmitter's audio stage: the mute switch, headset cable or connector, or transmitter gain. The radio link works.
+SQ: Why should a change that did not help be reversed before trying another?
+SA: Otherwise there are several unknown changes, which may hide the real cause or add new faults. One change at a time keeps evidence clear.
+## Further reading
+- Bill Whitlock, *Understanding, Finding and Eliminating Ground Loops*.
+- Shure and Sennheiser support pages on wireless troubleshooting.
+- David J. Agans, *Debugging: The 9 Indispensable Rules*.
+## Practical
+[] Ask a friend to create five faults. Fix each and record your time.
+[] Complete all the scenarios in the fault-finding trainer.
+[] Practise the "one microphone, one speaker" emergency setup in under three minutes.
+[] Assemble the spares kit.
+## Common mistakes
+- Changing several things at once and never learning the cause.
+- Putting a faulty cable back in the box.
+- Panic at the desk that draws more attention than the fault did.
+## Quiz
+Q: A channel has no reading on its input meter. Where is the fault?
+- After the main fader
+- In the speaker
+* At or before the preamp, or in the input routing
+- In the DCA
+= Nothing has reached the channel, so check microphone, cable, socket and routing.
+Q: How should you cure a ground loop hum from a laptop?
+- Remove the mains earth pin
+* Use a DI box or isolation transformer with ground lift
+- Boost 50 Hz
+- Turn on phantom
+= Break the loop on the audio side. Mains earth protects life.
+Q: Feedback starts and you do not know the source. What is the best immediate action?
+- Search the graphic EQ
+* Lower the main by about 6 dB
+- Restart the desk
+- Leave the building
+= It drops the entire system below the feedback point while you find the cause.
+Q: What does the half-split method mean?
+- Working with two people
+- Testing left and right speakers
+* Testing the middle of the path to find which half is faulty
+- Cutting the volume by half
+= Each test removes half of the possible causes.
+Q: A regular click appears every few seconds after connecting a digital device. What is most likely?
+* Two devices are not sharing a clock
+- A dying microphone
+- Too much compression
+- A blown fuse
+= Regular clicks are typical of clock mismatch.

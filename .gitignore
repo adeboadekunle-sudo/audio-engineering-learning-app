@@ -1,0 +1,15 @@
+# Signing key and other secrets: never commit
+keystore.properties
+*.jks
+*.keystore
+.env*
+
+# Build output
+.gradle/
+build/
+local.properties
+node_modules/
+web/data.js
+*.apk
+*.pdf
+*.zip

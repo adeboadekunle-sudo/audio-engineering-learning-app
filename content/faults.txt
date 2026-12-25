@@ -1,0 +1,200 @@
+=== 1 | The silent pulpit
+Two minutes before the sermon, the pulpit microphone makes no sound in the room. It worked at soundcheck. It is a condenser on channel 18.
+Q: What do you look at first?
+- The main graphic EQ
+* Channel 18's input meter while someone speaks
+- The amplifier rack
+- The OBS mixer
+= The meter splits the path in half immediately.
+Q: The meter shows nothing at all. The cable is firmly plugged in. What next?
+* Whether 48 V phantom is on for channel 18
+- The DCA level
+- The matrix routing
+- The compressor
+= A condenser without phantom is silent, and nothing after the preamp could cause an empty input meter.
+Q: Phantom is off. A volunteer loaded an old scene after soundcheck. How do you prevent a repeat?
+- Hide the desk
+- Use only dynamic microphones
+* Protect preamp settings with scene safe, and tidy old scenes
+- Leave the channel unmuted
+= Recall safes and clear scene names stop it happening again.
+=== 2 | Video without voice
+During the notices video, the room hears the sound but online viewers write "no audio".
+Q: The presentation computer enters Aux 1–2. What is most likely?
+- The stream key has expired
+* Aux 1–2 are not sent to buses 7–8
+- The projector is muted
+- OBS has the wrong frame rate
+= The room hears it, so it reaches the desk. The broadcast send is missing.
+Q: What do you do right now?
+* Raise the Aux 1–2 sends to buses 7–8
+- Restart OBS
+- Stop the video
+- Raise Main LR
+= Use Sends on Fader for bus 7 and bring up the aux channels.
+Q: How do you prevent it next week?
+- Use shorter videos
+* Save the send in the scene, and add "video sound on stream" to the checklist
+- Send Main LR to OBS
+- Remove the aux input
+= Fix the scene and the habit.
+=== 3 | The growing howl
+In the last chorus a low, growing tone builds up. The lead singer has moved in front of the left speaker with a wireless handheld.
+Q: What is your first action?
+- Find the frequency on the RTA
+* Lower the lead vocal fader a few dB, or the main if that is not enough
+- Mute the band
+- Add a gate
+= Stop the loop first. Analysis comes later.
+Q: What is the root cause?
+- A bad cable
+* The microphone is in front of the speaker's coverage
+- Too much compression on the drums
+- A flat battery
+= The microphone hears the speaker directly.
+Q: What is the best permanent solution?
+- A 12 dB cut at 200 Hz
+- A quieter singer
+* Mark the platform area the singer should stay in, or move the speakers forward
+- A different reverb
+= Geometry beats EQ.
+=== 4 | Hum from the laptop
+A steady low hum begins when the presentation laptop's audio cable is connected. It stops when the laptop's charger is unplugged.
+Q: What is this?
+* A ground loop
+- Feedback
+- A clock error
+- Clipping
+= The earth in the charger and the audio shield form a loop.
+Q: What is a safe cure?
+- Cut the earth pin off the plug
+* A stereo DI or isolation transformer in the audio path
+- A notch at 50 Hz on Main LR
+- Turn the hum down
+= Break the loop on the audio side only.
+Q: The service starts in one minute and you have no DI. What now?
+- Remove the mains earth
+* Run the laptop on its battery during the service
+- Cancel the video
+- Turn off the X32
+= A safe temporary measure. Buy the DI on Monday.
+=== 5 | Clicking stage box
+A new digital stage box works, but a sharp click comes every few seconds on all of its channels.
+Q: What does a regular click across all channels suggest?
+- A bad microphone
+* A clock or sync problem
+- Feedback
+- Low battery
+= All channels together points to the shared digital link.
+Q: Which setting do you check?
+- The compressor release
+* That the X32 is clock master at 48 kHz and the box follows on AES50
+- The matrix pan
+- Phantom power
+= One master only, one sample rate.
+Q: The sync is right but dropouts continue when somebody walks on the carpet. What is likely?
+* Static discharge into an unshielded cable; fit shielded Cat5e with bonded connectors
+- The channel is muted
+- The reverb is too long
+- The gain is too low
+= AES50 is known to be sensitive to static on unshielded cable.
+=== 6 | The hollow preacher
+Online, the pastor sounds distant and hollow. In the room it is clear. The pastor wears a headset and stands at the pulpit microphone.
+Q: What probably causes the hollow tone online?
+- Low bitrate
+* Both the headset and pulpit microphone are open in the broadcast mix
+- Too much bass
+- The wrong key frame interval
+= One voice in two microphones causes comb filtering.
+Q: How do you confirm it quickly?
+* Mute the pulpit microphone's broadcast send and listen
+- Restart the stream
+- Replace the headset
+- Change the camera
+= Change one thing and listen.
+Q: The hollow tone is gone, but there is still too much room. What else is likely open?
+- The kick drum
+* The congregation microphones
+- The projector
+- The talkback
+= Lower ambient microphones during speech.
+=== 7 | The freezing stream
+Viewers report freezes. OBS shows 9% dropped frames (network), and encoding is healthy.
+Q: What type of problem is this?
+- Graphics card
+* Upload connection
+- Camera cable
+- Audio driver
+= "Dropped (network)" means that data cannot leave fast enough.
+Q: What should you do during the service?
+- Raise the bitrate
+* Lower the bitrate and stop other uploads on the network
+- Add a camera
+- Change the microphone
+= Reduce what you are asking the connection to carry.
+Q: You find that the streaming computer uses guest Wi-Fi. What is the lasting fix?
+* A wired connection on a production network
+- A longer Wi-Fi password
+- A new webcam
+- 60 fps
+= Wired, separate and tested on a Sunday.
+=== 8 | Late lips
+Every online viewer sees lips move after the words are heard.
+Q: Which is early?
+- The video
+* The audio
+- Neither
+- The lyrics
+= The sound arrives first because the video chain takes longer.
+Q: At 25 fps the clap test shows a difference of 4 frames. What sync offset do you add to the audio?
+- 40 ms
+- 100 ms
+* 160 ms
+- 400 ms
+= 4 × 40 ms = 160 ms.
+Q: After an hour the difference has grown. What do you check?
+- The offset again
+* Sample rates and clocks: everything at 48 kHz
+- Loudness
+- The white balance
+= A drifting error means that the clocks disagree.
+=== 9 | Bass here, no bass there
+The bass is thin in the central aisle but heavy at both sides, since the speakers were rewired.
+Q: What is the first suspect?
+* One speaker's polarity is reversed
+- The bass player's strings
+- Too much compression
+- The wrong scene
+= Where distances are equal, opposite polarity cancels the lows.
+Q: How do you test it?
+- Raise the bass by 10 dB
+* Flip polarity on one side and listen in the centre with mono bass
+- Swap microphones
+- Add delay to both
+= The setting with more bass is right.
+Q: Flipping polarity cures it. Where should the permanent repair be made?
+* At the miswired cable or connector
+- Leave the polarity button on for ever
+- On the kick channel
+- In OBS
+= Fix the fault itself, so that nobody is confused later.
+=== 10 | No microphones on Sunday
+On Sunday morning every channel shows no input. On Friday the team held a virtual soundcheck.
+Q: What do you check first?
+- Every microphone cable
+* Input routing: it may still be set to Card
+- The speakers
+- The main EQ
+= All channels at once after a virtual soundcheck means routing.
+Q: What is the fastest repair?
+* Load the saved live routing preset
+- Reset the desk completely
+- Re-plug all 32 cables
+- Update the firmware
+= That is exactly why you save routing presets.
+Q: How do you make sure it is right?
+- Look at the scribble strips
+* Speak into a microphone and see its meter move
+- Restart the computer
+- Load another scene
+= Prove it with a real signal.

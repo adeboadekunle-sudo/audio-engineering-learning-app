@@ -1,0 +1,742 @@
+=== 17 | Broadcast audio fundamentals
+obj: Explain why the FOH mix fails online; Build an independent broadcast mix; Use congregation microphones; Monitor accurately
+intro: A viewer at home hears your church through a phone, a television or a pair of earbuds, in a room you have never seen. Nothing from the platform reaches them except what you send. This lecture explains how loudness is measured, how a broadcast mix is built from the beginning, and how to judge it reliably from inside a noisy building.
+## Why the main mix does not work online
+In a small church, people hear the speakers **plus** the drums, guitar amps and singers directly. So the FOH engineer turns the drums down in the PA. If that main mix goes to the stream, online listeners get a loud dry vocal, faint drums and no room.
+|FOH|Broadcast|
+|Adds to what is already audible|Must contain everything|
+|Room provides reverb|Reverb must be added|
+|Limited by feedback|No feedback risk|
+|Mostly mono|True stereo|
+|Wide dynamic range is exciting|Must work on a phone in a kitchen|
+|Heard at 85 dB|Heard at 60–70 dB|
+## Three ways to feed a stream
+1. **Main LR copy**: easy and poor. Emergency only.
+2. **Main LR plus extra**: a matrix with the main mix, plus drums and room microphones. Better, but FOH moves still reach the stream.
+3. **Dedicated stereo buses**: your plan, buses 7–8. Independent, and the goal of this phase.
+A more advanced fourth way is a separate console or DAW fed by AES50 or USB, with its own engineer.
+## Building the mix on buses 7–8
+Work in closed headphones in another room, or with the PA off using a recording.
+1. Lead vocal first. Set the send so it sits clearly on top.
+2. Kick, bass and keys to support it.
+3. Drums: more overhead and snare than you use in the room.
+4. Backing vocals, panned.
+5. Effects returns at a level that suits headphones.
+6. Congregation microphones last.
+7. Check on a phone speaker, then in mono.
+> With pre-fader sends, your FOH fader rides do **not** reach the stream. If one person runs both, some engineers prefer post-fader sends for speech and lead vocal, so that rides carry over. Pre-fader gives independence; post-fader gives convenience. Choose deliberately.
+## Congregation and ambient microphones
+A stream without the congregation sounds like a rehearsal. Use two condensers at the front of the platform's outer edges, facing the people and away from the PA.
+- Low cut at 150–200 Hz, and a small cut where the PA is strongest.
+- Route them **only** to buses 7–8 (and lightly to IEMs), never to Main LR.
+- Raise by 4–8 dB between songs and during responses; lower them during the sermon.
+- They hear the PA late: at 10 m that is about 29 ms. If the stream sounds echoey, lower them, or delay the direct sources on the broadcast bus to line up.
+## Speech first
+Online attendance falls quickly when speech is hard to follow. Keep sermon level within about 2–3 dB of the music's *perceived* loudness. Music often feels fine while speech is 8 dB too quiet.
+## Monitoring
+- Closed-back headphones with a fairly flat response. Learn how known recordings sound on them.
+- Listen to **what the audience hears**: the actual stream on a phone, not only the desk.
+- Keep the level moderate and take breaks. Tired ears add treble.
+- Solo the matrix, not the main bus, when you check broadcast.
+## Why the main mix fails on a stream
+Suppose the vocal and the drums sound equal in the hall. The drums reach 85 dB SPL acoustically, and the PA supplies the vocal at 85 dB. In the console, the drum channels are almost off, because the room needs no help. Take that main mix to the stream, and the drums have disappeared.
+@eq What the room hears = PA + acoustic stage sound + reverberation
+@eq What the stream hears = the console mix only
+The smaller the hall, the larger the difference. In a stadium the console mix supplies nearly everything, so a feed from the main mix is tolerable there. In a hall for 120 people it is almost always poor.
+## Loudness in depth
+Peak meters show electrical limits. They do not show how loud something seems. The international recommendation **ITU-R BS.1770** defines a measurement which:
+1. Filters the signal to approximate hearing (**K-weighting**: a high shelf of about +4 dB and a low cut).
+2. Averages the energy over time in each channel.
+3. Ignores silence and quiet passages by **gating** (below −70 LUFS, and then more than 10 LU below the running average).
+|Measurement|Window|Use|
+|Momentary (M)|400 ms|Watching quick changes|
+|Short-term (S)|3 s|Balancing songs and speech live|
+|Integrated (I)|Whole programme|The delivery target|
+|Loudness range (LRA)|Statistical spread|How dynamic the programme is|
+|True peak (dBTP)|Between samples|Avoiding clipping after encoding|
+One **LU** is one decibel of loudness. LUFS and LKFS are the same unit.
+### Targets by destination
+|Destination|Typical integrated target|True peak|
+|European television (EBU R 128)|−23 LUFS|−1 dBTP|
+|YouTube playback reference|About −14 LUFS|−1 dBTP|
+|Podcast, stereo|−16 LUFS|−1 dBTP|
+|This course, live service|−16 to −14 LUFS|−1 dBTP or lower|
+Services that normalise turn loud programmes *down*. Many do not turn quiet ones *up*, and live streams may not be normalised in the same way as uploads. A mix forced to −9 LUFS gains nothing and loses its dynamics.
+### Worked example: correcting a whole recording
+A recorded service measures −21.5 LUFS integrated with a true peak of −4.0 dBTP. The target is −16.
+1. Gain needed: −16 − (−21.5) = +5.5 dB.
+2. New true peak: −4.0 + 5.5 = +1.5 dBTP. That exceeds −1.
+3. A limiter must therefore reduce the largest peaks by about 2.5 dB.
+4. This is modest and usually inaudible. If the figure were 8 dB or more, compress the loudest sources or ride their levels first, instead of asking the limiter to do it.
+## Building the broadcast mix from nothing
+Work with isolating headphones or in another room, using a virtual soundcheck.
+1. **Speech anchor.** Set the pastor at −18 LUFS short-term. Everything else is judged against this voice.
+2. **Lead vocal.** Match its apparent loudness to the speech, or 1–2 LU higher.
+3. **Bass and kick.** Bring in until the lows support the voice. Check on a small speaker.
+4. **Snare and overheads.** These need far more level than in the PA.
+5. **Keys and guitars.** Pan for width, and protect 2–4 kHz.
+6. **Backing vocals** and choir, panned 30–50% each side.
+7. **Talking drum and percussion**, opposite the guitar.
+8. **Effects**, about 6–10 dB more than in the room.
+9. **Congregation**, by ear, until the mix sounds *live*.
+10. **Bus processing**, 1–2 dB of compression and a limiter.
+## Congregation microphones done well
+These microphones turn a studio-like mix into a church service.
+**Choice and position.** Two small-diaphragm cardioid condensers or a pair of short shotguns, mounted high at the front, aimed at the middle of the congregation, with the PA speakers in their rejection zone. Keep them well away from any single loud singer.
+**Processing.** Low cut 150–200 Hz. Cut 2–3 dB at 300 Hz if the hall is boomy. Compress gently, 2:1. Pan hard left and right.
+**Time.** PA sound reaches the congregation microphones late. At 10 m it is 29 ms behind the direct channels. Kept at least 12 dB below the direct sound, it is heard as space. If it is louder, it becomes an echo. Two remedies are possible: delay the *direct* mix by the same amount in the broadcast path, or ride the microphones down when the PA is loud.
+|Moment|Congregation level|
+|Loud song|−15 to −20 dB|
+|Congregation sings alone|−3 to −6 dB|
+|Sermon|−20 to −25 dB|
+|Applause, "Amen"|Up briefly|
+|Private ministry or prayer|Off|
+The last line is a pastoral matter, not a technical one. Agree a policy on what is broadcast when people are praying aloud.
+## Monitoring you can trust
+- Use closed, isolating headphones or isolating in-ears. In a hall at 88 dBA, open headphones are useless.
+- Keep headphone level steady. Mark the control.
+- Check the *returned stream* on a phone, at least three times per service.
+- Compare against a known professional live recording at matched loudness.
+- Use an RTA to confirm bass, because headphones misjudge it.
+- Take breaks from headphones. Tired ears choose too much treble.
+A second operator in a separate, treated room is the ideal arrangement. A vestry with two small monitors and carpets is a real improvement over the back row.
+## Guided laboratory: the empty-room comparison
+**Aim.** To hear exactly what your online congregation hears. Allow 90 minutes, using a recorded service.
+1. Find a recent stream. Listen to ten minutes on a phone speaker, then on earbuds, then on a television. Note the first thing that annoys you each time.
+2. Measure integrated loudness and true peak for a song and for the sermon separately. *Expected in an untreated stream:* the sermon is 5 to 10 LU quieter than the songs.
+3. Using a multitrack, build a new mix in the order given above.
+4. Aim for speech and songs within about 3 LU of each other. Check the short-term meter.
+5. Bring up the congregation microphones until you notice them, then lower them by 3 dB.
+6. Listen on the same three devices, and compare notes.
+Keep both versions. Play them to the church's leaders, for they explain the need for a separate broadcast mix better than any argument can.
+## Questions engineers ask
+**Can one person mix the hall and the stream?** Yes, if the stream is designed to look after itself: subgroups or post-fader speech, modest compression and a limiter. Quality is limited, but honest.
+**Is mono acceptable?** Mono is far better than bad stereo. Many viewers use one speaker. Begin in mono, and add width when the balance is right.
+**Why does the stream sound duller than my headphones?** Data compression, a limiter working too hard, or your headphones flattering the highs. Compare the platform's playback with your local recording.
+**Should I add compression until it is "radio loud"?** No. Aim for a small difference between speech and song, and leave the climaxes alone.
+**How loud should applause be?** Lower than the music. Applause is dense and bright, and it quickly triggers limiters.
+## Case study: beautiful in the hall, broken at home
+A member recovering from surgery wrote that she "could hear the talking drum and the organ, but no singing at all".
+**Analysis.** The stream took Main LR through a matrix. The lead vocal had been lowered in the PA because the singer's wedge was audible throughout the small hall. Online there was no wedge. A phone also reproduced nothing below 200 Hz, so the organ's middle register dominated.
+**Solution.** The team built an independent mix on buses 7–8, anchored on speech, checked on a phone. They added a role to the rota: a trusted member at home who sends one message after the first song. She became that person.
+## Professional practice
+Agree the broadcast policy in writing with church leaders: target loudness, what is never transmitted, who may stop the stream, and how long recordings are kept. It protects the operator from having to decide alone during a sensitive moment.
+## Key points
+- The stream hears only the console. Build a mix that contains everything.
+- Balance to short-term loudness, and deliver to integrated loudness with a true-peak ceiling.
+- Anchor the mix on speech.
+- Congregation microphones supply life. Manage their timing, level and privacy.
+- Trust isolated monitoring, small-speaker checks and an honest listener at home.
+## Short-answer questions
+SQ: Why does a small hall need an independent broadcast mix more than a large arena?
+SA: In a small hall much of the sound is acoustic and is therefore missing from the main mix. In an arena almost everything is amplified, so the main mix is closer to complete.
+SQ: A stream measures −12 LUFS with a loudness range of 3 LU. What do these numbers suggest?
+SA: It is louder than typical targets and has very little variation, so it is probably over-compressed or over-limited. Playback may be turned down, leaving a flat, tiring mix.
+SQ: Why are congregation microphones gated or lowered during loud songs?
+SA: They pick up the PA late, which adds comb filtering and reverberation to the direct mix. Lowering them preserves clarity, while the music masks the lost ambience.
+## Further reading
+- EBU R 128 and EBU Tech 3343, loudness normalisation and practical guidelines (free).
+- ITU-R BS.1770, algorithms to measure programme loudness (free).
+- Bob Katz, *Mastering Audio: The Art and the Science*.
+## Practical
+[] Record Main LR and buses 7–8 at the same time for one song. Compare them on a phone.
+[] Build a broadcast mix with the PA muted.
+[] Set up two congregation microphones and find the level where you *miss* them when muted.
+[] Ask two online viewers what they could not hear.
+## Common mistakes
+- Checking the stream while standing in the room and hearing the PA.
+- Forgetting to send the effects or video playback to the broadcast buses.
+- Congregation microphones left up during the sermon, adding room echo to speech.
+## Quiz
+Q: Why does the stream often lack drums when fed from Main LR?
+- OBS filters drums
+* In the room the acoustic drums are loud, so FOH uses little of them in the PA
+- USB cannot carry low frequencies
+- The drum channels are mono
+= Main LR contains only what the room needed added.
+Q: Where should congregation microphones be routed?
+- To Main LR
+* To the broadcast buses only, perhaps lightly to IEMs
+- To the wedges
+- To every bus
+= In the PA they would cause feedback.
+Q: You ride the lead vocal at FOH but the stream does not change. Why?
+- The matrix is muted
+* The broadcast send is pre-fader
+- The DCA is broken
+- OBS has cached it
+= Pre-fader sends ignore the fader, which is the independence you asked for.
+Q: What does the broadcast mix usually need more of than FOH?
+- Feedback control
+* Reverb and ambience
+- Sub-bass level
+- Volume
+= Close microphones contain little natural room sound.
+Q: What is the most truthful check of the stream?
+- The meters on the X32
+- The headphones on Main LR
+* The live stream itself on a typical phone
+- The FOH speakers
+= It includes every stage the audience's sound passes through.
+
+=== 18 | X32 broadcast routing
+obj: Route the broadcast bus through a matrix to OBS; Apply EQ, compression and limiting; Set healthy levels at every stage; Provide a backup path
+intro: Knowing what the broadcast mix should sound like is half the work. This lecture is about carrying it from the console to the computer without loss, delay or accident, and proving at each point that the signal is right. It is the most procedural lecture in the course, and is best studied at the desk.
+## The full path
+@fig bcast
+**Channels and effects returns → buses 7–8 (linked) → Matrix 1–2 (linked) → card outputs 1–2 → USB → OBS**
+Why use a matrix after the bus? It gives a final level control, extra EQ and a limiter, and lets you add another source, such as a video playback bus.
+## Step by step
+1. Link buses 7 and 8. Name them BCAST L and R. Set the tap to pre-fader.
+2. On each channel, set the send level and pan to 7–8. Include effects returns, aux playback and the MODX8.
+3. Check that buses 7–8 are **not** assigned to Main LR.
+4. Link matrices 1 and 2. On buses 7–8, set the matrix send to 0 dB.
+5. Do not send Main LR to these matrices.
+6. Route Matrix 1–2 to card outputs 1–2, as in week 6.
+7. Protect buses 7–8 and matrices 1–2 with scene safe.
+8. Confirm with pink noise, then remove it before opening the stream.
+> Pan check: send a tone hard left and confirm that only the left meter in OBS moves. Swapped or summed channels are easiest to catch now.
+## Processing
+|Stage|Setting|Purpose|
+|Bus EQ|Low cut at 30–40 Hz|Remove rumble that phones cannot play|
+|Bus EQ|Cut of 1–2 dB at 250–350 Hz|Reduce build-up|
+|Bus compressor|2:1, attack 30 ms, release 150–250 ms, 2–4 dB reduction|Hold the mix together|
+|Matrix limiter|10:1 or higher, fast attack, threshold about −6 dBFS|Catch unexpected peaks|
+Music and speech need different things. If the sermon is quiet, raise the speech sends or add compression to the speech channel rather than crushing the whole bus.
+## Levels through the chain
+|Point|Target|
+|Channel input|Average −18 dBFS|
+|Bus 7–8 master|Average −18 to −16, peaks below −6|
+|Matrix 1–2|Peaks below −6 dBFS|
+|OBS meter|Speech around −20 to −12, peaks below −6 before final gain|
+|Stream|−16 to −14 LUFS integrated, true peak ≤ −1 dBTP|
+The final rise to −16 or −14 LUFS is easiest in OBS with a gain and a limiter, where it cannot affect anything in the building.
+## USB interface notes
+- Install the current driver for X-USB or X-LIVE on Windows. macOS and Linux use built-in class-compliant support.
+- Set the desk, driver, Windows sound panel and OBS all to **48 kHz**.
+- Use a USB cable under 3–5 m, straight into the computer, not through a hub.
+- Turn off USB power saving.
+- Keep only one application in control of the ASIO driver.
+## A backup path
+USB can fail. Send Matrix 1–2 to two XLR or aux outputs too, into a small USB interface or a camera's line input. In OBS keep that source muted and ready. Test it monthly.
+> If the computer's earth causes a hum on the analogue path, use a stereo isolation transformer. Never remove a mains earth.
+## The complete signal path, stage by stage
+|Stage|Setting|Correct indication|
+|1. Channel sends to bus 7–8|Pre-fader for music; level by broadcast mix|Send meters or lit sends|
+|2. Bus 7–8|Stereo link, fader 0 dB, not assigned to Main LR|Average −18 to −20 dBFS|
+|3. Bus processing|Gentle EQ and compression|1–2 dB reduction|
+|4. Bus to matrix 1–2|0 dB, post-fader|Matrix meters move|
+|5. Matrix processing|Limiter, ceiling −3 to −6 dBFS peak|Occasional reduction|
+|6. Output slot|Assigned to matrix 1 and 2|Slot meter|
+|7. Card output block|Block containing that slot|Card meter|
+|8. Computer driver|48 kHz, X-USB device present|Device listed|
+|9. OBS source|Correct pair of channels|OBS meter, both sides|
+Whenever something is wrong, find the first stage where the indication fails. The fault lies between it and the stage before.
+## Building it: procedure at the console
+1. Save the current scene first, under a new name.
+2. Link buses 7 and 8 as a stereo pair. Name them "BC L" and "BC R", and colour them.
+3. Set the tap for the pair to pre-fader.
+4. Remove the pair's assignment to the main stereo bus. Otherwise the broadcast mix is heard in the hall.
+5. Select matrices 1 and 2, link them, and set their only input as bus 7–8 at 0 dB.
+6. Set the matrix limiter. Raise the matrix fader to 0 dB.
+7. Assign two free output slots to matrix 1 and 2, post-fader.
+8. Set a card output block to include these slots, and write down which card channels result.
+9. Send a tone panned left, then right. Confirm the destination each time.
+10. Save the scene, export it to USB, and update the patch sheet.
+> Make the backup path at the same time. Send the same matrix to two spare XLR outputs, and run them to a simple USB audio interface or the camera's audio input. Two independent paths cost one cable.
+## Getting multichannel USB into OBS on Windows
+OBS's standard capture on Windows generally sees only one pair of channels, usually 1–2. There are four approaches.
+|Approach|Advantages|Drawbacks|
+|Place the mix on card channels 1–2|Simple; no additional software|Uses the DAW's first two tracks|
+|ASIO source plug-in in OBS|Choose any channels|Plug-in must match the OBS version; ASIO is often used by one program at a time|
+|Route in a DAW or a virtual mixer|Flexible, allows plug-ins|More latency and more to fail|
+|Separate USB interface fed by XLR|Independent of the console's USB|One extra conversion, one more device|
+For volunteers, choose the first and keep the fourth as backup. On macOS, an *aggregate* or multi-output device in Audio MIDI Setup and OBS's channel selection give similar control.
+**Computer settings that matter.** Set the sample rate to 48 kHz in the driver, in the operating system and in OBS. Disable all operating-system "enhancements". Turn off USB power saving. Plug directly into the computer, and always into the same port. Disable notification sounds, or send them to another device.
+## Gain structure from desk to encoder
+### Worked example
+The matrix averages −20 dBFS with peaks at −8 dBFS. The target is −16 LUFS integrated with peaks below −1 dBTP.
+1. For typical mixed programme, LUFS is close to the RMS average in dBFS. Estimate −20 LUFS.
+2. Gain needed: +4 dB. Peaks become −4 dBFS.
+3. Apply the 4 dB at *one* point: a gain filter in OBS, or the matrix fader. Not both.
+4. Place a limiter at −2 dB after the gain in OBS, purely as a safety device.
+5. Confirm with a loudness meter on a recording of ten minutes, because estimates are not measurements.
+Keep 0 dB on every other fader. When a level is wrong later, you know the one place to look.
+## Safety separation between FOH and broadcast
+With one operator, FOH is always the priority. Design the broadcast mix so that it survives neglect.
+- Send speech channels post-fader, so rides reach the stream.
+- Use a slightly stronger vocal compressor on the broadcast side through double-patched channels.
+- Tie the congregation microphones to a DCA.
+- Give the matrix limiter 1–3 dB of work in the loudest song.
+- Leave EQ changes at FOH small, because pre-fader sends still include them.
+With two operators, the second uses X32-Edit or a tablet, locked to buses 7–8 and matrices 1–2. Agree one rule: **nobody touches preamps after soundcheck without telling the other.**
+## Commissioning test and fault isolation
+|Test|Pass criterion|
+|Tone at −18 dBFS on the bus|OBS shows −18 dBFS on both sides|
+|Left-only and right-only tones|Correct side only|
+|Mute Main LR|Stream unaffected|
+|Lower an FOH music fader|Stream unaffected|
+|Lower the pulpit fader|Stream follows|
+|Unplug USB for five seconds|Backup path carries on; OBS recovers or a known restart is documented|
+|60-minute recording|No clicks, no drift, no dropouts|
+Common symptoms: **sound in one ear** means only one slot is assigned, or OBS is reading a mono device; **robotic or clicking sound** means sample rate mismatch or clock trouble; **echo** means that two OBS sources carry the same audio, or the desktop audio device is also enabled; **delay growing over an hour** indicates two devices with independent clocks.
+## Guided laboratory: prove the chain with a tone
+**Aim.** To commission the broadcast path and leave a written record. Allow 90 minutes, with the PA muted.
+1. Print the nine-stage table. Add two columns: *measured level* and *pass or fail*.
+2. Send a 1 kHz tone at −18 dBFS to buses 7–8, panned to the centre.
+3. Read each stage in turn and write down its level. *Expected:* the same figure at every stage at unity. A change of 3 or 6 dB points to a pan law, a mono sum or a double path.
+4. Pan the tone left, and confirm that only the left meter in OBS moves.
+5. Record two minutes in OBS. Open the file and measure its level. It must agree with the meter.
+6. Now play music and lower Main LR to −∞. The stream must not change.
+7. Break the chain at one stage, chosen by a colleague, and find it with the table.
+8. Date and sign the sheet, and keep it with the patch documents.
+**Interpretation.** From now on, any fault can be found by comparing one Sunday's levels with this sheet. The sheet is worth more than the knowledge of the person who made it, because it is available when they are not.
+## Questions engineers ask
+**Does the USB card carry the sound late?** Slightly. The delay is small compared with the camera's, so correct the total once, in OBS.
+**Why does OBS see only two channels?** Its normal capture opens the device as stereo. Put the stream mix on the first pair, or use another method from the table above.
+**Can I record multitrack and stream from one computer?** Often, but test for a full two hours. A second computer or a recorder built into the desk is safer.
+**Should the broadcast bus have EQ?** Only for the character of the whole mix: perhaps a low cut at 30–40 Hz and 1–2 dB of shaping. Fix single sources at their channels.
+**What if I need the matrix elsewhere?** Buses 7–8 can go directly to output slots. You lose one stage of level control and limiting, so replace these in the bus or in OBS.
+## Case study: the silent Christmas stream
+Ten minutes before a carol service, OBS showed no audio. The console meters were normal. The team restarted the computer twice.
+**Analysis.** Following the path took 90 seconds: stage 4 was good, stage 6 was good, and stage 7 showed that the card output block had been changed to "Local 1–8" for a rehearsal recording on Thursday. The computer had never been at fault.
+**Solution.** The block was restored. The team then put routing into recall safe, created a "Recording" routing preset and a "Service" routing preset, and added "check matrix meter in OBS" to the pre-flight.
+## Professional practice
+Label the USB lead and its port, and fix the lead so that it cannot be pulled out. Many "routing faults" are a cable moved by a cleaner or a guest.
+## Key points
+- Nine stages, each with an indication. Find the first that fails.
+- Remove the broadcast bus from Main LR.
+- Put the broadcast mix on card channels 1–2, unless you have a good reason not to.
+- Apply loudness gain once, then limit.
+- Build and test the backup path at the same time as the main path.
+## Short-answer questions
+SQ: The hall hears a strange doubled mix as soon as bus 7–8 is raised. What is the likely cause?
+SA: The broadcast bus is still assigned to the main stereo mix, so its content is added to the PA.
+SQ: Why should loudness gain be applied at one place only?
+SA: It keeps the rest of the path at unity, so levels are predictable and faults are easy to trace. Several small gains raise noise and make clipping points hard to find.
+SQ: Which test proves that the stream does not depend on the FOH main fader?
+SA: Mute Main LR, or lower its fader, while music plays and confirm that the OBS meter and the recorded file do not change.
+## Further reading
+- Behringer, *X-USB* driver and card documentation.
+- OBS Studio knowledge base: audio sources and audio settings.
+- Drew Brashler, videos on X32 broadcast mixes and USB routing.
+## Practical
+[] Build the full path and confirm levels at each point in the table.
+[] Do the hard-left pan test.
+[] Pull the USB cable during a private test and switch to the backup within 30 seconds.
+[] Save this routing as a preset and write the path on a card beside the computer.
+## Common mistakes
+- Buses 7–8 also assigned to Main LR, which doubles everything in the room.
+- Muted matrix master after a scene change.
+- Desk at 44.1 kHz and computer at 48 kHz, giving clicks or slow drift.
+## Quiz
+Q: Why put a matrix after the broadcast bus?
+- It is needed for USB
+* It adds an independent final level, EQ, limiter and extra sources
+- It removes latency
+- It makes the mix mono
+= It is the output stage for that destination.
+Q: Everything in the room gets louder when you raise buses 7–8. What is wrong?
+- The matrix is unlinked
+* Buses 7–8 are assigned to Main LR
+- OBS monitoring is on
+- The card is in 32-channel mode
+= The broadcast mix must not feed the PA.
+Q: What sample rate should every device use?
+- 44.1 kHz
+* 48 kHz
+- 96 kHz
+- Any, as long as they differ
+= 48 kHz is the standard for video. Mismatches cause clicks and drift.
+Q: Where is it safest to add the last few dB of loudness for the stream?
+- At the preamps
+- On Main LR
+* In OBS, with gain followed by a limiter
+- On the DCAs
+= It affects nothing else in the building.
+Q: After changing scenes the stream goes silent. What should you check first?
+* The matrix and bus masters, and their mutes
+- The speaker cables
+- The stream title
+- The phantom power
+= A scene may have changed them. Scene safe prevents it next time.
+
+=== 19 | OBS Studio mastery
+obj: Organise scenes and sources; Set audio, video and encoder correctly; Use filters and transitions; Record a clean backup
+intro: OBS Studio is a live production switcher, audio mixer, recorder and encoder in one free program. Its flexibility is also its risk, because nothing prevents a careless layout. This lecture teaches a structured design that volunteers can operate, and explains the settings beneath it.
+## Why OBS
+OBS Studio is free, open source, has no watermark and runs on Windows, macOS and Linux. It is the best free choice for this job, so keep it. What improves a church setup is adding specialised free tools beside it: FreeShow for lyrics, Companion for control, Youlean for loudness.
+## How it is organised
+- A **source** is one thing: a camera, image, text, audio input or browser page.
+- A **scene** is an arrangement of sources.
+- A **scene collection** holds all your scenes; a **profile** holds output settings.
+- **Studio Mode** shows preview and programme side by side, so you check before you cut.
+@fig obs
+### A church scene set
+|Scene|Contents|
+|Starting soon|Loop, countdown, quiet music|
+|Wide|Whole platform|
+|Preacher|Close camera|
+|Preacher + scripture|Camera with lower third|
+|Worship|Camera with lyrics lower third|
+|Slides full|FreeShow output full screen|
+|Offering/notices|Graphic|
+|Technical difficulty|Static card, no audio|
+|Ending|Thank-you card|
+> Build a scene called "Audio" holding your X32 source, then add that scene inside every other scene. The sound then never cuts when you switch. Setting the X32 as a global audio device in Settings does the same.
+## Video settings
+|Setting|Start with|
+|Base and output resolution|1920 × 1080|
+|Frame rate|25 or 30 fps, matching the cameras|
+|Colour|NV12, Rec. 709, limited range|
+In countries with 50 Hz mains, use 25 or 50 fps with a shutter of 1/50 or 1/100, to avoid flicker from lights.
+## Streaming settings
+|Setting|Value|
+|Encoder|Hardware (NVENC, Quick Sync, AMF, Apple) if available; otherwise x264 "veryfast"|
+|Rate control|CBR|
+|Video bitrate|4,500–6,000 kbps to start at 1080p25/30|
+|Keyframe interval|2 seconds|
+|Audio|AAC, 48 kHz, 160–320 kbps|
+YouTube recommends 2-second keyframes and now lists higher 1080p bitrates than this starting point. Check its current encoder page, and raise the bitrate only if your upload has room. Keep the total under about half of your *measured* upload speed.
+! The stream key is a password. Anyone holding it can broadcast on your channel. Do not show it on a screen share, and reset it if it leaks.
+## Audio in OBS
+1. Settings → Audio: 48 kHz, stereo.
+2. Disable desktop audio unless you need it, so notification sounds stay off the stream.
+3. Add the X32 as an Audio Input Capture (or the ASIO plugin on Windows).
+4. Filters, in this order: optional gain, optional compressor, **limiter at −1 to −2 dB** last.
+5. In Advanced Audio Properties check that monitoring is off, or you may create a loop.
+Do not use OBS noise suppression on music. It treats sustained sounds as noise.
+## Transitions and graphics
+Use cuts most of the time and a 300–500 ms fade for slower moments. Keep novelty transitions for nothing. Test text at phone size: if you cannot read it on a 6-inch screen, enlarge it.
+## Recording
+Record locally as well as streaming, at higher quality. Use **MKV** (or hybrid MP4), because an ordinary MP4 is lost if the computer crashes. Remux to MP4 afterwards from the File menu. Allow about 7 GB an hour at 16 Mbps.
+@tool calc | Work out bitrate and storage
+## How OBS is organised
+|Object|Meaning|Analogy|
+|Profile|Output settings: resolution, bitrate, destination|Transmitter settings|
+|Scene collection|All scenes and sources|The show file|
+|Scene|One picture and sound arrangement|A preset on a vision mixer|
+|Source|A single element: camera, image, text, audio|An input|
+|Filter|Processing on a source or scene|An insert|
+|Transition|How scenes change|A crossfade|
+Create one profile called "Sunday 1080p30" and another called "Emergency 720p30". Switching between them, while the stream is stopped, changes everything at once.
+**Sources are shared.** When you add an existing source to a second scene, it is a *reference*. Changing its filter changes it everywhere. Position and size belong to the scene. Use this: create one source per camera, and reference it.
+**Nested scenes.** Put a camera, its colour filter and the lower third into a scene of its own, then place that scene inside others. Correct it once and every scene follows.
+## A scene design for a church
+|No.|Scene|Contents|Used|
+|1|Starting soon|Loop, countdown, music|15 minutes before|
+|2|Wide|Camera 1|Safe shot, always works|
+|3|Worship lead|Camera 2, lyrics lower third|Songs|
+|4|Band|Camera 3|Instrumental breaks|
+|5|Preacher|Camera 2, name title on demand|Sermon|
+|6|Preacher + slide|Slide 65%, camera 35%|Points and scriptures|
+|7|Full slide|Presentation feed|Notices|
+|8|Prayer|Wide shot or still, quiet pad|Private moments|
+|9|Technical fault|Still card, music|Emergencies|
+|10|Closing|Contacts, giving details, next meeting|End|
+Number them and give each a hotkey. Put the main audio source in a scene called "AUDIO", nested in all the others, or add it as a global audio device, so that sound *never* changes when the picture does.
+## Studio mode and operating discipline
+In **Studio Mode** the left picture is a preview and the right is live. Every change is prepared on the left, checked, and then sent with a transition. Speak or think three words: *preview, check, take*.
+- Use a cut on the beat in fast songs and a 500–1,000 ms fade in slow ones.
+- Hold a shot for at least 4–6 seconds in worship and 10–20 seconds in preaching.
+- Never move a live source with the mouse.
+- After every change, look at the *program* picture for two seconds.
+## Audio within OBS
+OBS is not the place to mix, but it needs correct settings.
+1. Settings, Audio: 48 kHz, stereo. Disable default desktop audio and microphone devices.
+2. Add one audio input capture for the X32 feed.
+3. Filters in this order: gain (if required), then a limiter at −2 dB.
+4. Open *Advanced Audio Properties*. Set the source to tracks 1 and 2.
+5. Set *monitoring* to off for normal work. "Monitor and output" can create echoes.
+**Sync offset.** Sound normally reaches OBS before the picture, since cameras and capture devices take time.
+### Worked example: measuring lip sync
+1. Film someone clapping, with the microphone live, and record 10 seconds.
+2. In a video editor, find the frame where the hands meet, and the start of the clap in the waveform.
+3. The hands meet at frame 45 and the sound occurs at frame 42. The video is 3 frames late.
+4. At 30 frames per second, one frame is 33.3 ms, so the offset is 100 ms.
+5. Enter +100 ms on the audio source. Record again and confirm.
+Repeat with every camera. If they differ, delay the faster cameras with a render delay filter so that all match, and use one audio offset.
+### Recording several audio tracks
+OBS can record up to six tracks while streaming one. Track 1: the stream mix. Track 2: speech only. Track 3: congregation. This makes sermon editing far simpler. Record in **MKV** or fragmented MP4, because an ordinary MP4 file may be unusable if the computer stops during recording. Convert afterwards with *Remux Recordings*.
+## Encoding: what the settings mean
+|Setting|Recommended start|Reason|
+|Base canvas|1920 × 1080|Working resolution|
+|Output|1920 × 1080 or 1280 × 720|Whatever upload allows|
+|Frame rate|30 (25 in 50 Hz regions if lights flicker)|Enough for worship|
+|Encoder|Hardware (NVENC, Quick Sync, AMF)|Relieves the processor|
+|Rate control|CBR|Steady network load|
+|Keyframe interval|2 s|Required by major platforms|
+|Audio|AAC, 160–320 kbps|Clear music|
+**CBR** sends a constant rate. A simple picture wastes some of it, and a complex one looks poorer, yet the network sees no surprises. **Keyframes** are complete pictures. The frames between them only describe changes, so viewers can join only at a keyframe.
+## Guided laboratory: build a service in OBS
+**Aim.** To create, test and hand over a complete scene collection. Allow two hours, using phone cameras or video files if the real cameras are unavailable.
+1. Create the profile and the scene collection. Set canvas, frame rate and 48 kHz audio.
+2. Add each camera to its own nested scene, with crop and colour filters.
+3. Build the ten scenes from the table. Copy sources as references and not as duplicates.
+4. Add the audio source globally, with a limiter. Remove every other audio source.
+5. Assign hotkeys, and print them on a small card.
+6. Record ten minutes while a colleague calls random scene names. *Expected:* no silence at any change, no wrong picture and no visible movement of sources.
+7. Watch the recording. Look for black edges, misplaced titles, and faces hidden by lyrics.
+8. Export the profile and scene collection, and keep them with the console backup.
+9. Hand the card to a new volunteer, and let them run five minutes with no help. Everything they ask about needs a better name or a clearer label.
+## A weekly checklist for the OBS operator
+|When|Check|
+|60 minutes before|Computer restarted, updates paused, free disk space over 50 GB|
+|45 minutes|All cameras visible, correct frame rate, audio meter moving|
+|30 minutes|Two-minute test recording, watched with sound|
+|15 minutes|Correct platform event selected, "Starting soon" scene live|
+|5 minutes|Phone check on mobile data|
+|After|Stop the stream, *then* the recording; copy the file|
+## Questions engineers ask
+**Should I use the processor or the graphics card to encode?** Start with the hardware encoder. It leaves the processor free, and modern ones look excellent at these bitrates.
+**Why is the preview smooth but the recording jerky?** Mixed frame rates, or encoding overload. Set all cameras to the same rate and look at the statistics panel.
+**Do plug-ins cause trouble?** They can after an update. Install few, note their versions and never update OBS during the week before a special service.
+**Can OBS put lyrics on the screen itself?** It can show text, but a presentation program is far better at managing songs. Bring its output into OBS.
+**Is it a good idea to run OBS and FreeShow on one computer?** It is possible on a strong machine. Two computers are more reliable, and two people can work without disturbing each other.
+## Case study: the operator who lost the sermon
+A volunteer switched to a slide scene, and the sermon's sound stopped for six minutes. Nobody in the hall noticed.
+**Analysis.** The audio source existed only in the camera scenes. The slide scene had none. The operator wore no headphones and trusted the picture.
+**Solution.** The audio source became global. A preview phone with one earbud was placed at the desk. The team also adopted a rule: whoever switches scenes must *look at the audio meter after every take*.
+## Professional practice
+Treat OBS as part of the building's equipment and not as somebody's personal software. Use a dedicated computer account with no private email, browser history or notifications. Keep the list of plug-ins and versions with the system documents. After each service, write down one improvement and make it during the week, never five minutes before going live. If a volunteer creates a clever new scene, test it in a copy of the collection. Merge it only when the whole team has seen how it works. Stability is a feature that viewers notice, even though they never mention it.
+## Key points
+- Design scenes by purpose, number them, and give them hotkeys.
+- Keep audio independent of scenes.
+- Preview, check, take.
+- Measure lip sync with a clap test and enter one offset.
+- Record in MKV, with separate tracks, even if you stream.
+## Short-answer questions
+SQ: What is the advantage of a nested scene for each camera?
+SA: Colour correction, cropping and titles are set once and appear in every scene using it, so all shots stay consistent and corrections are quick.
+SQ: The picture is 4 frames behind the sound at 25 fps. What offset is needed?
+SA: One frame is 40 ms, so delay the audio by 160 ms.
+SQ: Why use MKV for recording?
+SA: The file remains playable if OBS or the computer stops unexpectedly. A standard MP4 needs information written at the end, so an interruption can make it unreadable.
+## Further reading
+- OBS Studio documentation and knowledge base (obsproject.com).
+- YouTube Help, *Choose live encoder settings, bitrates and resolutions*.
+## Practical
+[] Build the nine scenes above, with audio in every scene.
+[] Record two minutes at stream settings. Check picture, sound and text on a phone.
+[] Set hotkeys for four scenes and practise in Studio Mode.
+[] Run a private or unlisted stream for 20 minutes and note the statistics panel.
+## Common mistakes
+- Adding the X32 separately in several scenes and hearing it doubled in transitions.
+- Changing OBS settings 10 minutes before the service.
+- Streaming at 60 fps on a computer that struggles.
+## Quiz
+Q: What is the simplest way to keep audio constant when switching scenes?
+- Add a new audio device in each scene
+* Put the X32 in one nested audio scene, or set it as a global device
+- Use only one scene
+- Turn on noise suppression
+= The same source continues, so there are no gaps or doubles.
+Q: Which recording format survives a crash?
+- Ordinary MP4
+* MKV
+- AVI at 60 fps
+- GIF
+= An MP4's index is written at the end. MKV stays readable and can be remuxed.
+Q: What keyframe interval suits YouTube Live?
+- 0.1 seconds
+* 2 seconds
+- 10 seconds
+- 60 seconds
+= Two seconds is the recommended value.
+Q: Why avoid noise suppression on the music feed?
+- It uses the network
+- It makes the mix stereo
+* It treats sustained musical sound as noise and damages it
+- It adds bass
+= It is designed for speech.
+Q: Your upload speed measures 10 Mbps. What total bitrate is sensible?
+- 10 Mbps
+- 9 Mbps
+* About 5 Mbps
+- 20 Mbps
+= Keep to around half, to leave room for variation.
+
+=== 20 | Broadcast optimisation
+obj: Measure LUFS and true peak; Synchronise audio and video; Diagnose dropped frames; Reduce noise without harming speech
+intro: Once a stream works, the next goals are reliability, quality and measurable improvement. This lecture deals with internet capacity, encoder load, on-air monitoring, recording workflow and a review process that makes each month better than the last.
+## Loudness: LUFS
+Peak meters show the tallest moment, not how loud something feels. **LUFS** measures perceived loudness over time, using a hearing-weighted filter.
+|Reading|Window|Use|
+|Momentary|0.4 s|Watching level in the moment|
+|Short-term|3 s|Balancing speech against music|
+|Integrated|Whole programme|The number you report|
+**Your target: −16 to −14 LUFS integrated, true peak no higher than −1 dBTP.** YouTube plays loud content back at about −14 LUFS, turning louder material down but not raising quieter material. So being much louder gains nothing.
+**True peak** estimates the level *between* samples, which rises further after AAC encoding. That is why you keep 1 dB of room.
+### Measuring
+Put Youlean Loudness Meter (free) on the X32 source in OBS as a VST filter, or check a recording in your DAW. Watch short-term loudness: aim for sermon around −18 to −15 and worship around −15 to −12, so that they average inside the target.
+> Fix a sermon that is 6 LU quieter than worship with the speech sends, not with a stronger limiter.
+## Synchronising audio and video
+Audio through the X32 takes a few milliseconds. Video through a camera, converter and capture card takes 50–150 ms or more. So the audio arrives first and must be **delayed**.
+1. Record someone clapping close to the camera in OBS.
+2. Step through the recording frame by frame. Find the frame where the hands meet and the spike in the audio.
+3. Difference in frames × frame duration = offset. At 25 fps a frame is 40 ms; at 30 fps, 33.3 ms.
+4. Enter it as the **Sync Offset** of the audio source in Advanced Audio Properties.
+5. Repeat until the difference is under one frame.
+If cameras differ, add a render delay to the faster ones first, then set the audio.
+> If sync is right at the start and drifts later, the cause is clocks or sample rates, not offset. Check that everything is at 48 kHz.
+## Reducing background noise
+Work in this order:
+1. Remove the source: fans, projectors, lighting hum, air conditioning near microphones.
+2. Move the microphone closer.
+3. Mute what is not in use.
+4. Low cut at 100 Hz on speech.
+5. Gentle expander, 6–10 dB of range.
+6. Mild noise reduction on **speech only**.
+## Reading the OBS statistics panel
+|Symptom|Meaning|Action|
+|Dropped frames (network)|Upload cannot keep up|Lower the bitrate, use wired Ethernet, stop other uploads|
+|Skipped frames (encoding lag)|Encoder overloaded|Use a hardware encoder, a faster preset or 720p|
+|Missed frames (rendering lag)|GPU overloaded|Close programs, simplify scenes, limit previews|
+OBS can also change bitrate dynamically when the network is congested.
+## Network stability
+- **Wired** Ethernet from streaming computer to router. Disable Wi-Fi on it.
+- Test upload on a Sunday at service time, not on a Tuesday night.
+- Put guest Wi-Fi on a separate network with limited bandwidth.
+- Keep a phone hotspot ready as a backup and know how to switch.
+- Stop cloud backup and system updates during services.
+## Licences
+Streaming songs usually needs a streaming licence as well as the licence that covers projecting lyrics. In many countries CCLI provides both. Recorded backing tracks and videos may need separate permission. Check before you publish.
+## Bandwidth: how much is enough?
+Your upload speed must carry video, audio, protocol overhead and everybody else's traffic, with a reserve.
+@eq Required upload ≥ 1.5 to 2 × (video bitrate + audio bitrate)
+### Worked example
+1. Video 6,000 kbps plus audio 320 kbps = 6,320 kbps.
+2. Overhead of about 5% gives 6,640 kbps, or 6.6 Mbps.
+3. With a reserve factor of 2: about **13 Mbps** of *stable* upload.
+4. The line measures 9 Mbps at 10:30 on a Sunday. The choices are to lower to 4,000 kbps at 1080p30, or to use 720p30 at 3,500 kbps, which looks cleaner in motion at that rate.
+Test at the hour of your service, on a cable, for at least ten minutes. A single speed test shows a peak and not stability. Watch *jitter* and packet loss as well as speed.
+|Picture|Working range (kbps)|Notes|
+|1280 × 720, 30 fps|2,500–4,000|Reliable default for modest lines|
+|1920 × 1080, 30 fps|4,500–8,000|Syllabus target 4,500–6,000|
+|1920 × 1080, 60 fps|6,000–12,000|Rarely needed for services|
+YouTube's own recommendations for some formats are higher than these. If the line is truly stable, use them. A lower rate that never drops is always better than a higher one that does.
+## Reading OBS's health indicators
+|Indicator|Meaning|Cause|Remedy|
+|Dropped frames (network)|Data could not be sent|Upload or router|Lower bitrate, use cable, stop other traffic|
+|Frames missed due to rendering lag|Graphics processor overloaded|Too many sources, high canvas|Reduce sources, limit frame rate, close programs|
+|Skipped frames due to encoding lag|Encoder too slow|Preset too heavy|Use hardware encoder, lighter preset, 720p|
+These need *different* solutions. Lowering bitrate does nothing for rendering lag, and a faster computer does nothing for a poor line. Keep each under 0.5% over a service.
+**Dynamic bitrate** in OBS lowers the rate automatically in congestion. It is useful on mobile connections.
+## Redundancy
+Think in layers, starting with the most likely failure.
+1. **Internet**: a 4G or 5G router or phone hotspot, tested monthly, with enough data for a full service (6 Mbps uses about 2.7 GB per hour).
+2. **Computer**: a second laptop with the OBS profile imported.
+3. **Audio**: XLR to a USB interface.
+4. **Camera**: a phone on a tripod, streaming directly in the platform's app.
+5. **Power**: UPS for router, computer and capture devices.
+@eq Data per hour in GB ≈ 0.45 × bitrate in Mbps
+A **local recording** at higher quality is the final safety net. If the stream fails, the service can be uploaded the same afternoon.
+## Viewing as the audience does
+Make a "viewer station": a phone on mobile data, not on the church Wi-Fi, with an earbud. Check it on this schedule:
+|Time|Check|
+|−15 minutes|Stream is public, title correct, sound present|
+|First song|Vocal level, sync, picture exposure|
+|Start of sermon|Speech clear and dry, no music left on|
+|Middle of sermon|Still running, no drift in sync|
+|Closing|Credits, giving link, then a clean end|
+Assign a chat host. Viewers report faults faster than any meter, provided someone is reading.
+## A post-production workflow
+1. Copy the recording to two places on the same day.
+2. Trim the sermon: first word to last, with a 1 s fade at each end.
+3. Repair gently: low cut 80 Hz, light noise reduction, de-ess.
+4. Normalise loudness to −16 LUFS (stereo) and −1 dBTP.
+5. Export: MP3 at 128–192 kbps for audio, H.264 for video.
+6. Add title, speaker, scripture, date and artwork.
+7. Publish the podcast, the full video, and two or three clips under 60 seconds with captions.
+8. Archive the masters by date.
+**Captions** serve people with hearing loss, and the many who watch without sound. Automatic captions need correction, particularly for names and Bible references.
+## Copyright and privacy
+Performing songs in worship, reproducing lyrics on screen and *streaming* them are separate rights, commonly covered by separate licences. Commercial recordings played before the service are a further matter and often trigger automatic blocking. Ask your licensing body what applies in your country. Children, people receiving prayer and private testimonies need consent. Put up a notice that filming takes place, and provide seats outside camera view.
+## Measuring improvement
+Hold a 20-minute review every month. Score five items out of 10: picture, sound, reliability, graphics, engagement. Pick *one* target for the next month, and write down who will do what. Suggested service-level goals:
+- Start within 60 seconds of the published time, in 95% of services.
+- Dropped frames below 0.5%.
+- Integrated loudness between −17 and −14 LUFS.
+- Sync error under 40 ms.
+- Sermon audio published within 24 hours.
+## Guided laboratory: a stress test for your stream
+**Aim.** To find the limits of your system before a service finds them. Use a private or unlisted event. Allow two hours.
+1. Record the baseline: upload speed, processor load and OBS statistics with the normal settings, for fifteen minutes.
+2. Ask five people to use the church Wi-Fi heavily, uploading videos. Watch dropped frames. *Expected on a shared line:* problems begin at once. This proves the need for priority or separation.
+3. Raise the bitrate in steps of 1,000 kbps, three minutes each. Note when frames drop, and set your working rate at no more than two-thirds of that.
+4. Unplug the network cable for ten seconds. Observe whether OBS reconnects, and what viewers see.
+5. Change to the backup internet connection. Measure the time taken, and write down each step.
+6. Unplug the audio USB cable. Restore audio by the backup path.
+7. Watch the recorded event from the platform. Measure loudness and sync.
+Summarise the results in one table: *test, result, action, person responsible.* Repeat after any change in equipment, line or software.
+## Questions engineers ask
+**Should I use 1080p or 720p?** Choose the format that your stable upload can carry with reserve. On a phone, a clean 720p looks better than a blocky 1080p.
+**Would 60 frames per second improve worship?** It gives smoother movement but needs roughly half as much data again. Spend the capacity on quality at 30 frames first.
+**Why do viewers see the service 20 seconds late?** Platforms divide video into segments and store some for smooth playback. A low-latency mode reduces the delay and increases the risk of buffering. For services, stability is preferable.
+**Can we stream to two platforms at once?** Yes, but two direct streams need twice the upload. A relay service takes one stream and copies it.
+**What should be on screen if the stream fails?** A prepared card with a short apology, the expected return and a second address. It keeps people from leaving.
+**How long should recordings be kept?** Decide as a policy. Many churches keep masters for a year and selected services permanently, with regard to storage, copyright and privacy.
+## Case study: buffering every Sunday at 10:50
+A stream was perfect in rehearsal and buffered every Sunday from 10:50.
+**Analysis.** The log showed dropped frames beginning as people arrived. Eighty phones had joined the open Wi-Fi, which shared the same line, and many began uploading photographs automatically.
+**Solution.** The production computer went on a cable, with priority set in the router. The guest network was limited to 5 Mbps in total. Dropped frames fell from 11% to 0.1% without paying for a faster line.
+## Professional practice
+Keep a one-page service record with bitrate, dropped frames, integrated loudness, start time and faults. After ten weeks a pattern emerges that no single Sunday would show: a line that slows in winter, or a camera that fails after an hour. Present the record to leaders every quarter in one chart and three sentences. When you ask for equipment, link the request to the record: "In four of twelve services we lost frames because the connection was shared. A second line costs this much." Evidence obtains funds much more easily than enthusiasm does.
+## Key points
+- Reserve half of a *stable* upload, measured at service time.
+- Diagnose network, rendering and encoding faults separately.
+- Build redundancy in the order that things actually fail.
+- Watch as a viewer does, on mobile data.
+- Improve one measured thing each month.
+## Short-answer questions
+SQ: OBS shows 0% dropped frames but 6% skipped due to encoding lag. Should you lower the bitrate?
+SA: No. The encoder cannot keep up, and the network is fine. Use a hardware encoder, a lighter preset, or a smaller output resolution or frame rate.
+SQ: How much data does a two-hour service at 5 Mbps use on a mobile router?
+SA: 0.45 × 5 × 2 = 4.5 GB.
+SQ: Give two reasons for checking the stream on mobile data and not on church Wi-Fi.
+SA: It proves that the public can really receive it, independent of the building's network, and it does not use the same line that the stream depends on.
+## Further reading
+- YouTube Help: live streaming troubleshooting and encoder settings.
+- OBS Studio knowledge base: dropped frames and performance.
+- W3C guidance on captions and accessible media.
+## Practical
+[] Measure a past service. Write down integrated LUFS, true peak, and short-term for sermon and worship.
+[] Do the clap test and set the offset to within one frame.
+[] Run a 30-minute private stream and record all three frame-loss figures.
+[] Switch to the hotspot during a test and time the recovery.
+[] Write your stream settings on one page.
+## Common mistakes
+- Chasing 0 dB peaks and calling it loud.
+- Setting sync by eye while watching the delayed live page.
+- Lowering the video bitrate when the real problem is an overloaded encoder.
+## Quiz
+Q: What does integrated LUFS measure?
+- The highest peak
+* Perceived loudness across the whole programme
+- The noise floor
+- The bitrate
+= Integrated is the average, gated loudness of everything measured.
+Q: In a 25 fps recording the sound of a clap comes 3 frames before the picture. What do you do?
+* Delay the audio by about 120 ms
+- Delay the video by 120 ms
+- Advance the audio by 40 ms
+- Change the bitrate
+= 3 × 40 ms = 120 ms. The audio is early, so delay it.
+Q: OBS reports skipped frames because of encoding lag. Which change helps most?
+- Wired Ethernet
+* A hardware encoder or lighter encoding settings
+- A higher bitrate
+- A new microphone
+= Encoding lag is a processing limit, not a network one.
+Q: Your stream reads −9 LUFS. What will YouTube probably do?
+- Reject it
+- Play it louder than others
+* Turn it down on playback
+- Convert it to mono
+= You lose dynamics and gain no loudness.
+Q: Sync is perfect at first, then drifts by half a second over an hour. What is the likely cause?
+- The wrong sync offset
+* Mismatched sample rates or clocks
+- A slow internet connection
+- Too much reverb
+= A fixed offset cannot correct a changing error.

@@ -1,0 +1,96 @@
+AES50|Digital link carrying 48 channels each way between the X32 and stage boxes over shielded Cat5e. Not Ethernet.|6
+AFL|After-fader listen. Solo that includes fader and pan.|5
+Ambient microphone|Microphone aimed at the congregation or room, used mainly for broadcast and IEMs.|17
+Aperture|Size of the lens opening. A lower f-number lets in more light and reduces depth of field.|21
+Attack|Time a dynamics processor takes to react after the threshold is crossed.|10
+Automix|Automatic gain sharing between speech microphones.|11
+Balanced line|Two opposite-polarity conductors plus a shield, letting the input reject interference.|3
+Bit depth|Number of bits per sample. Sets the noise floor, at about 6 dB per bit.|3
+Bitrate|Amount of data sent per second in a stream or file.|19
+Bus|A path that combines signals from several channels.|7
+Capture card|Device that brings HDMI or SDI video into a computer.|22
+Cardioid|Pickup pattern that rejects most sound from directly behind.|2
+CBR|Constant bitrate. The usual rate control for live streaming.|19
+Clipping|Distortion caused when a signal exceeds the maximum level.|3
+Clock|Timing reference shared by connected digital devices.|3
+Comb filtering|Regular notches caused by combining a sound with a delayed copy.|1
+Compressor|Processor that reduces level above a threshold.|10
+Condenser microphone|Sensitive microphone that needs power, usually 48 V phantom.|2
+Critical distance|Distance at which direct and reverberant sound are equal.|4
+Crossover|Filter that divides audio between subwoofers and full-range speakers.|16
+Cue|Numbered step that calls a scene or snippet.|8
+Dante|Audio over standard Ethernet networks.|25
+DAW|Digital audio workstation: software for recording and mixing.|26
+dBFS|Decibels relative to digital full scale, where 0 is the maximum.|1
+dBTP|True peak level, including peaks between samples.|20
+dBu|Decibels relative to 0.775 volts.|1
+DCA|Fader that remotely controls the levels of several channels without carrying audio.|7
+De-esser|Compressor that acts only on sibilant frequencies.|11
+DHCP|Automatic assignment of IP addresses.|25
+DI box|Converts an unbalanced instrument signal to a balanced microphone-level signal.|2
+Dropped frames|Video frames lost because the network cannot carry them.|20
+Ducking|Lowering one signal when another is present.|10
+Dynamic microphone|Robust moving-coil microphone that needs no power.|2
+EDID|Data a display sends to tell a source which formats it supports.|22
+Expander|Gentle gate that reduces quiet signals by a ratio.|10
+Feedback|Loop in which a microphone hears its own amplified sound.|4
+FOH|Front of House: the mix and position for the congregation.|9
+Frame rate|Number of pictures per second.|21
+Frequency|Number of cycles per second, in hertz.|1
+Fundamental|Lowest frequency in a musical note.|1
+Gain|Amplification applied at the preamp.|3
+Gain before feedback|How much level is available before the system rings.|4
+Gain reduction|How many dB a compressor is turning the signal down.|10
+Gate|Processor that closes when the signal falls below a threshold.|10
+Ground loop|Hum caused by more than one earth path between devices.|28
+Harmonics|Multiples of the fundamental that give a sound its character.|1
+HDCP|Copy protection on HDMI that can block capture.|22
+Headroom|Space between normal level and the maximum.|3
+High-pass filter|Removes frequencies below a set point. Also called low cut.|9
+IEM|In-ear monitor.|14
+Impedance|Opposition to alternating current, in ohms.|2
+Insert|Point where the whole channel signal passes through a processor.|13
+Key source|Signal that controls a gate or compressor. Also called sidechain.|15
+Keyframe interval|Time between complete pictures in a stream. Two seconds is usual.|19
+Latency|Delay through a system.|14
+Limiter|Very high ratio compressor that prevents peaks passing a ceiling.|10
+Lower third|Text or graphic in the lower part of the picture.|23
+LUFS|Loudness Units relative to Full Scale: perceived loudness over time.|20
+Makeup gain|Level added after compression.|10
+Masking|One sound hiding another at similar frequencies.|1
+Matrix|A mix of mixes, fed from main and buses.|7
+Mute group|Button that mutes a chosen set of channels.|7
+NDI|Video and audio carried over a standard network.|22
+OSC|Open Sound Control: network messages used to control the X32.|27
+Parallel compression|Blending heavily compressed and unprocessed signals.|15
+PFL|Pre-fader listen. Solo that ignores the fader.|5
+Phantom power|48 V sent up a microphone cable to power condensers and active DIs.|2
+Phase|Position within a wave's cycle, relative to another wave.|1
+Polarity|Whether a waveform is the right way up. Reversal flips every frequency.|1
+Post-fader|Send taken after the channel fader, so it follows fader moves.|7
+Pre-delay|Gap between the dry sound and the start of reverb.|13
+Pre-fader|Send taken before the channel fader, so it ignores fader moves.|7
+Proximity effect|Bass boost when a directional microphone is close to a source.|2
+Q|Width of an EQ band. Higher is narrower.|9
+Ratio|How strongly a compressor reduces level above the threshold.|10
+Release|Time a dynamics processor takes to recover.|10
+RT60|Time for reverberation to fall by 60 dB.|4
+Sample rate|Number of measurements per second. 48 kHz for video work.|3
+Scene|Stored snapshot of the console, or an arrangement of sources in OBS.|8
+Scene safe|Protects chosen settings when a scene is recalled.|8
+SDI|Professional video connection with locking BNC connectors.|22
+Sends on Fader|Mode in which faders show levels to a selected bus.|7
+Sibilance|Harsh "s" and "t" sounds, about 5–9 kHz.|11
+Snippet|Partial scene holding only selected parameters.|8
+SPL|Sound pressure level, measured in dB.|1
+Stage box|Remote inputs and outputs on the platform.|6
+Standing wave|Room resonance that makes bass louder or quieter by position.|4
+Subgroup|Bus that carries several channels so they can be processed together.|7
+Sync offset|Delay added in OBS to line up audio and video.|20
+Threshold|Level at which a dynamics processor starts to act.|10
+Time alignment|Delaying one speaker so that its sound arrives with another's.|16
+Ultranet|16-channel feed for P16 personal mixers. Not Ethernet or AES50.|6
+Unity|A fader or gain position that neither raises nor lowers level: 0 dB.|3
+Virtual soundcheck|Mixing from a multitrack recording played back through the console.|26
+Wavelength|Physical length of one cycle.|1
+White balance|Setting that makes white look neutral under the light in use.|21

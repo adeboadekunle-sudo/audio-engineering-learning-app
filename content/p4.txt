@@ -1,0 +1,734 @@
+=== 13 | Effects processing
+obj: Route effects as sends and returns; Set reverb and tempo-matched delay; Use chorus and doubling with restraint; Understand the limits of pitch correction
+intro: Effects place dry, close-miked sounds into an imagined space. In a live church the real space is already present, so the skill is restraint: adding depth without losing words. This lecture explains the structure of reverb and delay, gives complete starting presets, and shows how to manage effects differently for the room and the stream.
+## Send or insert?
+- **Send effect**: a copy of the signal goes to the effect, and the 100% wet result returns on its own fader. Many channels share one effect. Use this for reverb and delay.
+- **Insert effect**: the whole signal passes through. Use this for graphic EQ, de-essers and compressors.
+@fig fx
+The X32 has eight effects slots. **Slots 1–4** can be fed from buses as send effects, and by default they receive buses 13–16. **Slots 5–8** work as inserts, for graphic EQ and similar.
+|Slot|Feed|Suggested effect|
+|FX 1|Bus 13|Lead vocal plate|
+|FX 2|Bus 14|Backing vocal hall|
+|FX 3|Bus 15|Stereo delay|
+|FX 4|Bus 16|Drum room|
+|FX 5–8|Inserts|De-esser, graphic EQ for wedges|
+## Reverb
+|Setting|What it does|Lead vocal start|
+|Decay|Length of the tail|1.4–2.0 s|
+|Pre-delay|Gap before the reverb starts|20–40 ms|
+|Low cut|Removes boom from the reverb|200–300 Hz|
+|High cut|Darkens the reverb|5–7 kHz|
+|Mix|Wet and dry balance|100% on a send|
+**Pre-delay** keeps words clear, because the consonant finishes before the reverb begins.
+Plate suits lead vocals; hall suits backing vocals and pads; a short room (0.5–0.9 s) suits drums.
+> Your building already has reverb. In the room you may need very little. The broadcast mix, taken from close microphones, usually needs **more** than FOH. Send the effects returns to buses 7–8 at their own level.
+Raise the reverb until you notice it, then lower it by about 3 dB.
+## Delay
+Delay times should follow the tempo:
+**Quarter note (ms) = 60,000 ÷ BPM.** Half that is an eighth note; three-quarters is a dotted eighth.
+|Tempo|Quarter|Eighth|Dotted eighth|
+|70 BPM|857 ms|429 ms|643 ms|
+|100 BPM|600 ms|300 ms|450 ms|
+|120 BPM|500 ms|250 ms|375 ms|
+Set a TAP button on the assign section. Filter the repeats (low cut 300 Hz, high cut 4 kHz) so they sit behind the voice. Two or three repeats are enough.
+## Chorus, doubling and pitch
+- **Chorus** mixes in a slightly detuned, moving copy. Use a little on clean guitars and pads.
+- **Vocal doubling**: a pitch shifter at about +8 and −8 cents, delayed by 10–20 ms, panned left and right and kept low. It widens a chorus in the broadcast mix. In a mono room it can sound hollow.
+- **Pitch correction**: the X32 has a pitch *shifter*, not automatic tuning. Real-time correction needs external software or hardware. It adds delay, must know the key, and cannot rescue spill or a badly wrong note. Better monitoring, a suitable key and rehearsal give more.
+## Managing effects live
+- Group returns on **DCA 8** and mute it whenever someone speaks.
+- Never send an effect's return back to its own effect bus.
+- Keep vocal reverb out of wedges; it invites feedback. A touch in IEMs helps singers.
+## Anatomy of a reverberant sound
+A natural space responds in three stages.
+1. **Direct sound**, which gives position and clarity.
+2. **Early reflections**, in the first 5–80 ms, which tell the brain the size and shape of the space.
+3. **Late reverberation**, a dense, decaying tail, which gives warmth and scale.
+Artificial reverbs imitate these with adjustable parts.
+|Parameter|Low setting|High setting|
+|Pre-delay|Source fused with the space|Source in front of the space|
+|Size|Small room, coloured|Large hall, smooth|
+|Decay|Tight|Long, washing|
+|Diffusion|Grainy, separate echoes|Smooth and dense|
+|Damping / high decay|Bright tail|Dark, natural tail|
+|Bass multiplier|Light lows|Warm or muddy lows|
+|Spread|Narrow|Wide|
+**Choosing by algorithm**
+|Type|Character|Best on|
+|Plate|Dense at once, bright, no obvious room|Lead vocal, snare|
+|Hall|Slow build, spacious|Choir, strings, ballads|
+|Room or ambience|Short, natural|Drums, guitar, speech for broadcast|
+|Chamber|Warm, smooth|Backing vocals, piano|
+|Gated or reverse|Stylised|Rarely in worship|
+## Matching reverb to tempo and texture
+A tail that overlaps the next chord blurs harmony. A simple rule is that the reverb should have largely died by the next strong beat.
+### Worked example: a ballad and a praise song
+**Ballad, 68 BPM.** One beat = 60,000 ÷ 68 = 882 ms. One bar of four = 3.5 s. A decay of 2.0–2.4 s fills the space without crossing many chords. Pre-delay of a thirty-second note = 110 ms is too long; use 35–45 ms.
+**Praise, 126 BPM.** One beat = 476 ms, one bar = 1.9 s. A decay of 0.9–1.2 s is enough. Reduce the return by 3 dB, since a busy arrangement masks the tail yet still suffers from the clutter.
+|Song type|Decay|Pre-delay|Return level|
+|Slow, sparse|2.0–2.6 s|35–45 ms|Higher|
+|Medium|1.5–1.8 s|25–35 ms|Medium|
+|Fast, dense|0.8–1.2 s|15–25 ms|Lower|
+|Spoken prayer over a pad|1.0 s or none|–|Very low|
+## Delay as an alternative to reverb
+A delay gives depth while leaving gaps between repeats. That often suits reverberant churches better.
+- **Slap**, 80–120 ms, one repeat: thickens a voice.
+- **Eighth or dotted eighth**: rhythmic support for guitar and vocals.
+- **Quarter with two or three repeats**: fills the end of lines.
+- **Throws**: raise the send only on a chosen last word, then lower it. This is one of the most effective live moves available to an engineer.
+Filter the repeats: low cut 300 Hz and high cut 3–4 kHz. Send a little of the delay return into the reverb for a softer echo, taking care not to create a loop.
+@eq Quarter note in milliseconds = 60,000 ÷ BPM
+## Modulation and width
+**Chorus** delays a copy by 15–30 ms and varies it slowly. **Flanging** uses 1–10 ms with feedback. **Phasing** moves notches without a true delay. Use rates under 1 Hz and low depth. All three rely on comb filtering, so check in mono.
+**Doubling recipe for a stream**: pitch shifter, left −7 cents and 12 ms, right +7 cents and 17 ms, both 14 dB below the lead, low cut 250 Hz. Raise only in choruses. Leave it out of the room mix.
+## Exciters, enhancers and saturation
+These add new harmonics, making a dull sound brighter without a large EQ boost. A trace on bass helps phone listeners follow its line. They accumulate quickly and tire the ear, so use one at most, and compare at matched level.
+## Gain structure of an effects path
+1. Channel send at −10 to 0 dB.
+2. Effects bus master at 0 dB, meter averaging about −18 dBFS.
+3. Effect input not clipping.
+4. Effect mix 100%.
+5. Return fader sets the audible amount.
+Too low a send and too high a return gives noise. The reverse gives distortion inside the effect. If many vocals share one reverb, watch the bus level when all sing together.
+## Two audiences, two amounts
+|Return|To the room|To the stream|
+|Lead plate|−22 dB|−14 dB|
+|Backing vocal hall|−22 dB|−12 dB|
+|Delay|−20 dB|−18 dB|
+|Drum room|Off|−15 dB|
+These are examples, relative to the dry source. Send returns to buses 7–8 with their own level, and check on headphones. In a dead, carpeted room, use more. In a stone church, FOH may need none.
+> On the X32, an effects return can have its own EQ. A cut of 3 dB at 300 Hz and one at 2–3 kHz on the return leaves the dry vocal's body and consonants untouched while the space remains audible.
+## Pitch correction: an honest assessment
+Real-time correction follows the detected pitch and moves it towards the nearest note of a chosen scale. For it to work acceptably, the vocal must be isolated, close to pitch, and in the key that was entered. A total delay of 5–10 ms or more in an external processor affects singers' in-ears, so feed the monitors with the uncorrected voice. It fails on spill, on slides and ornaments, on spontaneous key changes and in much African and gospel phrasing, where expressive pitch movement is intended. Use it, if at all, only in the stream or in post-production.
+## Guided laboratory: space without blur
+**Aim.** To find the amount of effect that supports a voice without hiding words. Use a recorded vocal with band, first on headphones and then in the hall. Allow one hour.
+1. Set a plate with 1.6 s decay and no pre-delay. Raise the return until you clearly notice it.
+2. Raise pre-delay to 20, 40, then 80 ms. *Expected:* the voice moves forward as pre-delay increases, until at about 80 ms the reverb separates into an echo.
+3. Remove the low cut from the return, then restore it at 250 Hz. *Expected:* without it, the band seems to lose clarity, although you changed only the reverb.
+4. Mute the return. Lower it by 3 dB from its first setting, and mute and unmute again. Stop when you miss it only when it is gone.
+5. Change to a dotted-eighth delay alone, filtered between 300 Hz and 3.5 kHz. Compare the clarity of the words with that of the plate.
+6. Take the same settings into the hall through the PA. *Expected:* you will want less than on headphones, because the hall adds its own.
+Record the final return levels for headphones and for the hall. The difference between them tells you how much more effect your stream needs than your room.
+## Setting up four effects for one operator
+|Slot|Effect|Fed by|Used for|
+|1|Plate, 1.6 s|Bus 13|Lead vocals|
+|2|Hall, 2.2 s|Bus 14|Backing vocals, choir, pads|
+|3|Stereo delay, tapped|Bus 15|Lead vocal, solos|
+|4|Room, 0.8 s|Bus 16|Drums and percussion, mainly for the stream|
+Assign the returns to DCA 8, and the sending buses to an effects mute group. Label every return with its purpose, "LEAD PLATE" and not "FX1".
+## Questions engineers ask
+**Should I put reverb in the singer's in-ear mix?** A little helps with comfort and pitch. Too much hides timing. Begin about 20 dB below the voice.
+**Why does the reverb sound metallic?** Low diffusion, small size or short decay makes separate echoes audible. Increase size and diffusion, or choose another algorithm.
+**Can I use one reverb for everything?** Yes, and beginners should. It gives unity and is easy to control. Add a second only when you can say why.
+**Why is the effect still heard when its fader is down?** The return may also feed the broadcast bus or an in-ear bus. Check each destination, and mute at the source.
+**Do I need tap tempo for delay?** Whenever repeats are audible, yes. A delay out of time with the band draws attention at once.
+## Case study: the cathedral on the sermon
+A visiting engineer noted that the recorded sermon had a faint, constant shimmer. The local team believed the FX were muted, as DCA 8 was down.
+**Analysis.** DCA 8 controlled the four *returns*. However, in this scene the delay's return also fed the lead reverb bus, and the reverb's return to buses 7–8 was pre-fader. The pastor's microphone, close to the worship leader's open microphone, was exciting that path.
+**Solution.** The delay-to-reverb send was removed, broadcast sends of returns were set post-fader, and a mute group was created for all vocal microphones and effects buses. The checklist now includes: "Sermon: solo the broadcast matrix for ten seconds. Is it dry?"
+## Key points
+- Pre-delay and filtering protect words; decay and level set the space.
+- Match decay to tempo and density.
+- Filtered delays often work better than reverb in live rooms.
+- The stream normally needs more effect than the room, on its own level.
+- Mute effects at the source during speech.
+## Short-answer questions
+SQ: Why should reverb returns have a low cut at 200–300 Hz?
+SA: Low frequencies in the tail build up in the room, mask the low mids and reduce clarity. The dry signal already supplies the warmth.
+SQ: Calculate the dotted-eighth delay for 84 BPM.
+SA: Quarter: 60,000 ÷ 84 = 714 ms. Dotted eighth: 0.75 × 714 = 536 ms.
+SQ: Why is pitch correction unsuitable for a singer's own in-ear mix?
+SA: Its processing delay, plus the difference in pitch between the singer's real voice through bone conduction and the corrected one, is distracting and causes comb filtering.
+## Further reading
+- Bobby Owsinski, *The Mixing Engineer's Handbook*: the dimension element.
+- Mike Senior, *Mixing Secrets for the Small Studio*: reverb and delay.
+- Behringer, *X32 User Manual*: effects descriptions.
+## Practical
+[] Set up FX 1–4 as in the table and save each as a preset.
+[] Tap in a song's tempo and hear the difference between eighth and dotted eighth.
+[] Set vocal reverb with 0 ms and then 40 ms pre-delay. Listen to the words.
+[] Run through song, talking, song, muting DCA 8 at the right moments.
+## Common mistakes
+- Reverb at 50% mix on a send, which adds a second dry vocal.
+- Long hall reverb on drums and bass.
+- Forgetting that the stream hears the reverb balance differently from the room.
+## Quiz
+Q: What delay time is a quarter note at 120 BPM?
+- 120 ms
+- 250 ms
+* 500 ms
+- 1,000 ms
+= 60,000 ÷ 120 = 500 ms.
+Q: What does pre-delay do for a vocal?
+* Leaves a gap so words finish before the reverb begins
+- Makes the reverb longer
+- Removes sibilance
+- Delays the dry voice
+= It improves clarity while keeping the sense of space.
+Q: What should a send reverb's mix be set to?
+- 0%
+- 25%
+- 50%
+* 100% wet
+= The dry sound already reaches the mix through the channel.
+Q: Which X32 effects slots are the usual ones for bus-fed reverb and delay?
+* 1–4
+- 5–8
+- All eight only as sends
+- None
+= Slots 5–8 are used as inserts.
+Q: Why might the stream need more reverb than the room?
+- OBS removes reverb
+* Close microphones capture little of the building's natural reverb
+- The stream is mono
+- Reverb lowers the bitrate
+= People in the room hear its acoustics as well as the speakers.
+
+=== 14 | Monitor engineering
+obj: Build useful wedge and IEM mixes; Ring out a wedge; Protect musicians' hearing; Communicate quickly with the platform
+intro: Monitor engineering is a service to musicians. If they hear well, they play better, sing in tune, and lower the level of the stage. This lecture covers the acoustics of wedges, the design of in-ear systems, protection of hearing, and the personal skills that make a monitor engineer trusted.
+## What musicians need
+Performers need pitch, time and themselves. They rarely need a full mix.
+|Person|Usually needs|
+|Lead singer|Own voice loudest, keys for pitch, a little kick or hi-hat|
+|Backing singers|Own voices, lead, keys|
+|Keyboardist|Keys, lead vocal, kick, bass|
+|Bassist|Kick, bass, lead vocal, keys|
+|Drummer|Bass, keys, lead vocal, click if used|
+|Talking drummer|Lead vocal, kick, keys|
+## Wedges
+@fig wedge
+1. Place the wedge in the microphone's null and aim it at the ears, not the knees.
+2. Give one performer or one close group each wedge.
+3. Start with the voice alone, then add only what is asked for.
+4. When someone asks for more of themselves, first **lower everything else** in that wedge.
+5. Set a low cut of 100–150 Hz on the wedge bus. Bass from the mains is already on stage.
+### Ringing out a wedge
+1. Set the performer's channel gain and EQ first.
+2. Raise the bus master slowly until the first ring starts.
+3. Find the frequency using the RTA and cut it by 3 dB, narrowly, on the bus EQ or an inserted graphic EQ.
+4. Repeat for two or three frequencies at most. When several ring together, you have reached the limit.
+5. Lower the bus by at least 3–6 dB for a safety margin.
+! Protect your ears and warn everyone on the platform before ringing out. Nobody should be wearing in-ears connected to that bus.
+## In-ear monitors
+IEMs remove wedges, lower stage volume, protect gain before feedback and clean up the stream. They also isolate the musician.
+- Always put a **limiter on every IEM bus**. A dropped microphone or feedback goes straight into someone's ears.
+- Start with the pack volume low and raise it slowly.
+- Use both ears. With one ear out, people turn up to dangerous levels and lose the sense of balance.
+- Add an ambient microphone at a low level, so that they can hear the congregation.
+- Keep latency low. Wireless digital systems add several milliseconds, and singers notice about 5–10 ms as a hollow tone in the head.
+Your plan uses mono IEM mixes on buses 3–6 to save buses. Mono is workable: use level and EQ to separate parts rather than pan. If you later free some buses, give stereo to the lead singer first.
+> If the Ultranet port is unused, personal mixers (P16) or the X32-Q phone app let players adjust their own mix and free the engineer.
+## Pre-fader, and what still changes
+Sends are pre-fader, so FOH fader moves do not reach the monitors. But **gain**, and depending on the tap also EQ and compression, still do. Once monitors are set, leave gain alone.
+## Communication
+- Agree hand signals: point to the instrument, then thumb up or down.
+- Give one person at a time your attention during soundcheck.
+- Route talkback to IEM buses, so the engineer can speak without the congregation hearing.
+- Fix monitors *before* FOH. A comfortable band plays better and quieter.
+## Psychology and priorities
+A musician who asks for "more me" usually needs one of three things: more level, less masking, or a better tone. Find out which by *listening to what they hear*. Solo their bus, stand beside them, or wear a matching earpiece.
+|Request|Possible cause|First response|
+|"I can't hear myself"|Masking by others|Lower competing sources by 3 dB|
+|"It's muddy"|Low build-up from wedge and PA|Low cut wedge at 150 Hz, cut 250 Hz|
+|"It's too quiet"|Real lack of level, or fatigue|Raise 2–3 dB, check ears are sealed|
+|"I'm singing flat"|Too loud, or too little pitch reference|Lower overall, raise piano or keys|
+|"It feels dead"|IEM isolation|Add ambient microphones and a touch of reverb|
+Excessive monitor level makes singers go *flat*, and too little of their own voice makes them push and go *sharp*. Tuning problems are therefore often monitor problems.
+## Wedges: getting the most from a hard situation
+The gain available from a wedge depends on geometry, exactly as in week 4. With a supercardioid microphone at 3 cm from the mouth and a wedge at 1.5 m in its null, 100 dB SPL at the singer's ears is achievable without ringing. With the mouth at 15 cm, 14 dB of that disappears.
+**Coverage.** Wedges have a horn angle of around 60–90°. Stand where the singer stands and lower your head to check that the horn is aimed at your ears. A wedge placed too close fires at the chest.
+**Cumulative stage level.** Each doubling of similar wedges adds 3 dB to the stage. Four wedges at 95 dB make about 101 dB. That sound enters every open microphone and the front rows, and returns to the mix late and dull.
+### Worked example: ringing out in numbers
+The first ring occurs at 2.5 kHz with the bus master at −4 dB.
+1. Cut 2.5 kHz by 3 dB, Q 6. The next ring occurs at 630 Hz with the master at −2 dB.
+2. Cut 630 Hz by 3 dB. The next occurs at 4 kHz with the master at −0.5 dB.
+3. Gain improvement so far: 3.5 dB. The improvement from each step is getting smaller.
+4. Stop. Set the master to −6 dB, a margin of 5.5 dB below the last ring.
+5. Record both filters on the patch sheet.
+## In-ear monitoring systems
+**Earphones.** Universal earphones with foam tips can isolate 20–30 dB when they fit. A poor seal loses bass, and the user turns up. Teach fitting: roll, insert, hold, wait ten seconds.
+**Wired packs** suit drummers and keyboardists: cheaper, more reliable and free of radio problems. **Wireless** is for those who move.
+**Stereo or mono?** Stereo lets the brain separate parts by position, so each can be quieter. It is the most valuable improvement in in-ear work, and typically allows the overall level to fall by 3–6 dB. In the course's plan, mixes are mono to save buses. If P16 units or spare buses become available, upgrade the lead singer and drummer first.
+|Mix element|Stereo position|
+|Own voice or instrument|Centre|
+|Lead vocal|Centre, or slightly off if not their own|
+|Backing vocals|Left and right 30–50%|
+|Keys|Wide|
+|Guitar|40% one side|
+|Drums|From the player's or audience's view, consistently|
+|Click|Slightly off centre, low|
+|Ambient microphones|Hard left and right, low|
+**Ambience.** Two congregation microphones at −15 to −20 dB cure isolation. Raise them between songs. Take care that the PA in those microphones, arriving 15–30 ms late, is not loud enough to disturb timing.
+## Hearing protection for musicians
+At-ear levels are what count. In-ears at 100 dBA for 15 minutes use up a whole day's NIOSH dose. Ways to reduce risk:
+- Limiters on every in-ear bus: ratio 10:1 or higher, attack under 1 ms, threshold a few decibels above the normal peak.
+- Limiters in the packs as well, switched on.
+- Both ears in, always.
+- Rehearse at a lower level than the service.
+- Breaks of ten minutes in the hour.
+- Musicians with ringing ears or dullness after services should have a hearing test. These are early warnings.
+> **Limiter setting.** Play the normal mix. Lower the threshold until the limiter just begins to work, then raise it by 3 dB. Now unplug and plug a *muted-pack* test line or tap a microphone, while listening on a spare earphone held away from the ear.
+## Radio and power practice
+- Co-ordinate in-ear transmitters and wireless microphones together, in separate bands if possible.
+- Keep transmitters and receivers' antennas at least 2 m apart.
+- Use a combiner and one good directional antenna for three or more transmitters.
+- Place packs at the back, antenna free, and not folded.
+- Change or charge batteries before each service, and log them.
+## Workflow for a six-mix soundcheck in 15 minutes
+|Minutes|Task|
+|0–3|Gains and low cuts for all inputs|
+|3–4|Paste a base mix to all buses: lead vocal, keys, kick at modest levels|
+|4–10|One minute each: own source first, then two requests|
+|10–13|Whole band plays; hands up for changes, one at a time|
+|13–15|Second pass, then save the scene|
+Give each musician a sheet or app to note their mix. Consistency from week to week is worth more than perfection today.
+## Communication skills
+Learn names. Look at people. Answer requests with an action and a thumbs-up, even if the change is small. Never argue about what someone hears. If a request risks feedback, say so and offer an alternative: "I'm at the limit on that wedge. I can bring the keys down so that you hear yourself better." Trust saves more time than any technical method.
+## Guided laboratory: the engineer in the musician's place
+**Aim.** To understand monitor problems by experiencing them. Allow 75 minutes with one patient singer.
+1. Stand at the lead singer's position with the band playing. Listen to the wedge alone, then with the PA. *Expected:* the PA adds a strong low-mid cloud from behind.
+2. Hold the microphone and sing or speak. Notice how much level you need before you feel comfortable.
+3. Return to the desk. Lower keys and guitar in that wedge by 4 dB, and leave the vocal alone. Go back and listen. *Expected:* you hear yourself better, with less total level.
+4. Ring out the wedge using the method above, and record the filters.
+5. Put on in-ears with one ear removed, then with both in. *Expected:* with one ear out you ask for more level almost at once.
+6. Add congregation microphones at −18 dB. Decide whether the isolation feels better.
+7. Ask the singer to build the same mix and compare your notes.
+An engineer who has stood on the platform gives faster and kinder answers.
+## Questions engineers ask
+**Can musicians control their own mixes by phone?** Yes, with a suitable app and a separate production Wi-Fi. Limit each person to their own bus, set limiters first and keep the desk as final authority.
+**Why does the in-ear mix sound different from the main mix, with the same balance?** It has no room, no stage sound and no bass felt through the body. It needs its own balance.
+**Is it safe to share earphones?** No, for reasons of hygiene and fit. Each person should own their earphones or at least their tips.
+## Case study: the drummer's wedge
+A drummer had a large wedge at 108 dB. It fed the overheads and vocal microphones, and the pastor's lapel rang whenever it passed the kit.
+**Analysis.** The kit itself reached 100 dB at the drummer's ears, so the wedge had to exceed it. The drummer mainly needed bass and vocal timing.
+**Solution.** A £30 wired headphone amplifier and closed in-ears with 25 dB of isolation, plus a small shaker on the stool to feel the kick. The mix now runs near 85 dB at the ear. Platform level fell by 6 dB, and the lapel no longer rings.
+## Professional practice
+Never test a musician's in-ear mix with a sudden loud source, and warn everyone before sending a tone. Keep a private record of each person's usual mix, and treat any information about their hearing as confidential.
+## Key points
+- Diagnose requests: masking, tone, or level.
+- Lower competition before raising anything.
+- Ring out a few frequencies only, then keep a 3–6 dB margin.
+- In-ears need a seal, a limiter, ambience and both ears.
+- Consistency and courtesy build trust.
+## Short-answer questions
+SQ: Why can excess monitor level cause flat singing?
+SA: At high level the perceived pitch of low and mid tones shifts slightly and the ear distorts, and singers relax their effort. Lowering the level and giving a clear pitch reference usually helps.
+SQ: Four wedges each produce 94 dB at centre stage. Estimate the total.
+SA: 94 + 10 × log₁₀(4) = 100 dB, assuming different content.
+SQ: What are the advantages of stereo in-ear mixes over mono at the same loudness?
+SA: Spatial separation reduces masking, so parts are easier to pick out, overall level can fall, and listening is less tiring.
+## Further reading
+- Shure, *Audio Systems Guide for Houses of Worship*: monitoring.
+- HSE, HSG260, *Sound Advice: Control of noise at work in music and entertainment* (UK).
+- Sensaphonics and similar hearing-conservation resources for musicians.
+## Practical
+[] Build six monitor mixes using the table and check each at the performer's position with the same speaker or in-ears.
+[] Ring out both wedges. Record the frequencies you cut.
+[] Put a limiter on buses 3–6 and test it with a finger tap on an open microphone.
+[] Run a 15-minute monitor soundcheck against the clock.
+## Common mistakes
+- Sending everything to every wedge.
+- Cutting ten graphic EQ bands until the singer cannot hear consonants, then turning up.
+- No limiter on in-ears.
+## Quiz
+Q: A singer asks for more of their own voice in a wedge that is close to ringing. What do you do first?
+- Raise the vocal by 6 dB
+* Lower the other sources in that wedge
+- Raise the preamp gain
+- Boost 3 kHz
+= Lowering the competition makes the voice clearer without approaching feedback.
+Q: What must every IEM bus have?
+- Reverb
+- A gate
+* A limiter
+- A graphic EQ
+= A sudden peak in sealed earphones can injure someone.
+Q: You raise the preamp gain during a song. What happens to pre-fader monitor mixes?
+- Nothing
+* They get louder too
+- They mute
+- They swap channels
+= Gain comes before every send.
+Q: A supercardioid vocal microphone has one wedge. Where does it work best?
+- Directly behind the microphone
+* Off to the side, about 125° from the front
+- In front of the microphone
+- Behind the singer
+= Supercardioids hear a little from directly behind.
+Q: Why discourage wearing only one in-ear?
+* The listener raises the level and risks damage to hearing
+- The transmitter overheats
+- It halves the battery life
+- It causes comb filtering in FOH
+= The open ear hears the loud stage, so the sealed ear gets turned up to compete.
+
+=== 15 | Advanced mixing
+obj: Use parallel compression; Process subgroups well; Apply sidechain compression; Manage stereo width and movement in the mix
+intro: Advanced techniques do not replace good balance. They refine it. This lecture covers parallel and bus processing, keyed compression, stereo and mid-side thinking, and the planned movement that turns a correct mix into a musical one. Each technique includes a test for whether it is helping.
+## Before you go further
+These techniques polish a mix that already works. If the vocal is not clear with basic channel processing, go back to weeks 9–12.
+## Parallel compression
+Blend a heavily compressed copy with the original. You keep the natural peaks and lift the quiet detail.
+**The easy way on the X32**: use the compressor's **MIX** control. Set a strong setting (6:1, fast release, 10 dB of reduction), then bring MIX down to 20–40%.
+**With a bus**: send drums to a spare bus, compress hard and blend it underneath. Check for hollowness; paths with different processing can arrive at slightly different times, which combs. The MIX control avoids this risk.
+## Subgroup processing
+|Subgroup|EQ|Compression|
+|Vocals (9–10)|Gentle cut near 300 Hz; slight lift at 10 kHz|2:1, slow attack, 1–3 dB|
+|Instruments (11–12)|Broad cut of 1–2 dB at 2–3 kHz to leave vocal room|1.5–2:1, 1–2 dB|
+The aim is cohesion, not control. If the meter shows 6 dB, fix the channels instead.
+## Sidechain compression
+A **sidechain** (key) lets one signal control the compression of another. On the X32, choose the key source on the dynamics page.
+- **Kick to bass**: the bass dips by 2–3 dB on each kick, so the kick reads clearly. Fast attack, release about 80–120 ms.
+- **Vocal to instruments**: insert on the instrument subgroup, keyed from the vocal, for 1–2 dB of dip. Release of 200–300 ms so it is not noticed.
+- **Speech to music**: a stronger duck of 10–15 dB for announcements.
+@tool comp | Revisit the Dynamics lab
+## Stereo imaging
+**In the room**: many seats hear mainly one side. Keep lead vocal, bass, kick, snare and anything essential in the centre. Pan effects and doubled parts, and keep the rest within about 30%.
+**On the stream**: listeners hear both sides, so use more width.
+|Source|Room pan|Broadcast pan|
+|Lead vocal, kick, bass|Centre|Centre|
+|Backing vocals|±15%|±40–60%|
+|Keys (stereo)|±30%|±70–100%|
+|Guitar|±20%|±40%|
+|Overheads|±30%|±70%|
+|Congregation microphones|Off|±100%|
+Linked buses 7–8 have their own pan on each send, so the broadcast image can differ from the room.
+**Always check in mono.** Phones and many TVs are close to mono. If something vanishes, look for reversed polarity or excessive widening.
+## Movement and automation
+A static mix loses attention. Plan the moves:
+- Lead vocal up 1–2 dB as the band grows.
+- Instrumental lines up by 2–3 dB in gaps between vocals, then back.
+- Verse to chorus: raise backing vocals and reverb slightly.
+- Use DCAs for these; they are quick and reversible.
+In a DAW, moves are drawn as automation. On the desk, snippets and cues can do the larger ones.
+> Do one thing at a time. If you are moving four faders, the starting balance was wrong.
+## A hierarchy of importance
+|Contribution to the result|Element|
+|50%|Source, arrangement, microphone choice|
+|25%|Balance and pan|
+|15%|EQ and basic compression|
+|7%|Rides and effects|
+|3%|Everything in this lecture|
+The percentages are illustrative, but the order is real. If the static balance does not work with processing bypassed, go back.
+## Parallel processing explained
+In normal downward compression, loud parts are lowered and transients suffer. In parallel, the original keeps its transients while a dense copy raises quiet detail from beneath. It behaves like *upward* compression.
+### Worked example: what the blend does
+A drum hit peaks at −6 dBFS and its ring lies at −30 dBFS. The compressed copy, after 14 dB of reduction on the peak and no makeup, sits at −20 (peak) and −30 (ring). Raise the copy by 10 dB: −10 and −20.
+1. Peak: −6 plus −10, coherent, gives about −1.8 dBFS. A rise of 4 dB.
+2. Ring: −30 plus −20 gives about −17.6 dBFS. A rise of 12 dB.
+The range between hit and ring has fallen from 24 to 16 dB, but the shape of the hit is intact. Now lower the total by 4 dB, and the peaks are unchanged while the body is 8 dB louder.
+**Good candidates**: drums, bass, lead vocal, the entire instrument group. **Poor candidates**: speech in the PA, where raising quiet sound also raises noise and feedback.
+## Bus compression with intent
+"Glue" means that several sources are turned down together by a common control signal, so they seem to belong together. Start with: ratio 1.5–2:1, attack 30 ms, release 200–300 ms, soft knee, 1–2 dB at the loudest moments.
+**Tests**
+- Bypass at equal loudness. Is the groove better, or only smaller?
+- Does the vocal dip when the kick hits? If so, high-pass the sidechain at 100–150 Hz, or take the kick out of that group.
+- After ten minutes, does the mix tire you? Over-compression is easier to feel than hear.
+## Keyed (sidechain) techniques
+|Target|Key|Amount|Attack / release|Purpose|
+|Bass|Kick|2–3 dB|2 ms / 100 ms|Low-end definition|
+|Instrument group|Lead vocal|1–2 dB|15 ms / 250 ms|Room for words|
+|Vocal reverb|Lead vocal|3–5 dB|5 ms / 300 ms|Dry words, blooming tail|
+|Music playback|Pulpit|10–15 dB|20 ms / 800 ms|Announcements|
+|Congregation microphones|Pastor|6 dB|50 ms / 1,500 ms|Clear speech with natural responses|
+The third is especially effective on streams: the reverb is held down while the singer sings and rises in the gaps, giving depth without blur. The last keeps "Amen" audible, yet lowers the room during sentences.
+Since an X32 dynamics block can be keyed from many sources, no extra routing is required. If the channel's dynamics are already in use, key the *gate* block in ducking mode.
+## Stereo: pan laws, width and mono
+When a mono signal is panned to the centre, it comes from both speakers and would seem 3–6 dB louder. A **pan law** lowers the centre to compensate. As a result, a source may change level when moved. Re-balance after panning.
+**Mid-side thinking.** Any stereo mix can be described as *mid* (what both sides share) and *side* (what differs).
+@eq Mid = (L + R) ÷ 2 and Side = (L − R) ÷ 2
+In mono, side vanishes. So anything that lives in the side alone is lost to a phone listener. Keep vocals, bass, kick and snare in the mid, and use the side for width: overheads, keys, doubled vocals, reverb and congregation.
+**Mono check procedure**
+1. Sum the monitor to mono.
+2. Listen for parts that fall by more than 3 dB.
+3. Suspect stereo pianos, chorus effects and spaced overheads.
+4. Correct by narrowing, using one side, or changing the patch.
+**In the room.** Beyond the centre third of seats, people hear one speaker much louder or earlier. A hard-panned guitar is absent for them. Keep essential content within ±30%, and use small differences in EQ and time for spaciousness.
+## Dynamics of a service: planned movement
+Think at three scales.
+- **Phrase** (seconds): vocal rides of 1–2 dB, delay throws, fills raised.
+- **Song** (minutes): verse, chorus, bridge. Raise density before level. Backing vocals +2 dB and reverb +2 dB in choruses; drums down 2 dB in the first verse.
+- **Service** (an hour or more): begin praise at perhaps 88 dBA, let the peak come late, and leave the ministry time at 70–75 dBA. If the first song is at maximum, there is nowhere to go.
+### Writing a mix map
+|Section|Lead|BVs|Drums|Keys|FX|Note|
+|Intro|–|–|−3|+2 melody|–|Talking drum +3|
+|Verse 1|0|Off|−2|0|Plate low|Words first|
+|Chorus 1|+1|−1|0|0|+2|Open up|
+|Verse 2|0|−4|−1|0|0|Bass +1|
+|Bridge|+1|0|+1|+1|+3 delay throw|Build|
+|Last chorus|+1|+1|+1|0|+2|Peak|
+|Tag|0|−2|Off|Pad +2|+4|Congregation microphones +6 in stream|
+Rehearse the map with a virtual soundcheck (week 26) until the hands know it.
+## Reference listening and calibration
+Choose three live worship recordings with a similar band. Match their loudness to your mix, and compare just one aspect at a time: vocal level against snare, amount of low end, width, reverb. Write a sentence for each difference. This gives you a specific task, where "ours doesn't sound as good" does not.
+## Guided laboratory: does it really help?
+**Aim.** To test advanced techniques honestly. Use a complete multitrack and a balanced static mix. Allow 90 minutes.
+1. Save the static mix as version A.
+2. Add parallel drum compression: 10 dB of reduction on the copy, blended until just noticeable. Save as version B.
+3. Add instrument-group ducking from the lead vocal, 2 dB. Save as version C.
+4. Add gentle glue compression on the vocal group. Save as version D.
+5. Match all four to the same loudness, using a meter.
+6. Ask someone to play them in a random order. Rate each from 1 to 10 for vocal clarity, energy and comfort.
+7. Keep a technique only if it scored higher *without* your knowing which it was.
+*Expected:* C often wins for clarity. B may win for energy, or may disappear once loudness is matched. Many engineers are surprised at how small some of the improvements are.
+## Techniques that suit a church of 120
+|Technique|Hall|Stream|Reason|
+|Parallel drum compression|Rarely|Yes|The kit is already loud in the room|
+|Vocal parallel compression|With care|Yes|Raises spill and feedback risk in the hall|
+|Ducking of instruments|Yes, 1–2 dB|Yes|Protects words|
+|Stereo widening|No|Moderate|Many seats hear one speaker|
+|Reverb ducking|Optional|Yes|Depth without blur|
+|Automated rides|By hand|By hand|Worship is not fixed|
+## Questions engineers ask
+**Does parallel processing cause phase trouble on the X32?** Paths with different processing or insert effects may be delayed by different amounts. The dynamics block's own mix control avoids this, because both signals remain in one path. If the sound becomes hollow when blended, look for a delay difference.
+**How do I know if the mix is too wide?** In mono, the balance should stay the same. If keys or backing vocals fall away, narrow them.
+**Is louder drums or a louder vocal the way to more energy?** Usually neither. Energy comes from contrast: lower the verse, and the chorus grows.
+**When should I stop?** When your changes start to alternate, first up and then down again. Save, rest your ears for ten minutes, and listen once from the congregation.
+## Case study: everything at eleven
+An enthusiastic volunteer had compressors on every channel, both subgroups, Main LR and the matrix. The mix sounded powerful for one song and exhausting after three.
+**Analysis.** Total reduction on the vocal was 5 + 4 + 3 + 4 = 16 dB. Loudness was constant from verse to climax. The crest factor, the gap between average and peak, had fallen from about 14 dB to 6 dB.
+**Solution.** Main and matrix compressors were removed, leaving a limiter that acted only in emergencies. Subgroups were set to 1–2 dB. The volunteer learned rides from a mix map. Average level was *lower*, and people commented on how much more moving the worship was.
+## Professional practice
+Keep a notebook of techniques with three columns: what you tried, what you expected and what listeners reported. Remove a processor whenever you cannot recall why it is there. A simple session is easier to hand over.
+## Key points
+- Balance and arrangement outweigh every advanced technique.
+- Parallel compression raises detail and preserves attack.
+- Keyed compression makes room only when needed.
+- Keep essential parts in the mid, and check in mono.
+- Plan movement at the scale of phrase, song and service.
+## Short-answer questions
+SQ: Explain why heavy compression on several stages can make a loud mix feel less powerful.
+SA: Power is felt through contrast. When peaks and quiet sections are brought to one level, transients and dynamics that signal intensity are gone, and constant loudness causes fatigue.
+SQ: What is lost when a stereo mix is summed to mono?
+SA: The side signal, meaning whatever differs between left and right. Opposite-polarity content cancels fully.
+SQ: How does keying a reverb's compressor from the lead vocal improve clarity?
+SA: It lowers the reverb during words and lets it rise in gaps, so the listener perceives space without the tail masking consonants.
+## Further reading
+- Mike Senior, *Mixing Secrets for the Small Studio*: buss compression, stereo and automation.
+- Bobby Owsinski, *The Mixing Engineer's Handbook*.
+- Roey Izhaki, *Mixing Audio: Concepts, Practices and Tools*.
+## Practical
+[] Set parallel compression on drums with the MIX control. Compare 0%, 30% and 100%.
+[] Key the bass from the kick. Set it so that you miss it when bypassed but do not notice it when on.
+[] Build a broadcast pan plan and check it in mono.
+[] Mark a lyric sheet with every fader move for one song, then perform it.
+## Common mistakes
+- Stacking channel, subgroup and main compression until the mix is flat.
+- Hard-panning a part that half the congregation will miss.
+- Obvious pumping from over-strong sidechains.
+## Quiz
+Q: What is the simplest way to do parallel compression on an X32 channel?
+- Use two microphones
+* Lower the compressor's MIX control
+- Use a mute group
+- Flip polarity
+= MIX blends dry and compressed signals inside the same processor.
+Q: Where should the lead vocal sit in the room mix?
+* Centre
+- Hard left
+- Hard right
+- Wherever the singer stands
+= Both sides of the congregation must hear it.
+Q: You key a compressor on the bass from the kick. What happens?
+- The kick gets quieter on every bass note
+* The bass dips when the kick plays
+- Both are gated
+- The kick is routed to the bass channel
+= The key signal controls the gain of the channel that owns the compressor.
+Q: A wide keyboard sound vanishes in mono. What does this suggest?
+- Too little reverb
+* The left and right signals are cancelling
+- The gain is too high
+- The sample rate is wrong
+= Opposite-polarity content cancels when summed.
+Q: A vocal subgroup compressor shows a constant 8 dB of reduction. What should you do?
+- Add makeup gain
+* Reduce it and control the individual channels first
+- Raise the ratio
+- Add a second compressor
+= Group compression should be gentle.
+
+=== 16 | PA system engineering
+obj: Set crossovers and integrate a subwoofer; Check polarity and set delay; Measure with REW; Manage sound pressure safely
+intro: System engineering prepares a loudspeaker system so that every listener receives an even, accurate and safe version of the mix. It is done before mixing begins and rarely needs repeating. This lecture covers coverage, subwoofers, crossovers, alignment, measurement and the responsible management of level.
+! This week involves high power and suspended loads. Rigging and mains work must be done by competent people. Keep measurement levels moderate and wear hearing protection.
+## System before mix
+A system that is aligned and equalised makes every service easier. Do this once, carefully, then lock it. Do not use system EQ to fix one singer.
+@fig pa
+## Crossovers
+A **crossover** splits the audio between subwoofers and full-range boxes, commonly at 80–120 Hz, using slopes such as 24 dB per octave.
+|Method|How|
+|Full-range signal through the sub|The sub's built-in crossover feeds the main speakers|
+|Sub on its own feed|Matrix 5 or a bus, low-passed at 80–100 Hz|
+|External processor|Dedicated speaker management unit|
+Start from the manufacturer's settings. If the sub has its own low-pass filter, do not apply a second one on the desk.
+> A separate sub feed lets you send only kick, bass and keys to the subs, which keeps vocal rumble out of them.
+## Polarity
+If one speaker is wired backwards, bass cancels in the middle of the room. Test by playing mono pink noise or a bass-heavy track through both. Stand at equal distance from each, then reverse polarity on one. The setting with **more** bass is correct.
+Do the same between sub and main at the crossover frequency.
+## Time alignment
+Sound takes about **2.92 ms per metre**. Where sub and main are at different distances from the listener, their arrivals differ, and they partly cancel around the crossover.
+@fig align
+**Delay the nearer source**, so that both arrive together.
+|Example|Value|
+|Main speaker to the listener|9 m = 26.2 ms|
+|Sub to the listener|7 m = 20.4 ms|
+|Delay to add to the sub|5.8 ms|
+Processing inside active speakers adds delay too, so confirm by measurement or with the polarity trick: reverse one polarity, adjust delay for the *deepest* cancellation at the crossover, then restore polarity.
+**Delay speakers** for the rear of a long room: measure the difference in distance from the main and delay speakers to a rear seat, multiply by 2.92, and add 5–15 ms. The ear then locates the sound at the platform.
+@tool calc | Work out delay times
+## Measuring with Room EQ Wizard
+You need REW (free), a measurement microphone such as a UMIK-1 with its calibration file, and an output into the desk.
+1. Load the calibration file and set the level at a moderate volume, about 75–80 dB SPL.
+2. Measure **one** speaker at a time, on axis first.
+3. Measure 6–8 seats and **average** them. One position lies.
+4. Apply 1/6 or 1/12 octave smoothing.
+5. View impulse and phase to align the subs; view RT60 to assess the room.
+## System EQ
+- Cut broad peaks that appear at **most** positions.
+- Do not fill narrow dips. They are cancellations.
+- Aim for a gentle downward slope: bass around 6–10 dB above 1 kHz, treble falling slowly by 3–5 dB towards 10 kHz. A flat line at the seats sounds harsh.
+- Use Main LR or Matrix 3–4 EQ, with few filters, then listen to familiar music and speech.
+## SPL management
+|Situation|Typical level at the mix position (dBA, slow)|
+|Speech|65–75|
+|Reflective worship|75–85|
+|Full band worship|85–92|
+Measure with a calibrated meter. Phone apps vary by several dB. Bass-heavy sound measures much higher in dBC than dBA.
+In the UK, the Control of Noise at Work Regulations set action values at 80 and 85 dBA averaged over a working day, with a limit of 87. They cover workers; the same levels are a sensible guide for volunteers. Check the rules where you are.
+Set the limiter so the system cannot exceed the agreed maximum, and write the figure on the desk.
+## The objectives, in order
+1. **Safety**: rigging, electrical and hearing.
+2. **Coverage**: every seat inside the high-frequency pattern.
+3. **Uniform level**: within 6 dB from front to back.
+4. **Uniform tone**: similar response at every seat.
+5. **Alignment**: subs, mains and delays arrive together.
+6. **Overall tone**: a pleasing target curve.
+7. **Headroom**: at least 10 dB above the average.
+EQ appears only at number six. It cannot repair coverage, because it changes every seat at once.
+## Coverage geometry
+A horn with 90° × 60° coverage is about 6 dB down at its edges. Aim the centre of the vertical pattern at the back third of the seats, so that the extra distance is balanced by being on axis, while the front rows, nearer, are off axis.
+### Worked example: tilt angle
+A speaker's horn is 3.2 m high. Seated ears are at 1.2 m. The last row is 13 m away.
+1. Height difference: 2.0 m.
+2. Angle down to the last row: arctan(2.0 ÷ 13) = 8.7°.
+3. Front row at 3 m: arctan(2.0 ÷ 3) = 33.7°.
+4. The spread needed is 25°, well inside a 60° vertical pattern.
+5. Aim about **10°** down. The front row is then 24° off axis, slightly attenuated, which evens the level.
+6. Level difference by distance: slant distances of 13.2 m and 3.6 m give 20 × log₁₀(13.2 ÷ 3.6) = 11.3 dB. Off-axis loss at the front recovers about 4 dB, leaving about 7 dB. Raising the speaker reduces this further.
+Higher mounting evens front-to-back level. Too high, however, and the image seems to come from the ceiling.
+## Subwoofers: number and position
+A single sub, or two together in the centre, gives the most consistent bass. **Left and right subs** create a pattern of peaks and nulls across the room because arrival times differ off centre.
+@eq Null where path difference = half a wavelength
+With subs 8 m apart, a seat with a path difference of 2.1 m has a null at 343 ÷ (2 × 2.1) = 82 Hz, where the kick lives. Coupling both in the centre removes this. Placing a sub on the floor against a wall gives up to +6 dB from the boundary, with a possible increase in room modes.
+**Cardioid arrays** use two or more subs with delay and reversed polarity on one, to cancel sound toward the platform. Follow the manufacturer's preset. Reduction behind is typically 10–15 dB, valuable where the choir stands near.
+## Crossover and phase alignment
+At the crossover, both sub and main reproduce the same notes, so timing matters most there. A fourth-order (24 dB per octave) Linkwitz-Riley crossover is −6 dB at its corner, and the two sides sum flat when aligned.
+### Aligning with a dual-channel or REW measurement
+1. Choose a position in the centre of the audience, on the floor or at ear height, away from reflective surfaces.
+2. Measure the main alone. Save.
+3. Measure the sub alone, at the same gain. Save.
+4. Compare *phase* in the crossover region. The traces should lie on top of each other for at least half an octave on each side.
+5. If the sub's trace is behind, delay the *mains*; if it is ahead, delay the *sub*.
+6. Measure both together. The sum should be about 6 dB above each alone at the crossover, with no dip.
+7. Reverse the sub's polarity as a check. A deep, symmetrical notch confirms alignment. Restore polarity.
+Without measurement equipment, play an 80–100 Hz tone, reverse polarity and seek the *quietest* point with delay; then restore polarity. Change the frequency a little and repeat, to avoid locking onto the wrong cycle.
+## Delay loudspeakers
+Use a delay speaker when the back rows lie beyond about twice the critical distance or under a balcony.
+1. Set its level equal to the main system's level *at that seat*, so the total rises about 3 dB.
+2. Delay = difference in distance × 2.92 ms per metre, plus 5–15 ms for precedence.
+3. High-pass at 150–200 Hz. The main system's bass already reaches there.
+4. Listen: with the delay on, the sound should still seem to come from the front.
+## Measurement discipline
+**Microphone.** An omnidirectional measurement microphone with a calibration file. Point it as its calibration requires (0° or 90°).
+**Signals.** Swept sines give the best noise immunity. Pink noise and an RTA show magnitude only and cannot separate direct from reflected sound.
+**Gating or windowing** removes later reflections so that you see mainly the speaker. Use longer windows at low frequencies.
+**Averaging.** Measure 6–12 positions. Treat as true those features which appear in most.
+|Trace feature|Cause|Correct with EQ?|
+|Broad hump at most seats|Speaker or room gain|Yes|
+|Narrow, deep, position-dependent dip|Reflection or cancellation|No|
+|Regular comb pattern|Two arrivals|No; move or delay|
+|Falling highs with distance|Air and coverage|Partly; better aiming|
+|Low bump at one frequency everywhere|Dominant room mode|Yes, a narrow cut|
+## Target response
+Flat at 1 m does not mean flat at the seats, nor should it. Most listeners prefer a smooth slope from about +6–10 dB at 60 Hz (relative to 1 kHz) to −3–5 dB at 10 kHz. Fix peaks first. Limit boosts to 3 dB. Use no more than five or six filters. Then play speech, followed by three known recordings, and trust your ears for the final 2 dB.
+## Limiting and protection
+Set the main output limiter by the *lower* of the speaker's safe input and the church's agreed SPL. Use a peak limiter for excursion and an RMS or slow limiter for heat, if the processor provides both. Check it: raise pink noise until the limiter works, read the SPL at the mix position, and record it.
+## Sound exposure for a service
+### Worked example
+A service: 40 minutes of worship at 91 dBA, 60 minutes of speech at 72 dBA.
+1. NIOSH time at 91 dBA is 2 hours. Dose: 40 ÷ 120 = 33%.
+2. Speech at 72 dBA is negligible.
+3. The congregation's dose is about 33% of a day's allowance.
+4. A musician who does a 90-minute rehearsal and two services at 94 dBA (1 hour allowed): total loud time 90 + 80 = 170 minutes, or a dose of **283%**. The musicians are at risk, not the congregation.
+Provide earplugs at the entrance, publish your target level, and log each service. Data ends many arguments.
+## Guided laboratory: check one seat, then many
+**Aim.** To see what EQ can and cannot repair. Allow two hours.
+1. Measure one speaker at the centre seat, then 30 cm to the left. *Expected:* the fine detail changes; the broad shape does not.
+2. Average eight seats and make no more than four cuts.
+3. Measure all eight again. *Expected:* the average improves, and individual dips remain.
+4. Play speech, and walk from front to back with the filters on and off. Keep only the filters whose benefit you can hear in most seats.
+5. Save the EQ, photograph the traces and write the date on the plan.
+## Case study: bass on one side
+After installing left and right subs, half the congregation complained of boom and half of thin sound.
+**Analysis.** Measurements showed a 14 dB dip at 75 Hz in a band of seats 2 m left of centre and another on the right, exactly as path differences predicted. The operator had boosted 75 Hz by 6 dB.
+**Solution.** Both subs were placed together, left of centre at the platform's front edge, and time-aligned with the mains. The EQ boost was removed. Variation across seats fell from 14 dB to 5 dB, with one pair of filters at 48 and 110 Hz for room modes.
+## Key points
+- Fix coverage, position and time before EQ.
+- Aim at the back third; higher speakers even out the level.
+- Coupled subs are more consistent than split subs.
+- Align phase through the crossover, and confirm with a polarity test.
+- Average many seats, cut broad peaks, and log SPL.
+## Short-answer questions
+SQ: A dip at 82 Hz appears with left and right subs at one group of seats. Explain, and give the remedy.
+SA: Their path lengths to those seats differ by half a wavelength at 82 Hz, about 2.1 m, so the arrivals cancel. EQ cannot help. Couple the subs together or move them.
+SQ: Why is a delay loudspeaker given 5–15 ms more than its geometric delay?
+SA: So that the main system's sound arrives first. By the precedence effect, listeners then locate the sound at the platform while benefiting from extra level.
+SQ: Compute the NIOSH dose for 30 minutes at 97 dBA.
+SA: Allowed time at 97 dBA is 8 ÷ 2^((97−85)/3) = 0.5 hours. The dose is 30 ÷ 30 = 100%.
+## Further reading
+- Bob McCarthy, *Sound Systems: Design and Optimization*.
+- Room EQ Wizard documentation: alignment tool, averaging and windows.
+- HSE, L108, *Controlling Noise at Work* (UK).
+## Practical
+[] Test polarity between left and right, and between sub and main.
+[] Measure distances and calculate the sub delay. Confirm by ear.
+[] Take eight REW measurements, average them and save the file.
+[] Apply no more than four system EQ filters. Save a "before" and "after".
+[] Log the SPL at the mix position through one whole service.
+## Common mistakes
+- Equalising from a single measurement at the desk.
+- Delaying the speaker that is further away.
+- Turning the subs up to fill a null.
+## Quiz
+Q: The sub is 7 m from a listener and the main speaker is 9 m. Which gets delay?
+* The sub, by about 5.8 ms
+- The main, by about 5.8 ms
+- Both, by 26 ms
+- Neither
+= Delay the nearer source: 2 m × 2.92 ms ≈ 5.8 ms.
+Q: There is a deep, narrow dip at one seat. What do you do?
+- Boost it by 12 dB
+* Leave it alone and check other seats
+- Replace the tweeter
+- Raise the crossover
+= A narrow dip at one position is a cancellation that EQ cannot fill.
+Q: Why average several measurement positions?
+- To save time
+- To remove noise from the desk
+* To find problems common to the audience area, not to one spot
+- REW requires it
+= A single position is dominated by local reflections.
+Q: Bass is weak in the centre of the room but strong at the sides. What should you check first?
+* Polarity of one speaker
+- Phantom power
+- The gate on the kick
+- The sample rate
+= Opposite polarity cancels bass where the distances are equal.
+Q: How far does sound travel in about 10 ms?
+- 34 cm
+* 3.4 m
+- 10 m
+- 34 m
+= 343 m/s × 0.010 s = 3.43 m.

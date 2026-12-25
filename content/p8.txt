@@ -1,0 +1,855 @@
+=== 29 | System design
+obj: Turn needs into a specification; Draw a signal-flow diagram; Write input lists and cable schedules; Prepare a phased budget
+intro: Design brings together everything you have studied. It begins with people and purpose, and ends with a system that volunteers can run and the church can afford to maintain. This lecture follows one project from first conversation to handover.
+## Begin with needs, not products
+Ask before you draw:
+- How many seats, and what size and shape is the room?
+- What is the style of worship and how many people are on the platform?
+- Who operates the system, and how skilled are they?
+- What must be seen and heard online?
+- What growth is likely in five years?
+- What is the total budget, *including* installation, cables, training and maintenance?
+## Order of spending
+For intelligible speech and good music, spend in this order:
+1. Electrical and structural safety.
+2. Acoustics.
+3. Speakers and their correct position.
+4. Microphones.
+5. Monitoring.
+6. Console and processing. (Your X32 is already sufficient.)
+7. Stream audio, lighting, cameras.
+Churches often do this in reverse, and are then disappointed by excellent cameras with poor sound.
+## Speakers for about 120 people
+- Two quality 12-inch or 10-inch active full-range speakers, mounted above head height and angled down at the seats.
+- One or two 15- or 18-inch active subwoofers if there is a full band.
+- Aim for a level difference of no more than 6 dB from front to back.
+- If the room is longer than about 15 m, consider delay speakers.
+- Allow at least 10 dB of headroom above your average level.
+Use the maker's coverage angles to draw what each speaker covers. Free tools from speaker manufacturers can predict it.
+## Diagrams
+@fig arch
+A good diagram shows every device, every connection, the *type* of connection, and the labels at each end. Make separate sheets for audio, video, network and power. Free tools such as diagrams.net are fine.
+## Input list
+|Ch|Source|Mic/DI|Stand|48V|Socket|DCA|
+|1|Kick|Dynamic|Short boom|No|S16-1|1|
+|2|Snare|Dynamic|Short boom|No|S16-2|1|
+|3–4|Overheads L/R|Condenser|Tall boom|Yes|S16-3/4|1|
+|5|Talking drum|Dynamic|Boom or clip|No|S16-5|1|
+|6|Congas/percussion|Dynamic|Boom|No|S16-6|1|
+|7|Bass guitar|Active DI|–|Yes|S16-7|2|
+|8–9|MODX8 L/R|Stereo DI|–|No|S16-8/9|3|
+|10|Electric guitar|Dynamic|Short|No|S16-10|4|
+|11–12|Lead vocals|Dynamic|Straight|No|S16-11/12|5|
+|13–16|Backing vocals|Dynamic|Straight|No|S16-13/16|6|
+|17|Pastor headset|Wireless|–|–|Local 17|7|
+|18|Pulpit|Condenser|–|Yes|Local 18|7|
+|19|Handheld wireless|Wireless|–|–|Local 19|7|
+|20–21|Congregation L/R|Condenser|Tall|Yes|Local 20/21|–|
+|Aux 1–2|Presentation computer|Stereo DI/line|–|–|Aux 1/2|–|
+This is an example; adapt it to your team. If you want to use automix on speech, those microphones need to be on channels 1–8.
+## Cable schedule
+|ID|From|To|Type|Length|
+|A01|Stage box out 1|Wedge 1|XLR|12 m|
+|D01|X32 AES50 A|Stage box|Shielded Cat5e etherCON|30 m|
+|V01|Camera 1|Switcher in 1|3G-SDI|35 m|
+|N01|Switch port 3|Streaming PC|Cat6|10 m|
+Add 10–20% to measured lengths. Put the ID on both ends.
+## Racks and power
+- Heavy items low, hot items with space around them, frequently used items at hand height.
+- Use a sequencer or a written order: **sources and desk on first, amplifiers and speakers last**; the reverse when switching off.
+- Add up the current for each circuit, and have a qualified electrician check it. Put all the audio on the same phase if possible.
+- A UPS for the X32, network and streaming computer gives you time to end cleanly.
+## Budget in phases
+|Phase|Content|Share (example)|
+|1 Essential|Safety, speaker position, DI boxes, cables, spare microphones|35%|
+|2 Improve|Acoustic treatment, IEMs, broadcast routing|30%|
+|3 Extend|Lighting, second camera, capture|25%|
+|Contingency|Unexpected items|10%|
+Give the leadership three options — good, better, best — with what each one solves.
+## The design process
+|Stage|Output|Typical share of effort|
+|1. Brief|One-page statement of needs|10%|
+|2. Survey|Drawing, measurements, photographs|15%|
+|3. Concept|Two or three options with rough costs|15%|
+|4. Detailed design|Drawings, calculations, equipment list|25%|
+|5. Procurement|Quotes and orders|10%|
+|6. Installation|Working system|15%|
+|7. Commissioning and handover|Test results, manuals, training|10%|
+Most disappointing systems fail at stage 1. Equipment was chosen before anybody asked what it was for.
+## Writing the brief
+Interview the pastor, worship leader, ushers, elderly members, people with hearing loss, and the volunteers who will run it. Ask what happens on the busiest day, what is hard now, and what is likely in five years. Then write *measurable* requirements.
+|Vague|Measurable|
+|"Clear sound"|STI of at least 0.60 in 90% of seats|
+|"Loud enough"|90 dBA average, 100 dBC peaks at all seats, 10 dB headroom|
+|"Even"|Within ±3 dB from 500 Hz to 8 kHz across the seating|
+|"Easy to use"|One trained volunteer can run a speech service alone|
+|"Reliable"|No single failure stops speech for more than 3 minutes|
+## Site survey
+1. Measure length, width, height, balcony, platform and columns.
+2. Note surfaces, with areas for each.
+3. Measure RT60 and background noise. Below 35 dBA is good, and above 45 dBA harms speech.
+4. Record power: circuits, ratings, distance, earthing.
+5. Inspect the structure where speakers may hang.
+6. List existing equipment, with condition.
+7. Photograph everything, especially above ceilings and inside racks.
+8. Ask about building regulations, heritage restrictions and neighbours.
+## Loudspeaker calculations
+### Worked example: hall of 14 × 10 × 4 m, 120 seats
+**Requirement:** 90 dBA average at the furthest seat, 12 m away, with 12 dB of peak reserve.
+1. Peak needed at 12 m: 90 + 12 = 102 dB.
+2. Loss for distance: 20 × log₁₀(12) = 21.6 dB.
+3. Peak required at 1 m: 102 + 21.6 = 123.6 dB.
+4. Two speakers add approximately 3 dB, and the room perhaps another 2–3 dB. Do not count on these; keep them in reserve.
+5. Choose a speaker with a *true* maximum of at least 127 dB peak. Data sheets are optimistic, so allow 3–6 dB.
+**Coverage.** Two speakers at 3.2 m height, 6 m apart, each aimed at the opposite three-quarter point. A 90° × 60° horn covers 14 m of depth from this height with a 10° tilt. Seats in the front corners fall outside, so add a small *front fill*.
+**Subwoofers.** One pair of 18-inch (or one double) coupled at the centre or on one side. For contemporary music, subs should reach 10–15 dB above the mains' average in their band.
+## Electrical power
+@eq Current = power ÷ voltage
+Audio amplifiers draw far less on average than at peak, about one-eighth of rated output for music.
+### Worked example
+|Equipment|Average|Worst case|
+|2 powered mains|250 W|900 W|
+|2 powered subs|350 W|1,400 W|
+|Console and stage box|180 W|200 W|
+|4 wedges|300 W|1,000 W|
+|Computers and network|400 W|600 W|
+|Video and projector|600 W|800 W|
+|LED lights|500 W|700 W|
+|**Total**|**2,580 W**|**5,600 W**|
+At 230 V, that is 11.2 A on average and 24.3 A at worst. One 13 A or 16 A circuit is not adequate. Use at least two or three circuits, keep all *audio* on the same phase and earth, and put lighting elsewhere. A qualified electrician must design and certify it.
+! Suspended loads must be designed by a competent rigger or engineer. Use rated hardware, a safety factor of at least 5:1 (or as law requires), and independent secondary safety cables. Never hang a speaker from its handles.
+## Choosing a console and I/O
+Count inputs, then add 25–30%. For the course's church: drums 6, percussion 3, bass 1, keys 4, guitars 2, vocals 6, speech 5, playback 2, congregation 2 = 31. A 32-channel desk is already full. Consider using aux inputs for playback, reducing drum microphones, or a future expansion by stage box and larger desk.
+Consider also: availability of local service, spare parts, volunteers' familiarity, file compatibility with neighbouring churches, and whether visiting engineers know it. A slightly less capable console that everybody can use is often the better choice.
+## Drawings and documents
+A complete design package has:
+- **Block diagram** of signal flow, one page for each discipline.
+- **Plan and section** showing speakers, aiming, cameras, screens.
+- **Input and output lists**.
+- **Rack layouts** with heat and ventilation. Leave 1U gaps above hot items.
+- **Cable schedule**: number, from, to, type, length.
+- **Power and network plans**.
+- **Equipment list** with model, quantity, price, supplier.
+- **Test and commissioning plan**.
+## Budgeting honestly
+|Item|Typical share|
+|Loudspeakers and rigging|30–35%|
+|Console and I/O|15–20%|
+|Microphones and monitors|15%|
+|Cable, racks, power, installation|15–20%|
+|Acoustic treatment|5–10%|
+|Training and documentation|3–5%|
+|Contingency|10%|
+Add yearly running costs: maintenance and replacement at 8–10% of capital value. A system costing 20,000 needs a yearly reserve of about 2,000. Present this at the start. It is a matter of honesty.
+**Phasing.** Install cable containment, power and speakers in phase one, since they are disruptive to change. Microphones, wedges and cameras can come later.
+## Guided laboratory: design for a real room
+**Aim.** To produce a short but complete proposal that a church council could approve. Allow four to six hours over a week.
+1. Choose a hall that is not your own. Interview two of its users for 20 minutes each.
+2. Write five measurable requirements.
+3. Survey and sketch the hall, with dimensions and surfaces.
+4. Calculate the SPL and coverage needed, and mark speaker positions on the plan and section.
+5. List inputs and outputs, with 25% spare.
+6. Calculate average and maximum power, and propose circuits for the electrician.
+7. Draw a one-page block diagram.
+8. Price three options: *essential*, *recommended* and *ideal*. State clearly what each one can and cannot do.
+9. Add training, maintenance and contingency.
+10. Present it in ten minutes to someone without technical knowledge. *Expected:* their questions will show which parts are unclear.
+**Assessment.** Another engineer should be able to build the system from your documents without telephoning you.
+## Questions engineers ask
+**Should we buy second-hand?** Consoles, stands and passive speakers can be good value if tested. Avoid old wireless systems that may use forbidden frequencies, and rigging hardware with an unknown history.
+**Two speakers or a distributed system?** For a hall up to about 15 m long with a reasonable ceiling, two good speakers with a front fill are usually best. For long, low or very reverberant rooms, several smaller speakers close to people give clearer speech.
+**Should the installer also be the designer?** They can be, but ask for calculations and drawings before paying a deposit, and have the design checked by someone who does not sell equipment.
+**How do we choose between two similar products?** Compare local service, spare parts, warranty, training and your volunteers' opinion after a trial in your own hall.
+## Case study: the line array that was too big
+A church of 150 bought a second-hand line array with six cabinets on each side. Clarity did not improve, and the front rows complained of level.
+**Analysis.** In a hall 13 m long and 3.6 m high, a line array long enough to work as one could not be hung. The low ceiling put the bottom boxes in the faces of the front rows. The system could reach 135 dB, 30 dB more than anyone needed.
+**Solution.** It was sold. Two point-source speakers, one front fill, a coupled sub, and 24 m² of acoustic panels were bought for 60% of the proceeds. STI at the back rose from 0.48 to 0.66.
+## Key points
+- Begin with measurable needs and not with products.
+- Calculate SPL, coverage, power and channel count, and add reserve.
+- Specialists must sign off rigging and mains.
+- Budget for acoustics, training and yearly replacement.
+- A good design includes documents that another person can use.
+## Short-answer questions
+SQ: Speakers deliver 125 dB peak at 1 m. What peak level is available at 15 m, and is it enough for 88 dBA with 12 dB of reserve?
+SA: Loss is 20 × log₁₀(15) = 23.5 dB, giving 101.5 dB. The need is 88 + 12 = 100 dB. It is just sufficient, with only 1.5 dB spare.
+SQ: Why should all audio equipment share one phase and earth system?
+SA: It reduces voltage differences between equipment earths, which cause ground-loop hum, and avoids higher voltages between connected units on different phases.
+SQ: What is the yearly reserve for a system worth 15,000, at 8–10%?
+SA: 1,200 to 1,500.
+## Further reading
+- Davis, Patronis and Brown, *Sound System Engineering*.
+- Bob McCarthy, *Sound Systems: Design and Optimization*.
+- AVIXA and InfoComm standards for coverage and system verification.
+## Practical
+[] Interview the pastor, the worship leader and one online viewer. Write a one-page needs statement.
+[] Draw audio, video, network and power diagrams for your church.
+[] Complete an input list and cable schedule.
+[] Write a three-phase budget with real prices from two suppliers.
+## Common mistakes
+- Buying before measuring the room.
+- Forgetting cables, stands, cases and training in the budget.
+- No spare channels. Allow for 25% growth.
+## Quiz
+Q: Which comes first when spending on poor speech clarity?
+- New cameras
+- A larger console
+* Acoustics and speaker placement
+- More plug-ins
+= The room and speakers limit everything that follows.
+Q: What is the right power-up order?
+* Sources and desk first, amplifiers last
+- Amplifiers first, desk last
+- All at once
+- It makes no difference
+= Turning amplifiers on last avoids sending thumps to the speakers.
+Q: What should a cable schedule include?
+- Only the total length
+* ID, both ends, type and length
+- The brand of the console
+- The song list
+= Someone else should be able to install or repair from it.
+Q: How much variation from front to back is a sensible design limit?
+- 20 dB
+* About 6 dB
+- 0 dB exactly
+- 15 dB
+= Less variation means that nobody is deafened so others can hear.
+Q: Why include a contingency in the budget?
+- For a party
+* Installations nearly always reveal unplanned costs
+- Suppliers require it
+- To pay for electricity
+= Around 10% is common.
+
+=== 30 | Production management
+obj: Run an efficient soundcheck; Train and schedule volunteers; Write procedures people use; Maintain equipment on a plan
+intro: Equipment does not run services. People do. Production management covers planning, team care, training, maintenance and communication. These skills decide whether a good system still works well in three years' time.
+## The job is people
+At this level you are judged by what happens when you are *not* there.
+## Service-day schedule
+For a 10:30 service with a full band:
+|Time|Action|
+|08:00|Power on, load safe scene, line check from patch sheet|
+|08:30|Band arrives; drums, bass, keys|
+|08:45|Vocals, monitors|
+|09:00|Full-band run-through; FOH and broadcast|
+|09:30|Presentation, video playback, cameras, test stream|
+|09:50|Speech microphones with the speakers themselves|
+|10:00|Walk-in music, doors open, briefing and prayer|
+|10:20|Start the stream with the holding scene|
+|10:30|Service|
+|After|Export scene, collect batteries, log faults, thank people|
+## Soundcheck in twenty minutes
+1. **Line check** without the band: tap or speak into every microphone.
+2. Gains, in channel order: kick, snare, bass, keys, guitar, vocals. About 30 seconds each.
+3. Monitors: one person at a time, voice first.
+4. Whole band: the loudest song, then the quietest.
+5. Adjust FOH, then broadcast.
+6. Speech microphones last, with the room settled.
+> A soundcheck is not a rehearsal. Agree this with the worship leader in midweek.
+## Training volunteers
+**Tell, show, do, review.** People learn by watching once, then doing it while you stay beside them.
+|Stage|Can do|Approx. time|
+|Observer|Follows along, coils cables, sets up|Weeks 1–4|
+|Assistant|Line check, mutes, batteries, lyrics|Months 2–3|
+|Operator|Mixes the sermon and a simple set supervised|Months 4–6|
+|Lead|Runs a service alone, trains others|After 6–12 months|
+- Use this app's lessons and tracker as the training pathway.
+- Give one specific encouragement and one thing to work on each week.
+- Rota people at most two or three weeks in four. Tired volunteers leave.
+- Hold a virtual soundcheck evening each month.
+## Standard operating procedures
+A good SOP is one page, numbered, with photos, and fixed next to the equipment. Test it by asking someone new to follow it silently. Write at least these: power on and off, load scene, line check, start and end stream, microphone batteries, emergency actions.
+The Handbook in this app has editable starting points.
+## Communication and conflict
+- Agree one person who receives requests during the service.
+- When you hear "it's too loud", ask *what* is too loud, and measure. Often it is a harsh 3 kHz, not the overall level.
+- Speak to the band with respect and in private.
+- Debrief for ten minutes: what went well, what to change, who will do it.
+## Maintenance
+|When|Task|
+|Weekly|Batteries, clean microphones, coil cables, log faults|
+|Monthly|Test each cable, dust filters and fans, check backups, test the backup audio path|
+|Quarterly|Restore test, wireless scan, projector filter, check stands and fixings|
+|Yearly|Portable appliance inspection by a competent person, firmware review, system measurement, inventory and insurance|
+Remove microphone grilles to wash them in mild soap; dry fully before refitting. Never spray the capsule.
+Keep an inventory: item, serial number, date bought, price, location, condition.
+## The production cycle
+|Day|Activity|Owner|
+|Monday|Review, fault log, back up recordings|Technical director|
+|Tuesday|Service plan received; crew confirmed|Producer|
+|Wednesday|Input list, slides and cue sheet drafted|All leads|
+|Thursday|Rehearsal; scene saved and exported|Audio|
+|Friday|Media deadline; no additions afterwards without the TD's agreement|Presentation|
+|Saturday|Charge batteries, check stream event|Broadcast|
+|Sunday|Set-up, soundcheck, service, close-down|All|
+**The deadline** is the most valuable rule in the list. It turns Sunday morning surprises into Friday afternoon conversations.
+## Planning backwards from the start time
+### Worked example: a 10:00 service
+|Time|Task|Minutes|
+|07:00|Arrive, power up in sequence|10|
+|07:10|Platform set, line check|35|
+|07:45|Soundcheck, instruments|30|
+|08:15|Vocals and monitors|25|
+|08:40|Full band rehearsal with stream check|40|
+|09:20|Speech, video and slides test|10|
+|09:30|Team briefing and prayer|10|
+|09:40|Doors open, music on, crew in position|15|
+|09:55|Countdown|5|
+The tasks require three hours. If the band can only arrive at 08:15, something must be prepared the night before. The calculation makes the discussion factual and not personal.
+## Roles and minimum crew
+|Role|Core duty|May combine with|
+|Technical director|Calls cues, solves conflicts|Camera switching|
+|FOH engineer|Hall sound|Monitors, in small teams|
+|Broadcast audio|Stream mix|Recording|
+|Presentation|Slides and video|Stage display|
+|Camera / switching|Pictures|TD|
+|Stage manager|Platform, microphones, speakers|Batteries|
+|Trainee|Learns one role|–|
+With only three people: FOH, slides, and stream with camera. Simplify the production to match the crew. Three calm people with one camera do better than three stressed ones with four.
+## Recruiting and training volunteers
+Look for reliability, calm and teachability before technical knowledge. Skills can be taught.
+1. **Observe** two services beside an operator.
+2. **Assist** with batteries, cables and line check for a month.
+3. **Operate with supervision** in rehearsal, then during speech, then for a full service.
+4. **Operate alone** with help within reach.
+5. **Teach** the next person.
+Use this course's skills tracker for sign-off. Limit service to two Sundays in a month where possible, with one Sunday each month sitting with family, without duties.
+**Correcting people well.** In private, soon, about the action, with a question: "At the start of the sermon we missed a sentence. What could help next week?" Praise in public and be specific.
+## Written procedures
+A good procedure fits one page, has numbered steps, begins each with a verb, and is tested by someone who has never done the task. Keep these on the wall: power up; power down; line check; service checklist; emergency numbers; "no sound" steps; "stream down" steps.
+**Hand signals** between platform and desk: palm up for "more", palm down for "less", then a point to the item. Agree them, print them and practise them.
+## Maintenance planning
+|Interval|Task|
+|Weekly|Coil cables, clean grilles, charge and rotate batteries, back up files|
+|Monthly|Test all cables in use, dust fans, test internet backup, check microphone clips|
+|Quarterly|Review fault log, check toolkit, inspect rigging visually, restore a backup as a test|
+|Yearly|Electrical inspection, wireless frequency review, full system measurement, professional rigging inspection, firmware updates|
+Keep an **asset register**: item, model, serial number, purchase date, value, location, warranty, history. It serves insurance, budgeting and theft reports.
+### Worked example: replacement fund
+|Item|Value|Expected life|Yearly reserve|
+|Console|2,500|10 years|250|
+|Speakers|4,000|12 years|333|
+|Wireless microphones|1,800|6 years|300|
+|Computers|2,000|5 years|400|
+|Projector|1,500|6 years|250|
+|Cables and stands|800|4 years|200|
+|**Total**|**12,600**||**1,733**|
+Presenting a table such as this to the church's leaders works much better than a request after something breaks.
+## Working with leaders and musicians
+Technical and musical teams see the same service differently. A monthly meeting of 30 minutes between pastor, worship leader and TD prevents most friction. Bring three items: one thing that went well, one problem, one request. Learn to say "yes, and here is what it needs" instead of "no".
+## Safety and safeguarding
+- Tape cables, use ramps in walkways, and keep exits clear.
+- Lift speakers in pairs. Never work at height alone.
+- Keep fire extinguishers suitable for electrical fires (CO₂ or dry powder) near racks.
+- Follow the church's safeguarding policy for filming children, and for volunteers under 18.
+- Know who is first aider and where the defibrillator is.
+## Guided laboratory: write and test one procedure
+**Aim.** To turn knowledge in one person's head into a page that anyone can follow. Allow 90 minutes, plus one service.
+1. Choose a task that only one person can do at present, such as starting the stream or resetting the wireless receivers.
+2. Watch that person do it. Write down every action, including those they do not mention.
+3. Turn the notes into numbered steps, each beginning with a verb. Add a photograph wherever words are unclear.
+4. State the *normal result* of each important step: "The meter shows green on both sides."
+5. Add a short box: "If this does not happen, then …"
+6. Give the page to someone who has never done it. Say nothing. Mark every place where they hesitate.
+7. Correct these places and test with a second person. *Expected:* two or three rounds are needed.
+8. Date it, name an owner and place it where the task is done.
+Do one procedure each month. In a year you will have a complete operations manual, and new volunteers will learn in half the time.
+## A sample monthly rota
+|Role|Week 1|Week 2|Week 3|Week 4|
+|Technical director|Ade|Ruth|Ade|Ruth|
+|FOH|Sam|Ruth|Grace|Sam|
+|Broadcast|Grace|Tunde|Sam|Tunde|
+|Slides|Joy|Mark|Joy|Esther|
+|Camera|Mark|Esther|Tunde|Joy|
+|Trainee|Esther|Joy|Mark|Grace|
+The names are only examples. Notice that most people serve in more than one role during the month, nobody serves in two places at once except where the roles can be combined, and there is always a learner. Publish the rota at least six weeks ahead, and let people exchange dates themselves as long as each role is covered.
+## Questions engineers ask
+**How do we find more volunteers?** Ask people individually, for one specific, small task with a clear end date. General appeals from the platform rarely work.
+**What if a volunteer is not suited to a role?** Say so early and kindly, and offer another. A careful person who is slow at the desk may be excellent with slides or stage management.
+**How should we deal with late musicians?** Agree times with their leader, begin on time with whoever is present, and explain the cost: less rehearsal and poorer monitors.
+**Should volunteers be paid expenses?** Travel, meals on long days and training costs are reasonable. It shows respect, and it keeps the role open to people with less money.
+**What information should be confidential?** Passwords, stream keys, private prayer recordings and any personal data. Limit access to those who need it.
+## Case study: the expert who left
+One gifted engineer had built and run everything for nine years. When she moved to another city, the church could not start the system on Sunday.
+**Analysis.** Knowledge lived in one head. There were no labels, passwords or drawings. Others had been politely told, "leave it to me".
+**Solution.** Over two video calls she explained the system, while a team wrote it down. Every device was labelled. Passwords went into a sealed envelope and a password manager with two holders. The church decided that *every* role must have at least two trained people and one trainee, and that no expert may run more than two Sundays in succession.
+## Professional practice
+Care for people before equipment. Notice who has served for three months without a break, who has gone quiet, and who is carrying trouble at home. Say thank you in writing at least once a year, and celebrate completed training publicly. When conflict arises, speak with the person directly and early, with a third person present if necessary, and separate the problem from the relationship. Write decisions down, so that the matter is truly finished. Remember birthdays, exams and new babies, and visit people when they are ill, as you would any other friend in the church. A department known for kindness never lacks volunteers for long, and its technical standard rises as a consequence.
+## Key points
+- A firm deadline prevents Sunday surprises.
+- Plan backwards from the start time and match production to crew.
+- Train through observe, assist, operate and teach.
+- Reserve for replacement each year, supported by an asset register.
+- Two trained people for every role.
+## Short-answer questions
+SQ: Why should production plans be based on crew size and not on available equipment?
+SA: Every device needs attention. An overloaded crew makes errors in essentials such as speech. A simpler production, well run, serves people better.
+SQ: A projector costs 1,800 and lasts six years. What should be saved every year?
+SA: 1,800 ÷ 6 = 300, plus an allowance for inflation.
+SQ: State two ways to reduce dependence on one expert.
+SA: Document and label the whole system, with shared access to passwords. Train at least two people for each role, and rotate duties regularly.
+## Further reading
+- Atul Gawande, *The Checklist Manifesto*.
+- HSE or your national authority: electrical safety at places of entertainment.
+- Your church's safeguarding policy and insurance conditions.
+## Practical
+[] Time a soundcheck and reduce it by a third next week.
+[] Write one SOP and test it on someone new.
+[] Teach a volunteer to do a line check with "tell, show, do, review".
+[] Create the rota for the next eight weeks and a maintenance calendar.
+## Common mistakes
+- Keeping knowledge in one person's head.
+- Criticising volunteers in public.
+- Doing it yourself because it is quicker.
+## Quiz
+Q: What is a line check?
+- Drawing a cable plan
+* Confirming that every input reaches the right channel before the band plays
+- Measuring the projector
+- Testing broadband speed
+= It exposes patch and cable faults early.
+Q: How do you test an SOP?
+- Read it aloud
+- Ask an expert
+* Have someone new follow it without help
+- Count the pages
+= Where they hesitate, the document needs work.
+Q: Someone says "It's too loud." What is the best response?
+- Turn everything down at once
+- Ignore them
+* Ask what is too loud, then listen and measure
+- Turn it up
+= It may be one harsh source, not the total level.
+Q: In what order should volunteers be taught a task?
+- Do, tell, review, show
+* Tell, show, do, review
+- Review, do, show, tell
+- Only show
+= They need an explanation, an example, practice and feedback.
+Q: How often should you test-restore the console backup?
+- Never
+- Every five years
+* About every quarter
+- Only after a failure
+= That is often enough to catch a broken backup process.
+
+=== 31 | Advanced live production
+obj: Run FOH, monitors, broadcast, recording, projection and cameras together; Divide roles sensibly; Prioritise under pressure; Rehearse failures
+intro: This lecture puts you in charge of a complete service under realistic pressure. It treats performance as a skill to be prepared, with attention management, decision-making, contingency drills and honest review. Read it before your first full production, and again after it.
+## Everything at once
+You have learned each part separately. This week they run together. The difficulty is attention, not knowledge.
+@fig arch
+## Team shapes
+|People|Division|
+|1|Audio on scenes and mute groups, one wide camera, lyrics by a singer or simple automation|
+|2|Audio (FOH, monitors, broadcast) · Visuals (lyrics, OBS, cameras)|
+|3|Audio · Lyrics · OBS and cameras|
+|5+|FOH · Broadcast audio · Lyrics · Director and OBS · Camera operator|
+With one or two people, simplify *deliberately*: fewer cameras, fewer scenes, more preparation. A simple service done well serves people better than a complex one done badly.
+## Priorities when things go wrong
+1. **Safety** of people.
+2. **Speech in the room.**
+3. Music in the room.
+4. Speech online.
+5. Lyrics.
+6. Pictures online.
+7. Recording.
+If the stream fails while the pastor's microphone is also failing, fix the microphone.
+## The scanning habit
+Every 20–30 seconds look round in the same order:
+1. **Platform**: who will speak next?
+2. **Desk meters**: any red, anything missing?
+3. **Ears**: is the main voice clear?
+4. **Broadcast**: level, mute states.
+5. **OBS**: live light, dropped frames, right scene.
+6. **Lyrics**: right line?
+7. **Run sheet**: what is next?
+Always be **one item ahead**. Unmute the next microphone as the person stands, not when they begin to speak.
+## A sample transition: worship to sermon
+|Moment|Audio|Slides|OBS|
+|Final chorus|Reverb down a little|Last slide|Wide|
+|Keys pad under prayer|Band muted, pad −15 dB|Prayer slide|Leader close|
+|Pastor stands|DCA 7 up, FX (DCA 8) muted|Sermon title|Stand by cam 1|
+|Pastor's first word|Fade pad over 5 s|–|Take cam 1|
+|Reading|Slight ride|Scripture|Preacher + scripture|
+Practise the transition alone. Most visible mistakes happen in these thirty seconds.
+## Failure drills
+Rehearse with the team midweek:
+- Pastor's microphone dies: hand over the spare handheld within 10 seconds.
+- Streaming computer freezes: switch to the backup or announce on the page.
+- X32 needs a restart: emergency microphone and speaker.
+- Projector fails: singer lines out the words.
+- Internet fails: hotspot, and keep recording locally.
+- Power cut: safe exit, torches, calm unamplified voice.
+## Reviewing your work
+Within two days, watch the stream as a visitor would. Score 1–5 for speech clarity, music balance, picture, lyrics timing and transitions. Choose **one** thing to improve the following week and write it in your journal.
+## Situational awareness
+Pilots and surgeons describe three levels of awareness, which transfer well to a mix position.
+1. **Perceive**: What are the meters, the platform and the people doing?
+2. **Understand**: What does it mean? The singer's level is falling because she is tiring.
+3. **Anticipate**: What comes next? The bridge is loud, so be ready with the drums.
+Beginners are stuck at level one. Preparation frees attention for level three. That is why everything routine must be automatic by now.
+### The scan
+Repeat a simple cycle every 10–15 seconds: **platform, ears, meters, next cue**. In quiet moments, add: stream, batteries, clock. Do not stare at one screen. Most missed cues happen while an engineer is improving a snare drum.
+## Priorities when several things go wrong
+|Priority|Concern|Example|
+|1|People's safety|Smoke, falling equipment, painful level|
+|2|Spoken word in the hall|Pastor's microphone|
+|3|Lead vocal and lyrics|Worship can continue|
+|4|Stream sound|Remote congregation|
+|5|Band, monitors|Musicians can adapt|
+|6|Stream picture|Sound alone is still useful|
+|7|Everything else|Refinement|
+With two faults, solve the higher one, and *say aloud* who takes the other. Delegation is a skill to be rehearsed.
+### Worked example: sixty seconds
+During the last song, the bass player signals that he hears nothing, OBS shows dropped frames, and the pastor walks to the platform with a headset whose light is off.
+1. Pastor first (priority 2). Stage manager hands over the spare handheld. FOH raises it. *15 seconds.*
+2. "Broadcast, dropped frames, go to the backup network." Delegated. *3 seconds.*
+3. Bass player (priority 5). Raise bus 5 by 3 dB and look at his pack through the stage manager. *20 seconds.*
+4. After the prayer, change the headset battery and test it silently in PFL.
+The congregation noticed nothing.
+## Soundcheck as a professional performance
+|Minutes|Activity|Tip|
+|0–5|Line check, all inputs|Any order; only "is it there?"|
+|5–15|Drums and bass|Toms together, not one by one for ten minutes|
+|15–20|Keys, guitars, percussion|Ask for the loudest patch|
+|20–28|Vocals, then monitors|Everyone sings a real chorus|
+|28–40|Full song, loudest|Set balance and headroom|
+|40–48|Full song, quietest|Check noise and effects|
+|48–55|Transitions and speech|Pastor at preaching volume|
+|55–60|Save, export, reset|Silence before doors|
+Be polite, brief and prepared. Say "thank you, that's great" to end each item, so musicians know when to stop.
+## Adapting as the hall fills
+A full hall absorbs highs and mids. Compared with soundcheck, expect the reverb to shorten, the system to sound duller and quieter by 1–3 dB, and feedback to be less likely. Temperature and humidity change too. In the first song:
+1. Listen to the vocal first. Raise it 1–2 dB if required.
+2. Reduce effects? Usually the opposite: a full hall is drier and may accept slightly more.
+3. Check bass. It changes less than the highs, so it may appear stronger.
+4. Walk to the middle and back rows by the second song.
+5. Then leave it alone for one whole song.
+## Mixing in service of the moment
+Engineers are part of the worship team. Read the leader. If the congregation is singing strongly, lower the band and let them be heard, because no effect equals this. If the leader begins to pray over a pad, bring the delay down, the pad up and the drums' gates closed. In spontaneous moments, choose slow movements. Nobody complains about a fade that took three seconds.
+**Silence** is a legitimate sound. Do not fill it. Make sure that the system's own noise does not either.
+## Contingency drills
+Practise each of these every quarter, without warning, in rehearsal.
+|Drill|Target|
+|Pastor's microphone dies mid-sentence|Spare live in 8 s|
+|Console freezes|Emergency microphone in 60 s|
+|Stage box disconnected|Known local inputs live in 90 s|
+|Slides computer fails|Backup computer in 30 s|
+|Internet fails|Backup network and restart in 2 min|
+|Fire alarm|All music off at once, emergency announcement possible|
+|Power cut|Torch, unamplified leader, safe shutdown on UPS|
+In a power cut, turn down amplifiers and switch off before the power returns, or everything will start together.
+## Review after the event
+Within 24 hours, write short answers to five questions:
+1. What was intended?
+2. What happened?
+3. Why was there a difference?
+4. What will we do again?
+5. What will we change, who will do it, and by when?
+Watch 10 minutes of the stream as if you were a newcomer. Score with the rubric of the practical examination. Be as exact in praise as in criticism.
+## Looking after yourself
+Eat, drink water, arrive early, protect your ears and sleep. A tired engineer mixes louder and brighter. Two services with rehearsal can be a six-hour exposure. Wear earplugs in rehearsal, except when making decisions. Remember also to worship: ask for a Sunday off.
+## Guided laboratory: the pressure rehearsal
+**Aim.** To run a complete service with planned failures, before a real one. You need the full team and an *instructor* who holds the list of faults. Allow two and a half hours.
+1. Prepare as for Sunday: plan, patch, cue sheet, scene and checklist.
+2. Run a 30-minute shortened service in real time, with songs, reading, sermon, video and closing.
+3. The instructor introduces four events without warning: a dead microphone, an extra song, a missing slide and a network failure.
+4. Nobody stops. The team must recover as if the hall were full.
+5. An observer records the time of each fault, each response and each recovery.
+6. Immediately afterwards, let each person speak for one minute without interruption: what they saw, what they did, what they would change.
+7. Watch the stream recording together and mark the moments where a viewer would have noticed.
+8. Choose *three* improvements, each with a name and date. Run the shortest failing part again.
+*Expected:* technical recovery is usually quicker than *communication*. Most time is lost while two people solve the same problem and nobody tells the others.
+## The first song: a two-minute plan
+|Time|Attention|
+|0:00–0:10|Is every source present? Is anything ringing?|
+|0:10–0:30|Lead vocal: level and clarity|
+|0:30–0:50|Bass and kick against the full hall|
+|0:50–1:10|Look at each musician for signals|
+|1:10–1:30|Broadcast on headphones: vocal, sync, level|
+|1:30–2:00|Walk or look at the congregation. Are they singing?|
+Following a plan stops you from spending the whole song on the first thing you notice.
+## Questions engineers ask
+**What do I do when a leader asks for "more volume" but the meter is already at the limit?** Look for clarity first. Lower the instruments that cover the voice, and explain the agreed level afterwards. Never argue from the desk.
+**How many changes should I make in the first song?** Few, and slowly. Correct the vocal, then the bass. A mix that keeps moving cannot be judged.
+**Is it acceptable to look at a phone during the service?** Only for checking the stream or an agreed message channel. It is seen by everyone behind you.
+**How do I handle criticism after a service?** Thank the person, ask where they were sitting and what exactly they heard, and write it down. If two people from the same area say the same thing, measure there.
+## Case study: a festival service
+A combined service of three churches had 260 people in a hall for 200, two bands, five speakers, and one engineer who knew the desk.
+**Preparation.** One shared input list with common drums, bass and keys. Two scenes from one template with identical monitor buses. A stage plan. Every speaker used one of two headsets, managed by a single stage manager. Backing vocal microphones were shared.
+**The day.** The second band's keyboard arrived with a different plug, and a spare DI solved it. The third speaker had no headset, so the lectern microphone was used, which had been live since the start under DCA 7. The stream lost its network for 40 seconds, and the local recording had the missing part.
+**Review.** Seven small problems, none noticed by the congregation. The change-over took 90 seconds against a plan of three minutes. The conclusion: *preparation was the production.*
+## Professional practice
+Before a large event, visit the place at the same time of day as the event. Listen to the traffic, look at the sunlight on the screen and find out who has the keys to the electrical room. Collect telephone numbers for the caretaker, electrician, internet provider and each performer. Carry printed copies, because telephones lose power. Decide with the leader who has authority to stop the event for safety, and make sure everyone on the team knows the answer. Eat beforehand.
+## Key points
+- Prepare until routine tasks are automatic, then look ahead.
+- Scan: platform, ears, meters, next cue.
+- Triage by priority and delegate aloud.
+- Adjust once as the hall fills, then be still.
+- Drill failures, and review within a day.
+## Short-answer questions
+SQ: At the same moment, the stream picture freezes and the pastor's microphone crackles. What do you do?
+SA: Attend to the pastor first, with the spare microphone, as speech in the hall has priority. Assign the stream picture to another operator by name. Its sound can continue.
+SQ: How does a full hall change the sound compared with an empty one?
+SA: People absorb mid and high frequencies, so reverberation shortens and the system seems duller and slightly quieter. Bass changes less and may seem relatively stronger.
+SQ: What should you do with amplifiers during a power cut, and why?
+SA: Turn them down and off, so that when power returns they do not switch on together with loud transients, damaging speakers or tripping breakers.
+## Further reading
+- Dave Swallow, *Live Audio: The Art of Mixing a Show*.
+- Mica Endsley, writings on situation awareness.
+- Atul Gawande, *The Checklist Manifesto*.
+## Practical
+[] Run a complete mock service with a run sheet: 3 songs, notices with video, 10-minute sermon, prayer.
+[] Perform three failure drills and time them.
+[] Record 32 tracks while streaming and running FOH.
+[] Review the recording with the five scores.
+## Common mistakes
+- Staring at the computer while the pastor's microphone is muted.
+- Trying new features on a Sunday.
+- Reviewing only the mistakes and never what went well.
+## Quiz
+Q: The stream drops and the pastor's microphone fails at the same moment. What do you fix first?
+- The stream
+* The pastor's microphone
+- The recording
+- The lyrics
+= Speech in the room comes second only to safety.
+Q: When should you unmute the next speaker's microphone?
+- When they begin talking
+- After the first sentence
+* As they stand or approach
+- Before the service begins, and leave it open
+= Staying one step ahead prevents the lost first words.
+Q: A two-person team is overloaded. What is the best answer?
+* Simplify: fewer scenes and cameras, more preparation
+- Add another camera
+- Stop using scenes
+- Skip the soundcheck
+= Match the complexity to the team.
+Q: How soon should you review a service?
+- After a year
+* Within a day or two
+- Only if there was a complaint
+- During the next service
+= The memory is fresh and there is time to act.
+Q: What is the purpose of a scanning habit?
+- To stay awake
+* To notice problems in every area before others do
+- To test the network
+- To check the volunteers' work rate
+= A regular order prevents tunnel vision.
+
+=== 32 | Final examination
+obj: Design, configure, operate and troubleshoot a complete production; Assemble your production package; Assess yourself honestly; Plan the next stage
+intro: The final week gathers thirty-one weeks of learning into one demonstration of competence. This lecture explains how the examination is organised, how to revise efficiently, how to present your portfolio, and how to continue growing after the course has ended.
+## How the examination works
+You are marked on six areas. The theory paper is in this app. The other five are practical and should be marked by someone experienced, using the scorecard in the Exam section.
+|Area|Weight|
+|Front of House mixing|25%|
+|X32 configuration and routing|20%|
+|Broadcast audio and OBS|20%|
+|In-house audiovisual production|15%|
+|Troubleshooting and system engineering|10%|
+|Theory and technical knowledge|10%|
+|Final score|Level|
+|Below 50%|Further training required|
+|50–64%|Foundation audio operator|
+|65–74%|Intermediate audio engineer|
+|75–89%|Advanced audio and AV engineer|
+|90–100%|Excellent practical competency|
+This is an internal framework, not an accredited qualification.
+@tool exam | Go to the final examination
+## Suggested practical day
+|Time|Task|
+|0:00–0:45|**X32**: from an initialised desk, build routing, names, buses, DCAs, FX and save a scene|
+|0:45–1:15|**System**: polarity, sub delay, system check, SPL limit|
+|1:15–1:45|**Soundcheck**: line check, gains, monitors|
+|1:45–2:30|**FOH**: three songs and a five-minute talk|
+|2:30–3:15|**Broadcast**: private stream with separate mix, sync and loudness on target|
+|3:15–3:45|**AV**: lyrics on the projector, lower thirds on the stream, three cameras|
+|3:45–4:15|**Faults**: three unknown faults, five minutes each|
+|4:15–4:45|**Theory paper** and discussion|
+## What excellent looks like
+|Area|Evidence|
+|FOH|Every word understood from the back row; stable level; no feedback; musical movement|
+|X32|Logical, labelled and safe; another person could operate it|
+|Broadcast|−16 to −14 LUFS, ≤ −1 dBTP, sync within one frame, works on a phone|
+|AV|Right content on each output; calm, purposeful shots; lyrics early|
+|Troubleshooting|Restores service first, then explains the cause|
+|Theory|Explains *why*, not only which button|
+## Your production package
+Complete the eleven deliverables in the Handbook. Together they form a complete manual for your church, and evidence of your skill.
+## After the course
+- Repeat the measurement and soundcheck cycle each quarter.
+- Teach someone. Nothing exposes gaps in your understanding faster.
+- Visit another church or venue and shadow their engineer.
+- Free next steps: Dante Certification Levels 1–3, Shure Audio Institute courses, the OBS and FreeShow documentation.
+- Consider an accredited live-sound or electrical-safety course if you want to work professionally.
+> No EQ or software can fully make up for poor acoustics, unsuitable equipment or a badly placed microphone. If you remember one sentence from 32 weeks, let it be that one.
+## What competence looks like
+Examiners look for four qualities.
+|Quality|Evidence|
+|Knowledge|Correct explanations, with reasons|
+|Skill|Smooth operation, without searching|
+|Judgement|Sensible priorities under pressure|
+|Character|Calm, courtesy, honesty about mistakes|
+A candidate who makes an error, notices it, corrects it and explains it will often score higher than one who makes no error and cannot explain why.
+## A two-week revision plan
+|Day|Topic|Method|
+|1|Decibels, gain, headroom (weeks 1–3)|Redo all worked examples unaided|
+|2|Acoustics (4)|Calculate RT60 and PAG for your own hall|
+|3|X32 surface and routing (5–6)|Draw the signal path from memory|
+|4|Buses and scenes (7–8)|Rebuild the bus plan on paper|
+|5|EQ and dynamics (9–10)|Ear training for 20 minutes; compression sums|
+|6|Vocals and instruments (11–12)|Virtual soundcheck, one hour|
+|7|Rest|–|
+|8|Effects and monitors (13–14)|Delay times; six in-ear mixes in 15 minutes|
+|9|PA and advanced mixing (15–16)|Alignment calculation; mix map|
+|10|Broadcast (17–20)|Nine-stage path; loudness correction|
+|11|Video and presentation (21–24)|Delay budget; build a three-output show|
+|12|Network, recording, automation (25–27)|Address plan; storage sums|
+|13|Troubleshooting (28)|All fault scenarios in this app|
+|14|Design and management (29–31)|Read your portfolio aloud|
+**Active recall** works better than rereading. Close the notes, write what you remember, and then check. Space your sessions: 40 minutes daily is more effective than five hours on one day.
+## Essential formulas
+|Purpose|Formula|
+|Wavelength|343 ÷ frequency|
+|Power ratio|10 log₁₀(P₂ ÷ P₁)|
+|Voltage or pressure ratio|20 log₁₀(V₂ ÷ V₁)|
+|Distance loss|20 log₁₀(d₂ ÷ d₁)|
+|Delay for distance|distance × 2.92 ms per metre|
+|First comb notch|1 ÷ (2 × delay in seconds)|
+|Reverberation|0.161 × V ÷ A|
+|Open microphones|10 log₁₀(NOM)|
+|Gain reduction|excess × (1 − 1 ÷ ratio)|
+|Beat length|60,000 ÷ BPM ms|
+|NIOSH time in hours|8 ÷ 2^((L − 85) ÷ 3)|
+|Recording size|rate × 3 bytes × channels × seconds (24-bit)|
+|Stream data|0.45 GB per hour for each Mbps|
+### Worked example: an integrated exam question
+*A hall has a volume of 600 m³ and RT60 of 1.5 s. The lead vocal has 6 dB of reduction at a ratio of 3:1. The service is at 88 dBA for 90 minutes. A delay speaker stands 8 m in front of the mains. Find (a) total absorption, (b) the vocal's excess over threshold, (c) the noise dose, (d) the delay setting.*
+1. (a) A = 0.161 × 600 ÷ 1.5 = **64.4 m²**.
+2. (b) 6 = excess × (1 − 1/3), so excess = 6 ÷ 0.667 = **9 dB**.
+3. (c) Allowed time at 88 dBA = 8 ÷ 2^1 = 4 hours. Dose = 1.5 ÷ 4 = **37.5%**.
+4. (d) 8 × 2.92 = 23.3 ms, plus about 10 ms for precedence = **about 33 ms**.
+## Preparing the practical examination
+**The day before.** Export the scene, charge batteries, print the patch sheet, cue sheet and checklist. Sleep.
+**On the day.**
+1. Speak your reasoning aloud. The examiner cannot give credit for silent thoughts.
+2. Begin with safety, then signal, then sound, then beauty.
+3. Manage time visibly: a watch on the desk and a plan of 60 minutes.
+4. When a fault appears, use the sequence: define, observe, split, test, confirm.
+5. If you do not know, say so, and describe how you would find out.
+**Common reasons for losing marks**: feedback caused by haste; no headroom left; broadcast forgotten in the excitement of FOH; monitors ignored after soundcheck; no backup saved; failing to explain a decision.
+## Presenting the portfolio
+Organise the 11 deliverables in one folder, physical or digital, with contents and dates. For each, add half a page: *what it is, why I chose this approach, what I would do differently.* Reflection shows understanding.
+|Weak entry|Strong entry|
+|A screenshot of an EQ|Before and after audio, the reason, the setting, the result|
+|"Stream worked"|Loudness report, dropped frames, viewer feedback|
+|List of equipment|Design with calculations, options and cost|
+**Audio examples** should be matched in loudness, under a minute long and clearly labelled. Obtain permission from singers.
+## After the examination
+Learning now depends on your own plan.
+1. **Record and review** one song each month.
+2. **Visit** other churches and venues. Sit beside experienced engineers and ask questions.
+3. **Teach.** Take one trainee through this course. Nothing consolidates knowledge like explaining it.
+4. **Specialise**: system tuning, broadcast mixing, or production management.
+5. **Certify**: Dante levels 1 to 3 (free online), manufacturers' courses, or a recognised diploma.
+6. **Rest.** Service that lasts decades needs a sustainable pace.
+## Guided laboratory: a full mock examination
+**Aim.** To experience the examination before the examination. Allow three hours and ask an experienced colleague to act as examiner.
+1. Take the 40-question theory paper in this app, in one sitting, without notes. Mark it and list the topics of all wrong answers.
+2. Set a clock for 60 minutes. From an initialised or template scene, build patch, gains, monitors, FOH and broadcast for at least eight sources, live or recorded.
+3. Speak your reasoning throughout.
+4. In the final 15 minutes, the examiner introduces two faults.
+5. Record the main and broadcast mixes.
+6. The examiner completes the scorecard in this app and gives two strengths and two priorities.
+7. Study the weakest area for one week, and repeat only that part.
+*Expected:* most candidates lose time in routing and forget the stream. Knowing this in advance is worth many marks.
+## Questions an examiner may ask
+Practise answering each in under one minute, with a reason and an example.
+1. Why did you choose that gain?
+2. What does this bus carry, and at which tap point?
+3. The pastor is unclear at the back. What are your first three actions?
+4. Why did you cut this frequency, and what would happen if you did not?
+5. How would you know if the stream had failed?
+6. What level is safe for this congregation, and for how long?
+7. If this console stopped now, what would happen in the next 60 seconds?
+8. Which part of your mix are you least satisfied with, and what would you do about it?
+9. How would you explain a pre-fader send to a new volunteer?
+10. What did you change after your last service review?
+Strong answers follow a pattern: *state the decision, give the reason, describe the evidence, and mention an alternative.* For example: "I cut 3 dB at 250 Hz on the pulpit because the voice was thick at the back. I checked it by bypassing at equal loudness from row ten. Moving the microphone closer would have been better, but the preacher prefers this lectern."
+## Questions candidates ask
+**What if my equipment differs from the X32?** The principles are the same. Explain how your console performs the equivalent function.
+**May I use my notes?** Use your own patch sheet, cue sheet and checklists. Professionals work from documents. Theory is taken without notes.
+**What if I fail one area?** Repeat that area after specific practice. The aim is competence, not speed, and an honest second attempt often produces the more careful engineer.
+**Is this certificate recognised?** No. It is an internal standard for your church. Its value lies in your portfolio and in what you can demonstrate. For recognised awards, consider manufacturers' certificates or a college diploma.
+## Case study: two candidates
+**Candidate A** had an excellent ear. She produced a fine mix in 20 minutes, but could not explain her gain settings. When the examiner unplugged the stage box, she changed microphones for six minutes.
+**Candidate B** produced a plainer mix. He saved often, explained each step, and noticed at once that 16 channels had disappeared together. "One cause, so it's the stage box or its cable." He had the spare connected in 50 seconds.
+B scored 84% and A 63%. Three months later, A passed with 91%, after daily practice in fault scenarios. Talent and method belong together.
+## Professional practice
+Write yourself a one-page development plan on the day of your result. Name one strength that you will use to help others, one weakness to work on in the next three months, and one person who will ask you about it. Set a date for review. Then make a list of the equipment, documents and routines you would leave behind if you moved away tomorrow, and close the gaps you find.
+Remember finally what the craft is for. Nobody comes to church to hear a compressor. They come to hear and to be heard, to sing and to pray together. When your work is at its best, nobody mentions it: every word is understood, every singer is supported, and those at home feel present in the room. Be content with that, and be exacting about it. Quiet excellence, repeated weekly for years, is the highest standard an engineer can reach.
+Share your portfolio with the church's leaders as well as the examiner. It shows them what the team now needs, and it records your training for whoever comes after you.
+## Key points
+- Competence means knowledge, skill, judgement and character.
+- Revise by active recall, daily, in short sessions.
+- Explain your reasoning aloud in the practical examination.
+- A portfolio needs reflection as well as evidence.
+- Keep learning, and teach somebody else.
+## Short-answer questions
+SQ: Why does spaced practice improve results over one long session?
+SA: Memory strengthens each time it is recalled after some forgetting. Several short sessions provide more such recalls, and avoid fatigue.
+SQ: In the practical, you cause brief feedback. What should you do?
+SA: Lower the channel promptly, state the cause, correct it, and restore the level slowly. Then continue calmly. Recognition and recovery earn credit.
+SQ: A vocal has 9 dB over threshold at 4:1. What is the gain reduction?
+SA: 9 × (1 − 1/4) = 6.75 dB.
+## Further reading
+- Peter Brown, Henry Roediger and Mark McDaniel, *Make It Stick: The Science of Successful Learning*.
+- Your own notes, recordings and fault log from this course.
+- The handbook section of this app, for daily reference.
+## Practical
+[] Book the examination day and an experienced assessor.
+[] Take the theory paper.
+[] Complete all practical areas and enter the scores.
+[] Finish the production package.
+[] Write a one-year plan with three goals.
+## Common mistakes
+- Marking yourself on effort rather than evidence.
+- Leaving documentation until the last week.
+- Stopping practice after the exam.
+## Quiz
+Q: Which area carries the most weight?
+* Front of House mixing
+- Theory
+- Troubleshooting
+- In-house AV
+= FOH is worth 25% of the final mark.
+Q: Which broadcast result meets the target?
+- −8 LUFS, 0 dBTP
+* −15 LUFS, −1.2 dBTP
+- −30 LUFS, −12 dBTP
+- −15 LUFS, +0.5 dBTP
+= The target is −16 to −14 LUFS with true peak no higher than −1 dBTP.
+Q: What is the best evidence that your X32 scene is well organised?
+- It uses all 16 buses
+* Another trained person can operate it without asking you
+- It has many effects
+- It took a long time to make
+= Clarity for others is the mark of professional work.
+Q: In the fault section, what should you do first?
+- Explain the theory
+* Restore the service safely
+- Find who caused it
+- Update the firmware
+= Restore first, diagnose second, record third.
+Q: What cannot be fixed by EQ alone?
+* Poor microphone placement and poor acoustics
+- A slightly dull vocal
+- Rumble at 40 Hz
+- A little sibilance
+= EQ only changes the level of what has been captured.

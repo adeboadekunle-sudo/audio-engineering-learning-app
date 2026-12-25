@@ -1,0 +1,736 @@
+=== 9 | Equalisation
+obj: Set a high-pass filter by ear on any source; Find and cut a problem frequency; Choose a suitable Q; Know when EQ is the wrong tool
+intro: Equalisation is the engineer's most used and most abused tool. Used well, it reveals what is already good in a source and gives each part its place. Used badly, it wastes headroom, provokes feedback and tires the listener. This lecture explains how filters behave, sets out a disciplined working method, and gives you the vocabulary to connect what you hear with what you turn.
+## What EQ does
+An equaliser changes the level of chosen frequency ranges. It cannot add something the microphone did not capture. Use it for two jobs, in this order:
+1. **Corrective**: remove what is in the way, such as rumble, mud, boxiness and ringing.
+2. **Creative**: shape what remains so that each source has its own space.
+Fix the source first. Moving a microphone 5 cm is often worth more than four bands of EQ.
+## The controls
+@fig eq
+|Control|What it does|
+|Frequency|The centre of the change|
+|Gain|How much boost or cut, in dB|
+|Q (width)|High Q is narrow, low Q is broad|
+|Shelf|Raises or lowers everything above or below a point|
+|High-pass / low cut|Removes everything below a point|
+The X32 gives each input channel a low-cut filter plus four bands. Each band can be parametric (PEQ), vintage (VEQ), a shelf (LShv, HShv) or a cut (LCut, HCut). Buses, matrices and mains have six bands.
+## High-pass filters first
+Microphones pick up handling, footsteps, wind and bass spill from the stage. Removing it from every channel that does not need it is the biggest single improvement most church mixes can get.
+|Source|Starting low cut|
+|Preaching, headset|100–120 Hz|
+|Male singer|90–120 Hz|
+|Female singer|120–160 Hz|
+|Acoustic guitar|100–140 Hz|
+|Electric guitar|80–120 Hz|
+|Keys (with a bass player)|60–100 Hz|
+|Overheads|200–400 Hz|
+|Kick, bass guitar|30–40 Hz|
+Method: raise the frequency slowly until the source starts to sound thin *in the full mix*, then come back about 20%.
+## Finding a problem frequency
+This is called sweeping.
+1. Set one band to a fairly narrow Q (about 4) and boost by 6–8 dB. Turn the channel down first if the system is near feedback.
+2. Sweep slowly until the unpleasant quality jumps out.
+3. Change the boost to a **cut of 2–5 dB**.
+4. Widen the Q until the change sounds natural.
+5. Bypass and compare at matched loudness. If you cannot tell which is better, remove it.
+! Boost-and-sweep near open wedges can trigger feedback. Do it in headphones, or keep the boost small.
+> Everything sounds bad when boosted by 12 dB. You are looking for a frequency that was *already* a problem, not one that becomes one.
+## What each range contains
+|Range|Too much sounds|Too little sounds|
+|20–60 Hz|Rumbling|Lacking depth|
+|60–120 Hz|Boomy|Weak kick and bass|
+|120–250 Hz|Thick, muddy|Thin|
+|250–500 Hz|Boxy, cloudy|Hollow|
+|500 Hz–1 kHz|Honky, nasal|Distant|
+|1–2 kHz|Hard, telephone-like|Undefined|
+|2–4 kHz|Tiring, aggressive|Unintelligible|
+|4–6 kHz|Harsh|Dull|
+|6–10 kHz|Sibilant, splashy|Dark|
+|10–20 kHz|Hissy|Lacking air|
+@tool eq | Open the EQ lab
+@tool ear | Train your ear for these ranges
+## Cut narrow, boost wide
+Narrow cuts are hard to hear as damage. Narrow boosts sound like ringing. A useful habit is Q of 3–8 for problem cuts and 0.7–1.5 for tone shaping, with boosts of 3 dB or less.
+## Make space, not solos
+EQ in the context of the full mix. A keyboard that sounds glorious alone may be covering the voices. If keys and vocals fight, cut the keys by 2–3 dB around 2–3 kHz before you boost the vocal.
+## Filter types and what they do
+|Filter|Shape|Typical use|
+|High-pass (low cut)|Removes below the corner, at 12, 18 or 24 dB per octave|Rumble, handling noise, proximity|
+|Low-pass (high cut)|Removes above the corner|Bass guitar hiss, subwoofer feeds|
+|Shelf|Raises or lowers all beyond the corner by a fixed amount|Broad tone, "warmth" and "air"|
+|Peaking (bell)|Boosts or cuts around a centre|Everything specific|
+|Notch|Very narrow, very deep cut|Feedback, hum|
+|Graphic|Fixed bell filters, usually 31 bands at one-third octave|Wedges, quick changes|
+The **corner frequency** of a high-pass filter is not where it starts working. It is the point where the level has already fallen by 3 dB. A 100 Hz filter at 18 dB per octave is 3 dB down at 100 Hz, about 18 dB down at 50 Hz and still about 0.1 dB down at 200 Hz. This is why a filter set at 100 Hz on a male voice with a fundamental of 110 Hz can sound thinner than expected.
+## Q and bandwidth
+**Q** is the centre frequency divided by the bandwidth. Many textbooks and plug-ins use octaves instead.
+@eq Q = centre frequency ÷ bandwidth in hertz
+|Q|Approximate bandwidth|Character|
+|0.7|2 octaves|Broad, musical tone shaping|
+|1.4|1 octave|General purpose|
+|2.9|Half an octave|Focused correction|
+|4.3|One-third octave|One graphic EQ band|
+|8.7|One-sixth octave|Ringing, resonances|
+A bell at 1 kHz with a Q of 2 affects chiefly 780 Hz to 1,280 Hz. The same Q at 200 Hz affects chiefly 156 to 256 Hz. In hertz these are very different; to the ear they are the same musical width.
+## EQ, phase and time
+Every analogue-style filter also shifts phase around its corner. This is normal and is not a defect: a filter that corrects a resonance corrects its phase as well. It matters in two cases.
+- **When two microphones share a source.** Different EQ on each can change how they combine. Check the pair together and not one at a time.
+- **At the crossover between subwoofer and main speakers.** Any filter near that frequency can disturb the alignment.
+**Linear-phase** EQ in software avoids phase shift at the cost of delay and a faint echo before transients. It has no place in live sound.
+## A disciplined working method
+1. **Listen first, for ten seconds.** Say in words what is wrong: "boomy", "nasal", "dull". If you cannot name a problem, do not touch the EQ.
+2. **Check the source.** Microphone position, instrument tone, neighbouring open microphones.
+3. **Filter.** Set the high-pass.
+4. **Cut** the single worst problem.
+5. **Listen in the mix.** Is it better, or only different?
+6. **Boost** only where something useful is still missing, and by no more than 3 dB.
+7. **Match loudness and bypass.** Keep only what clearly helps.
+8. **Stop.** Most channels need a high-pass and one or two bands.
+### Worked example: a baritone worship leader
+The singer sounds thick and is hard to understand when the keys play.
+|Step|Observation|Action|
+|1|Rumble with footsteps|High-pass at 105 Hz|
+|2|"Thick" sound, worst on low notes|Cut 3.5 dB at 230 Hz, Q 1.8|
+|3|Slight "cardboard" quality|Cut 2 dB at 520 Hz, Q 3|
+|4|Words still covered by the keys|On the *keys*: cut 2.5 dB at 2.5 kHz, Q 1|
+|5|Words nearly clear|On the voice: +1.5 dB at 3.5 kHz, Q 0.9|
+|6|Bypass at matched level|Clearly better; keep|
+The most effective move for intelligibility was made on a different channel.
+## Complementary EQ: building a frequency plan
+Two sources mask each other when they share the same range at the same moment. Give each a region of priority and reduce the others there.
+|Region|Priority|Give way|
+|50–80 Hz|Kick|Bass guitar, keys left hand|
+|80–120 Hz|Bass guitar|Kick, floor tom|
+|200–350 Hz|Snare body, vocal warmth|Keys, pads, electric guitar|
+|1–2 kHz|Bass definition, guitar|Pads|
+|2–4 kHz|Lead vocal|Keys, guitar, backing vocals|
+|5–8 kHz|Consonants, snare crispness|Cymbals|
+|10 kHz+|Overheads, breath|All others|
+Cuts of 2 to 3 dB in several places are inaudible as "EQ" and add up to a mix that seems to have opened. This is the main difference between amateur and professional tonal balance.
+## EQ in live sound versus recording
+Live EQ has a second duty: **gain before feedback**. Each boost lifts the system closer to ringing at that frequency; each cut buys margin. The first frequency to ring limits the whole system, so a narrow 4 dB cut there can allow the entire channel to rise by nearly 4 dB. After three or four cuts, the remaining peaks are so close together that nothing more is gained.
+Keep these jobs separate:
+- **System EQ** (main or matrix): corrects speakers and room, once.
+- **Group EQ**: shapes a family of sounds lightly.
+- **Channel EQ**: fixes the source.
+- **Monitor EQ**: controls feedback in that wedge only.
+When one job is done in the wrong place, every other place must compensate.
+## Developing critical listening
+Recognition of frequencies improves quickly with short, regular practice. A twelve-week pattern that works:
+|Weeks|Practice, 5–10 minutes daily|Goal|
+|1–3|Five wide bands, 12 dB boosts, pink noise|90% correct|
+|4–6|Octaves, 9 dB boosts, pink noise|80%|
+|7–9|Octaves, music and voice|70%|
+|10–12|Cuts instead of boosts|60%|
+Alongside this, choose three commercial recordings that you know well. Play them through every system you use. They are your reference for what "balanced" sounds like in that room, on that day.
+## Guided laboratory: finding and naming a resonance
+**Aim.** To link descriptive words with frequencies, and to practise the smallest effective correction. Use a recorded voice, a piano and a snare drum. Allow one hour.
+1. Loop ten seconds of the voice. Before touching anything, write three words describing it.
+2. Set one band to +8 dB with a Q of 4, at low monitoring level. Sweep slowly from 100 Hz to 8 kHz, and stop wherever the sound becomes unpleasant.
+3. Record the frequency and the word: for example, "310 Hz, muddy" or "950 Hz, nasal".
+4. Turn the boost into a cut of 3 dB. Bypass and compare at equal loudness.
+5. Increase the cut until you can hear that something is *missing*, then return halfway. This is usually the right amount.
+6. Repeat with piano and snare. Compare your words with a colleague's.
+**Expected results.** Everything sounds unpleasant somewhere when boosted by 8 dB. The useful frequencies are those that stand out *more than the rest*. That distinction is the real skill, and it is why sweeping should confirm a suspicion and not replace listening.
+! Do not sweep large boosts through a live PA. Use headphones or a recording. The same boost in the hall may cause feedback.
+## Questions engineers ask
+**Should I look at the analyser?** Use it to *confirm* what you hear, to find hum and feedback quickly, and to check bass on poor headphones. A mix that looks smooth may still be dull.
+**Is it wrong to boost?** No. A small, broad boost is often the most natural choice. The caution is about headroom, feedback and the habit of boosting everything.
+**How much EQ is too much?** If you need more than about 6 dB on a voice, go back to the microphone, its position or the arrangement.
+**Why does my EQ from last week sound wrong today?** Another singer, another distance, a fuller hall or a new keyboard patch. Presets are starting points.
+## Case study: the mix that got louder every week
+A team noticed that the vocal gradually became harsher and the overall level rose by 4 dB in two months.
+**Analysis.** The scene was saved each Sunday with that day's corrections. Each week someone boosted 3 kHz "for clarity", up to +9 dB on the lead vocal. Harshness made people sing back harder and the band played louder. The root problem was a keyboard patch with a strong 2.5 kHz component, introduced nine weeks earlier.
+**Solution.** The vocal EQ was reset from the template, the keyboard was cut by 3 dB at 2.5 kHz, and the level fell by 5 dB with better clarity. The team now begins each month from the template and not from last week's scene.
+## Key points
+- The corner frequency is already 3 dB down. Set filters by ear in the mix.
+- Name the problem, then find it, then cut it.
+- Clarity for one source is often gained by cutting another.
+- Keep system, group, channel and monitor EQ in their own roles.
+- Train your ear for a few minutes daily and use familiar reference tracks.
+## Short-answer questions
+SQ: Why is a boost of 6 dB at 3 kHz riskier in live sound than in a recording?
+SA: It uses headroom and brings the system 6 dB closer to feedback at that frequency. It may also cause harshness at high level, where hearing is most sensitive.
+SQ: A resonance is centred at 400 Hz and is about 100 Hz wide. What Q should you begin with?
+SA: Q = 400 ÷ 100 = 4, about one-third of an octave.
+SQ: What is the danger of equalising a channel while it is soloed?
+SA: Solo shows how a sound behaves alone. Full, rich sounds mask others when combined. Decisions must be checked in the mix, where a thinner sound is often correct.
+## Further reading
+- Bobby Owsinski, *The Mixing Engineer's Handbook*: chapters on EQ and frequency balance.
+- Mike Senior, *Mixing Secrets for the Small Studio*.
+- Rane Corporation, RaneNote 101, *Constant-Q Graphic Equalizers*.
+## Practical
+[] Set a low cut on every channel by the method above and write down the values.
+[] In the EQ lab, load the voice source. Find the added mud and remove it with one band.
+[] Complete ten rounds of the ear trainer at octave level.
+[] Take one song. Turn all EQ off, then rebuild it using cuts only.
+## Common mistakes
+- Boosting everything. The mix gets louder and closer to clipping, not clearer.
+- Copying a "vocal EQ preset" from the internet for a different voice and room.
+- Applying EQ while soloed and never checking in the mix.
+## Quiz
+Q: What should you normally do first on a vocal channel?
+- Boost 10 kHz
+* Set the high-pass filter
+- Boost 100 Hz
+- Add reverb
+= It removes rumble and spill that only waste headroom.
+Q: A higher Q value means the change is...
+- Broader
+* Narrower
+- Louder
+- Later
+= High Q affects a small range. Use it for surgical cuts.
+Q: A choir sounds muddy. Where do you look first?
+- 40 Hz
+* 250–500 Hz
+- 5 kHz
+- 12 kHz
+= Mud and boxiness gather in the low mids.
+Q: Keys are masking the lead vocal. What is the best first move?
+- Boost the vocal by 8 dB
+- Mute the keys
+* Cut the keys slightly around 2–3 kHz
+- Add compression to Main LR
+= Making room keeps the overall level down and helps intelligibility.
+Q: Why compare EQ on and off at matched loudness?
+* Because louder usually seems better, even when the tone is worse
+- Because the X32 needs it
+- To save processing
+- To avoid phase problems
+= Level bias misleads everyone, including experienced engineers.
+
+=== 10 | Dynamics processing
+obj: Explain threshold, ratio, attack, release and makeup gain; Set a vocal compressor by ear; Use gates and expanders without chopping words; Know the job of a limiter
+intro: Dynamics processors change level over time. They are harder to hear than EQ, which is why they are so often misused. This lecture explains what the detector and gain stage are doing, how each control changes the shape of a sound, and how to choose settings for a purpose instead of from habit.
+## Why control dynamics
+A singer may move 25 dB between a whisper and a full chorus. In a room with background noise, the quiet words vanish and the loud ones hurt. A **compressor** narrows that range by turning down only the loud parts.
+@fig comp
+## The compressor controls
+|Control|Meaning|Vocal starting point|
+|Threshold|Level at which it starts to work|Set for 3–6 dB of reduction on loud phrases|
+|Ratio|How firmly it holds back|2:1 to 4:1|
+|Attack|How quickly it reacts|10–30 ms|
+|Release|How quickly it lets go|80–200 ms|
+|Knee|Gradual or sudden onset|Soft|
+|Makeup gain|Restores level afterwards|Match bypassed loudness|
+|Mix|Blends in the uncompressed signal|100% to begin|
+**Reading ratio**: at 4:1, a signal that goes 8 dB over the threshold comes out only 2 dB over. The compressor has applied 6 dB of gain reduction.
+### Setting it by ear
+1. Set ratio 3:1, attack 15 ms, release 120 ms, no makeup.
+2. Lower the threshold until the gain reduction meter shows 3–6 dB on loud phrases and returns to zero between them.
+3. If consonants sound dull, lengthen the attack.
+4. If the level pumps audibly, lengthen the release. If it never recovers, shorten it.
+5. Add makeup gain to match the bypassed level, then compare.
+> Makeup gain raises everything quiet, including spill and wedges. Each dB of makeup is one dB less gain before feedback. In live sound use as little as you can.
+@tool comp | See and hear this in the Dynamics lab
+## Attack and release by instrument
+|Source|Attack|Release|Ratio|Why|
+|Kick|20–30 ms|60–100 ms|4:1|Lets the click through|
+|Snare|10–20 ms|80–150 ms|4:1|Keeps the crack|
+|Bass guitar|15–30 ms|100–200 ms|4:1|Evens out notes|
+|Acoustic guitar|15–25 ms|100–150 ms|3:1|Tames strumming|
+|Preaching|5–15 ms|150–250 ms|3:1|Smooth speech|
+Very fast attack on bass can distort, because the compressor starts to follow individual cycles.
+## Gates and expanders
+A **gate** closes when the signal is below its threshold. An **expander** does the same more gently, reducing by a ratio.
+|Control|Meaning|
+|Threshold|Level at which it opens|
+|Range|How far it turns down when closed|
+|Attack|How fast it opens|
+|Hold|Minimum time it stays open|
+|Release|How gradually it closes|
+Gates suit close-miked drums. On **speech and vocals prefer an expander**, such as EXP2 on the X32, with 6–10 dB of range. A hard gate cuts word endings and the quiet start of a prayer, and the background noise switching on and off attracts attention.
+**Key filter**: the X32 lets a gate listen to a filtered copy of the signal. Filter the kick gate to about 60–100 Hz and cymbals will not open it.
+**Ducking**: one signal turns down another. Set the gate to DUCK on background music with the pulpit microphone as key source, and the music drops when someone speaks.
+## Limiters
+A **limiter** is a compressor with a very high ratio (10:1 or more) and fast attack. It is a safety device. Place it last on the main output to protect speakers, and on the broadcast matrix to stop peaks reaching the ceiling. If it is working constantly, your mix is too hot.
+## Order of processing
+By default on the X32: low cut and gate come before EQ and compressor, and you can choose whether the compressor sits before or after EQ. For vocals, corrective EQ *before* compression stops a boomy note from triggering it.
+## Inside a compressor
+A compressor has two paths. The **audio path** carries the signal through a gain element. The **sidechain** measures the signal and tells the gain element how much to turn it down.
+1. The **detector** measures level, either by **peak** (instantaneous) or **RMS** (average over a short window).
+2. The **gain computer** compares this with threshold and ratio and calculates the target reduction.
+3. The **timing stage** applies attack and release.
+4. The gain element turns the audio down.
+5. **Makeup gain** is added.
+RMS detection follows loudness and sounds smooth, so it suits vocals and buses. Peak detection reacts to transients and suits drums and protection. The X32 offers both, with linear and logarithmic envelopes: **logarithmic** releases sound natural on programme, and **linear** ones are tighter on percussion.
+## Calculating gain reduction
+@eq Gain reduction = (input − threshold) × (1 − 1 ÷ ratio)
+### Worked example
+A vocal peaks at −8 dBFS. The threshold is −20 dBFS and the ratio is 3:1.
+1. Excess over threshold: −8 − (−20) = 12 dB.
+2. Reduction: 12 × (1 − 1/3) = **8 dB**.
+3. Output peak: −8 − 8 = −16 dBFS.
+4. A soft passage at −26 dBFS is below threshold, and does not change.
+5. The original range between the two was 18 dB. It is now 10 dB.
+6. With 5 dB of makeup, the loud passage is at −11 and the soft at −21 dBFS. Quiet words have risen by 5 dB, and so has the background noise.
+|Ratio|Reduction for 12 dB over threshold|Character|
+|1.5:1|4 dB|Very gentle, for buses|
+|2:1|6 dB|Gentle|
+|3:1|8 dB|Vocals|
+|4:1|9 dB|Firm|
+|10:1|10.8 dB|Limiting begins|
+|∞:1|12 dB|Hard ceiling|
+Note the small difference between 4:1 and 10:1. *Threshold* has far more effect than ratio once the ratio exceeds about 4:1.
+## Attack and release as tone controls
+Consider a snare hit: a sharp crack in the first 5 ms, then body and ring lasting 150 ms.
+- **Fast attack (under 2 ms)** catches the crack and reduces it. The result is thicker and less distinct.
+- **Slow attack (20–30 ms)** lets the crack through and turns down the body. The result is punchier.
+- **Fast release (under 60 ms)** recovers before the ring has ended. The ring is raised and the drum sounds longer.
+- **Slow release** holds the ring down. The drum sounds shorter and tidier, unless the compressor has not recovered before the next hit, which will then be quieter.
+For rhythm, set the release so that the meter returns to zero just before the next beat. At 120 BPM there are 500 ms between beats, so a release of 150–250 ms breathes with the music.
+**Distortion.** A 50 Hz note has a cycle of 20 ms. An attack of 1 ms and a release of 20 ms make the gain change *within* each cycle, and this alters the waveform. It is heard as grit. Lengthen the times or use the hold control.
+## Compression in stages
+Eight decibels in one compressor sound like a compressor. Three stages of 3 dB sound like a well-controlled singer.
+|Stage|Setting|Purpose|
+|Singer's microphone technique|Moves back on loud notes|Free and best|
+|Channel compressor|3:1, medium attack, 3–4 dB|Phrases|
+|Group compressor|2:1, slow, 1–2 dB|Blend|
+|Broadcast limiter|10:1, fast, occasional 1–3 dB|Safety|
+Add **fader rides** for changes of section. A compressor cannot know that the bridge is meant to be quiet.
+## Gates and expanders in depth
+A downward **expander** works below its threshold. At 1:2, a signal 6 dB below threshold comes out 12 dB below. The effect is gradual, and the **range** limits the total reduction. A **gate** is an expander with a very high ratio.
+Setting a tom gate:
+1. Solo the tom while the whole kit plays.
+2. Set range to 20 dB, attack to the fastest that does not click, hold 100 ms and release 200 ms.
+3. Raise the threshold until snare spill no longer opens it.
+4. Ask for the softest tom hit that matters. Lower the threshold until it opens reliably.
+5. Set the key filter near the tom's fundamental, for better discrimination.
+6. Lengthen hold and release until the natural decay is complete.
+7. Listen in the mix. If the gate's opening attracts attention, reduce the range to 10 dB.
+**Hysteresis** separates the opening and closing thresholds and stops a gate "chattering" when the level hovers. If your gate has none, use hold.
+## Dynamics and feedback
+Compression *with* makeup gain raises the level of everything below the threshold. In quiet moments the compressor lets go, so the open microphone is at its most sensitive exactly when nobody is speaking. That is why a pastor's microphone rings in the pause between sentences.
+@eq Loss of gain before feedback ≈ makeup gain applied
+In live speech, use compression without makeup and raise the fader as required, knowing how close to feedback you are. An expander on the same channel recovers part of the margin during pauses.
+## Judging compression honestly
+- Always compare at equal loudness.
+- Listen to the *start* of words and the *space between* them.
+- Listen to what else changes: does the hi-hat in the vocal microphone rise and fall?
+- Exaggerate to learn: set 10:1 with 15 dB of reduction, find the best attack and release, then return to a moderate threshold and ratio.
+- Look away from the meter. The meter tells you how much, not how good.
+## Guided laboratory: hearing attack and release
+**Aim.** To recognise compressor timing by ear. Use the Dynamics lab in this app, then the console with a recorded snare and vocal. Allow one hour.
+1. Set ratio 8:1 and lower the threshold until 12 dB of reduction shows. This is deliberately excessive.
+2. With release at 150 ms, move attack from 0 to 80 ms. *Expected:* the snare's crack returns at about 10–20 ms. Write down where it sounds best.
+3. Hold attack at 15 ms and move release from 20 ms to 1 s. *Expected:* at fast settings the ring and room jump forward; at slow settings the next hit is quieter.
+4. Find the release at which the meter returns to zero just before the next hit.
+5. Now reduce ratio to 3:1 and raise the threshold for 4 dB of reduction. Keep the timings.
+6. Match loudness, bypass and decide. Repeat with the vocal, listening to consonants and breath.
+Write a two-line rule for each source in your own words. A rule that you discovered will stay with you.
+## Questions engineers ask
+**Which comes first, gate or compressor?** The gate. If compression came first, it would reduce the difference between wanted sound and spill, and the gate could not separate them.
+**What is a knee?** The transition around the threshold. A soft knee begins gently a few decibels below, and suits voices. A hard knee acts at once, and suits drums and limiting.
+**Why does the compressor seem to do nothing?** The signal may be below the threshold, the block may be off, or the mix control may be at zero. Look at the gain reduction meter first.
+**Should the main mix be compressed?** Usually not in the hall. Use a protective limiter, and control sources individually. On a stream, 1–2 dB of gentle bus compression can help.
+**Can a gate cure feedback?** No. It only delays it. When the gate opens, the system still has too much gain.
+## Case study: the breathing choir
+A choir's broadcast mix seemed to "suck in" after every loud chord.
+**Analysis.** The operator used 6:1 with a 5 ms attack and 60 ms release on the choir bus, with 9 dB of reduction. After each chord, gain returned within a tenth of a second, bringing up room sound and air conditioning.
+**Solution.** The ratio was reduced to 1.8:1, the threshold raised for 2 dB of reduction, and the release extended to 400 ms. The remaining difference between verse and climax was ridden by hand, 2 dB over several bars. The choir kept its drama and the noise was no longer heard.
+## Key points
+- Gain reduction depends on excess over threshold and on ratio; threshold matters most.
+- Attack shapes the front of a sound; release shapes its tail and the rhythm.
+- Several gentle stages sound better than one severe one.
+- Makeup gain costs gain before feedback, decibel for decibel.
+- Prefer expanders to gates on voices, and rides to compression for musical sections.
+## Short-answer questions
+SQ: Threshold −24 dBFS, ratio 4:1, input −12 dBFS. Calculate the gain reduction and output level.
+SA: The excess is 12 dB. Reduction is 12 × (1 − 1/4) = 9 dB. The output is −21 dBFS before makeup.
+SQ: A compressor on a bass guitar causes a gritty sound on low notes. Explain and correct it.
+SA: Attack and release are shorter than one cycle of the note, so the gain follows the waveform and distorts it. Lengthen attack to 15–30 ms and release to over 100 ms, or use hold or RMS detection.
+SQ: Why might you compress without makeup gain on a pulpit microphone?
+SA: Makeup raises the gain in pauses and brings feedback closer. Leaving it out controls loud moments without reducing stability.
+## Further reading
+- Bobby Owsinski, *The Mixing Engineer's Handbook*: dynamics chapters.
+- Mike Senior, *Mixing Secrets for the Small Studio*: compression for a reason.
+- Behringer, *X32 User Manual*: gate and dynamics pages.
+## Practical
+[] In the Dynamics lab, set 6 dB of gain reduction on the voice. Compare 1 ms and 30 ms attack and describe the consonants.
+[] Compress the lead vocal in rehearsal and write down threshold, reduction and makeup.
+[] Set an expander on the pulpit microphone. Check that a whispered "amen" still opens it.
+[] Set a duck on background music, keyed from the pulpit.
+## Common mistakes
+- Compressing before you have set gain. The threshold then means something different every week.
+- Judging by loudness rather than by control.
+- Gating every channel. Muting unused microphones is safer.
+## Quiz
+Q: With a 4:1 ratio, a signal goes 8 dB above threshold. How far above is the output?
+- 8 dB
+- 4 dB
+* 2 dB
+- 0 dB
+= 8 ÷ 4 = 2 dB, so 6 dB has been removed.
+Q: Your compressor makes the snare sound dull and flat. What should you try?
+* A longer attack
+- A shorter attack
+- A higher ratio
+- More makeup gain
+= A longer attack lets the initial crack through before gain reduction starts.
+Q: Which is usually better on a preaching microphone?
+- A hard gate with 60 dB of range
+* A gentle expander with 6–10 dB of range
+- A limiter at −40 dB
+- No processing or muting at all
+= A gentle expander lowers noise without removing quiet words.
+Q: What is the live drawback of lots of makeup gain?
+- It lowers sample rate
+* It brings feedback closer
+- It removes bass
+- It adds latency
+= Quiet sounds, including wedge spill, are raised by the same amount.
+Q: Where does a protective limiter normally go?
+- First in the chain
+- On the reverb send
+* Last on the output it protects
+- On the talkback
+= It must catch everything added before it.
+
+=== 11 | Vocal mixing
+obj: Build a clear, natural lead vocal; Blend backing vocals and choir; Handle preaching microphones; Control sibilance
+intro: Congregations forgive a thin snare drum. They do not forgive words they cannot hear. This lecture treats the voice as an acoustic source, builds a professional vocal chain in detail, and gives separate methods for lead singers, blended backing vocals, choirs and the spoken word.
+## The voice carries the service
+If only one thing is right, it should be the words. Mix *around* the lead vocal and the preacher.
+## A lead vocal chain
+1. **Microphone technique**: two to five centimetres from the grille, aimed at the mouth.
+2. **Gain** at full singing level.
+3. **Low cut** at 90–160 Hz.
+4. **Corrective EQ**: a cut of 2–4 dB somewhere in 200–400 Hz if it is thick, and a narrow cut wherever it honks.
+5. **Compression**: 3:1, 3–6 dB of reduction.
+6. **Presence**: a broad boost of 1–3 dB at 3–5 kHz only if words are still unclear.
+7. **De-essing**, if needed.
+8. **Reverb and delay** last.
+> If a vocal is hard to hear, ask in this order: is the band too loud, is something masking it, is the low-mid too thick, and only then, is the fader too low?
+## De-essing
+"S" and "T" sounds occupy roughly 5–9 kHz. A **de-esser** compresses only that range. The X32 has one among its effects, for use as an insert. Without a free slot, a small broad cut near 7 kHz helps, though it dulls the whole voice. Set it so that "s" is softened, not turned into "th".
+Sibilance is also worse directly on axis. Tilting the microphone slightly below the mouth often solves it.
+## Backing vocals
+- Set a higher low cut than the lead (150–200 Hz) and cut a little at 3 kHz, so that they sit *behind* the lead.
+- Compress a bit more firmly (4:1) for an even blend.
+- Pan in the broadcast mix; stay nearer to centre in the room, so both sides of the congregation hear every part.
+- Send them to their own subgroup and longer reverb (bus 14).
+- If one voice sticks out, turn it down. Do not turn the others up.
+Ride the lead. The main melody should be obvious to someone who does not know the song, because the congregation is following it.
+## Choir
+Use as few microphones as possible: one condenser for every 12–16 singers, about 60–90 cm in front of and above the front row, angled to the back row.
+**The 3:1 rule**: microphones should be at least three times as far from each other as each is from its source. This keeps comb filtering low.
+@fig three
+Choir microphones are far from the singers, so gain before feedback is low. Do not put them in the wedges.
+## Preaching microphones
+|Type|Advantages|Problems|
+|Handheld|Best level and rejection|Occupies a hand; distance varies|
+|Headset|Constant distance|Visible; needs careful fitting; breath noise|
+|Lapel|Discreet|Far from the mouth; feedback; clothing noise|
+|Lectern gooseneck|No wearing needed|Speaker moves away|
+Put a headset capsule beside the corner of the mouth, about 2 cm back, out of the breath stream. Tape the cable at the neck.
+Speech EQ starting point: low cut 100–120 Hz, a cut of 2–4 dB around 250–400 Hz, a gentle lift at 3–4 kHz, and a narrow cut wherever it rings.
+**Automix**: the X32 can automatically share gain between speech microphones on channels 1–8, so that only the active speaker is up. It is valuable for panel discussions. Do not use it on singers.
+## Intelligibility checks
+- Stand in the furthest seat and close your eyes. Can you write down every word?
+- Turn the system down by 6 dB. Speech that is truly clear stays clear.
+- Turn off speech reverb. A preacher needs none.
+## How the voice works
+The vocal folds produce a buzz rich in harmonics. The throat, mouth and nose filter it, creating broad peaks called **formants**, whose positions define vowels. The tongue, teeth and lips interrupt the airflow and create consonants.
+|Element|Range|Contributes|
+|Fundamental, male|85–180 Hz (speech), to 500 Hz (singing)|Pitch, weight|
+|Fundamental, female|165–255 Hz (speech), to 1 kHz (singing)|Pitch, body|
+|First formant|300–900 Hz|Vowel identity, warmth|
+|Second formant|900 Hz–2.8 kHz|Vowel identity, clarity|
+|Singer's formant|2.5–3.5 kHz|Projection in trained voices|
+|Consonants|2–8 kHz|Intelligibility|
+|Breath|8–15 kHz|Intimacy|
+Most of the *energy* of speech lies below 1 kHz, but most of the *information* lies above it. Consonants are 20–30 dB weaker than vowels. This explains why reverberation and low-mid masking harm understanding, even when the voice seems loud.
+## Building a lead vocal chain in detail
+|Stage|Setting|Listen for|
+|Source|2–5 cm, on axis, consistent|Even tone across phrases|
+|Gain|Average −18 dBFS at full voice|No overload on the loudest note|
+|Low cut|100 Hz (male), 140 Hz (female)|No loss of chest tone|
+|Expander|2:1, range 6 dB, threshold just above spill|No missing word endings|
+|Subtractive EQ|−3 dB at 250 Hz; −2 to −4 dB where nasal, 700 Hz–1.2 kHz|Openness|
+|Compressor|3:1, 12 ms, 120 ms, 3–5 dB|Steady without dullness|
+|Additive EQ|+1.5 dB at 3.5 kHz, shelf +1.5 dB at 10 kHz|Words clear without harshness|
+|De-esser|2–4 dB on the strongest "s"|Natural "s", no lisp|
+|Plate|1.6 s, 30 ms pre-delay|Heard only when muted|
+|Delay|Dotted eighth, filtered, −18 dB|Fills gaps between lines|
+### The order of EQ and compression
+Subtractive EQ before compression stops low-mid energy from triggering the compressor. Additive EQ is best after compression, because otherwise the compressor reacts to and undoes the boost. The X32 channel has one EQ position, so choose *pre-compression* for problem voices, and add any lift on the vocal subgroup afterwards.
+## Working with several lead singers
+- Give each their own channel and preset. Never share one channel for two voices.
+- Match their *perceived* level and not the meters. A bright voice needs 2–3 dB less than a dark one.
+- When two leads sing together, lower both by about 2 dB so the total does not jump.
+- Decide with the worship leader who carries the melody in each section, and mark it on the lyric sheet.
+- In unison sections, one voice should be 3–6 dB above the others. Congregations follow one clear leader.
+## Backing vocals as a section
+Balance them first without EQ, by fader, in this order: the part nearest the melody, then the lowest part, then the highest. Then treat the group.
+1. Low cut at 160 Hz on each channel.
+2. Subgroup cut of 2 dB at 3 kHz, to leave room for the lead.
+3. Subgroup compression, 3:1, 3–4 dB, fast enough to even out entries.
+4. A longer reverb, 2.0–2.5 s, to set them behind the lead.
+5. Level: raise until you hear words, then lower until you hear only harmony.
+Ask singers to drop final consonants or place them together. Four people singing "praise-s-s-s" cannot be repaired at the desk.
+## Choir technique in detail
+Aim for one microphone for every 3 to 4 metres of width. Place each about 60–90 cm in front of the first row and 60–90 cm above the heads of the back row, aimed at the back row. This equalises the distances from the front and back singers.
+### Worked example: three-row choir, 6 m wide
+1. Two microphones, each covering 3 m, so 3 m apart.
+2. Distance to the nearest singers: about 0.9 m. Three times 0.9 is 2.7 m, so 3 m meets the 3:1 rule.
+3. Expected pickup: a singer at 80 dB SPL at 1 m gives about 81 dB SPL at the capsule. Spill from a drum kit at 95 dB would dominate it.
+4. Therefore, place the choir away from the drums, and use the choir microphones mainly for the stream.
+Low cut 150 Hz; cut 300–400 Hz by 2–3 dB; a gentle shelf at 8 kHz; compression no more than 2 dB.
+## Speech: from adequate to excellent
+**Before the service.** Meet the speaker, fit the headset yourself, and ask them to read a passage at *preaching* volume. Check level for their quietest and loudest delivery.
+**Fitting.** Capsule at the corner of the mouth, about 2 cm back; ear hooks snug; cable clipped at the collar with a small loop; transmitter in a pocket away from the phone; belt pack switch locked.
+**Processing.**
+|Fault|Likely frequency|Remedy|
+|Boomy|120–250 Hz|Raise low cut, cut 2–4 dB|
+|"In a box"|350–600 Hz|Cut 3 dB|
+|Nasal|800 Hz–1.2 kHz|Narrow cut 2–3 dB|
+|Hard to understand|2–4 kHz low|Boost 2 dB, broad; check 300 Hz first|
+|Spitty|6–8 kHz|De-esser|
+|Dull headset|Above 8 kHz|Shelf +2–3 dB|
+**During.** Keep a finger on the fader. Preachers move from a whisper to a shout. Ride 3–5 dB ahead of the compressor. Follow the text: speech normally drops at the end of sentences, where the important word often lies.
+**Panels.** Use automix on channels 1–8, give each person a microphone, and start with equal weights. Raise the weight of the chairperson slightly.
+## Guided laboratory: one phrase, five treatments
+**Aim.** To hear the contribution of each stage in a vocal chain. Record a singer performing a verse and chorus, and use it in a virtual soundcheck. Allow 75 minutes.
+1. Play the raw recording with the band and write down which words are lost.
+2. Add only the low cut. Raise it until the voice becomes thin, then go back by about 20 Hz.
+3. Add only the subtractive EQ. Count the lost words again.
+4. Add compression with 4 dB of reduction. Check that the quiet words have come forward and the loud ones do not jump.
+5. Lower the keyboards by 2 dB between 2 and 4 kHz. Count again.
+6. Add the plate and delay. If any word disappears, there is too much.
+**Expected results.** The largest improvement generally comes from steps 3 and 5. Effects never increase intelligibility, though they can make the voice more pleasant.
+Now ask someone who does not know the song to write down the lyrics as they hear them. This is a cheap and very honest speech intelligibility test.
+## Questions engineers ask
+**The singer moves the microphone constantly. What can I do?** Show, do not lecture: let them listen on headphones while they vary the distance. Meanwhile, compress a little more and ride.
+**Should male and female voices have different reverbs?** The same reverb gives unity. Adjust the *send*, not the space.
+**Why does the pastor's headset sound different every week?** Its position. A movement of 2 cm changes level by several decibels and tone noticeably. Photograph the correct fitting and keep the picture in the vestry.
+**Is it acceptable to lower a singer who is out of tune?** Yes, slightly and discreetly, while raising a secure voice. Speak privately with the worship leader afterwards, never publicly.
+## Case study: two services, two voices
+A church used one saved "Pastor" preset. It worked for the senior pastor, a deep-voiced man, but the associate pastor was described by viewers as "tiring to listen to".
+**Analysis.** The preset had a 5 dB boost at 3.5 kHz to add clarity to a dark voice, and a low cut at 100 Hz. The associate's voice had a strong natural peak at 3 kHz and a fundamental of 210 Hz. The boost doubled her natural peak and the low cut let through 100 Hz of handling noise that did nothing for her.
+**Solution.** A separate preset: low cut 150 Hz, −2 dB at 2.8 kHz, +2 dB at 220 Hz for warmth, and a 7 kHz de-esser. The team now stores presets by *person and microphone*, with the date of the last review.
+## Key points
+- Speech energy is low, but speech information is high. Protect 2–8 kHz from masking.
+- Subtract before compressing and add afterwards.
+- One voice leads. Everything else supports it.
+- Minimise choir microphones and obey the 3:1 rule.
+- Store presets by person and microphone, and ride the fader.
+## Short-answer questions
+SQ: Why can a voice be measured as loud and still be unintelligible?
+SA: Level is dominated by vowel energy below 1 kHz. Consonants, which carry meaning, are much weaker and higher in frequency, so masking and reverberation can hide them without changing the meter.
+SQ: State two reasons for placing choir microphones above and in front, aimed at the back row.
+SA: It equalises the distance to front and back rows, giving a more even blend, and it reduces pickup of the platform and floor-level noise.
+SQ: A de-esser makes "s" sound like "th". What should be changed?
+SA: It is working too hard. Raise its threshold or lower its range, and check that its frequency is centred on the sibilance, usually 6–8 kHz.
+## Further reading
+- Shure, *Audio Systems Guide for Houses of Worship* (free PDF).
+- DPA Microphones, online articles on speech intelligibility and headset placement.
+- Mike Senior, *Mixing Secrets for the Small Studio*: vocals.
+## Practical
+[] Record one singer dry. Build the chain one step at a time, comparing each step.
+[] Blend three backing vocals until you cannot pick out one voice.
+[] Fit a headset three different ways and compare tone and level.
+[] Ask someone new to sit at the back and write down five words they could not catch in the sermon.
+## Common mistakes
+- Boosting 3 kHz for clarity when the real problem is 300 Hz.
+- Leaving vocal reverb on during talking between songs. Mute DCA 8.
+- Copying one singer's channel settings to another.
+## Quiz
+Q: A preacher is loud but unclear. What is the best first EQ move?
+- Boost 100 Hz
+* Cut a few dB around 250–400 Hz
+- Boost 12 kHz
+- Cut 3 kHz
+= Low-mid build-up masks consonants.
+Q: Two choir microphones are each 1 m from the singers. What minimum spacing does the 3:1 rule suggest?
+- 1 m
+- 2 m
+* 3 m
+- 9 m
+= Three times the source distance keeps the spill low enough to limit comb filtering.
+Q: What does a de-esser do?
+- Cuts all high frequencies permanently
+* Compresses the sibilant range only when it is too strong
+- Removes breath noise
+- Adds air
+= It is frequency-selective compression, active only when needed.
+Q: One backing singer sticks out. What do you do?
+* Turn that singer down
+- Turn all others up
+- Add reverb to everyone
+- Pan them hard left
+= Lowering the odd one out preserves headroom.
+Q: Where is X32 automix most useful?
+- On drum overheads
+- On a lead vocal and harmonies
+* On several people speaking in a discussion
+- On effects returns
+= Gain sharing keeps the total open-microphone gain constant.
+
+=== 12 | Instrument mixing
+obj: Give each instrument a clear role; Control the low end; Mike and mix drums, talking drum and percussion; Build a mix in a repeatable order
+intro: A worship band is an ensemble, and the engineer is its last arranger. This lecture looks at how each instrument makes sound, how to capture it, and how to combine them so that energy grows without volume growing. Special attention is given to the talking drum, which most textbooks ignore.
+## Give everyone a place
+Clarity comes from arrangement first. If keys, guitar and bass all play low, no mixer can separate them. Encourage the keyboardist to keep the left hand light when a bassist is playing.
+|Instrument|Main body|Definition|Often cut|
+|Kick|50–80 Hz|3–5 kHz click|250–400 Hz|
+|Snare|180–250 Hz|3–6 kHz crack|400–800 Hz|
+|Toms|80–200 Hz|4–5 kHz|300–500 Hz|
+|Bass guitar|60–100 Hz|700 Hz–1.5 kHz|200–300 Hz|
+|Electric guitar|200–500 Hz|2–4 kHz|Below 100 Hz|
+|Keys, piano|100–500 Hz|2–5 kHz|250–400 Hz, 2–3 kHz under vocals|
+|Pads and strings|200 Hz–2 kHz|5 kHz+|Below 150 Hz|
+|Talking drum|100–400 Hz|1.5–4 kHz stick|Below 70 Hz|
+|Congas, shakers|200–400 Hz / 5 kHz+|3–8 kHz|Lows on shakers|
+## Kick and bass
+They share the bottom octave, so decide who owns what. If the kick is strong at 60 Hz, let the bass speak at 80–100 Hz, or the reverse. Cut one where you lift the other by 2–3 dB.
+Bass notes disappear on phones and in overflow rooms unless there is energy at 700 Hz–1.5 kHz. Add a little there rather than more at 60 Hz.
+Try flipping polarity on the kick or the bass while both play, and keep the setting with more low end.
+## Drums in a 120-seat room
+The acoustic kit is often loud enough already. You may only need kick and one overhead, with the rest for broadcast.
+1. Start with kick, then overheads, then snare. Bring in close toms only if needed.
+2. Keep two overheads equally distant from the snare, so that it stays in phase.
+3. Gate kick and toms gently, using key filters.
+4. If the kit is too loud: lighter sticks or hot rods, a screen *with absorption behind it*, lower cymbals, and a rehearsal conversation about dynamics.
+> A drum screen alone reflects sound back into the kit and the room. It needs absorption behind and above the drummer to work.
+## Talking drum
+The talking drum's melody follows its pitch, which slides as the player squeezes the cords. Heavy compression or narrow EQ hides that inflection.
+- Place a dynamic microphone 10–15 cm from the struck head, slightly off centre, clear of the stick's path. A clip-on works for players who move.
+- Set the low cut near 70 Hz. Look for body at 150–300 Hz and stick attack around 2–4 kHz.
+- Compress lightly: 2:1 or 3:1, attack of 20 ms or more.
+- It occupies the vocal range. Ask the player to answer the singer rather than play under them, and lower it by 2–3 dB while the lead sings.
+## Keyboards
+The MODX8 sends a full-range stereo signal that already includes effects and EQ. Between patches the level can vary by 10 dB or more. Balance the levels **on the keyboard** first, by saving patches at matched volume. Then use a low cut of 60–100 Hz, a small cut around 300 Hz and light compression.
+## Electric guitar
+Aim the amplifier at the guitarist's head, not across the stage at the front row. Put a dynamic microphone close to the cone, halfway between centre and edge. Moving toward the edge is darker; toward the centre is brighter.
+## A repeatable build order
+1. Lead vocal, at the level it needs in the room.
+2. Kick and bass under it.
+3. Keys, leaving room at 2–3 kHz.
+4. Rest of the drums.
+5. Guitars and talking drum.
+6. Backing vocals.
+7. Effects.
+Keep Main LR averaging about −18 dBFS with peaks under −6. If the mix gets crowded, take something **down**.
+## Arrangement: the mix before the mix
+Give every part one of five roles: **foundation** (kick, bass), **rhythm** (hi-hat, percussion, strummed guitar), **pad** (organ, strings, sustained keys), **lead** (voice, solo instrument) and **fills** (talking drum answers, guitar lines). At any moment, aim for one element in each role. When two players share a role in the same octave, one should rest, change octave or change rhythm.
+Raise this gently with the musical director. A useful sentence is: "The words are getting covered in the verse. Could the keys play higher or lighter there?" It is a musical request and not a criticism.
+## The drum kit in detail
+|Microphone|Position|Starting EQ|Dynamics|
+|Kick, inside|5–10 cm from the beater head, off centre|+3 dB 60 Hz, −5 dB 350 Hz, +3 dB 4 kHz|Gate; 4:1, 25 ms attack|
+|Kick, outside|Just outside the port|+2 dB 50 Hz, low-pass near 5 kHz|4:1|
+|Snare, top|3–5 cm above the rim, aimed at the centre|+2 dB 200 Hz, −3 dB 500 Hz, +3 dB 5 kHz|4:1, 15 ms attack|
+|Snare, bottom|Below, aimed at the wires|Low cut 200 Hz, polarity reversed|Low in the mix|
+|Hi-hat|10 cm above, angled away from the snare|Low cut 400 Hz|None; often omitted|
+|Toms|3–5 cm above the rim|+3 dB at the fundamental, −4 dB 400 Hz, +2 dB 5 kHz|Gate; 3:1|
+|Overheads|1 m above the cymbals, equal distances to the snare|Low cut 200–300 Hz; shelf +2 dB 10 kHz|None live|
+**Overheads first or last?** In a small room, the kit reaches people acoustically. Use overheads for the stream and very little in the PA. In a larger hall, start with overheads as the picture of the kit and add close microphones for weight.
+### Checking phase in a drum kit
+1. Pan the snare and overheads to the centre, at equal level.
+2. Reverse polarity on the snare. Keep whichever setting has more body.
+3. Repeat for kick against overheads and then each tom.
+4. If neither setting is clearly better, adjust the distance or delay the close microphone by about 1 ms for each 34 cm.
+**Minimal set-ups.** Two microphones, kick and one overhead, give an honest picture. The *Glyn Johns* arrangement uses one overhead directly above the snare and one at the side by the floor tom, at equal distances from the snare, together with a kick microphone. It is excellent for streams with few channels.
+## Bass guitar
+A DI gives clean lows; an amplifier microphone gives character. When combining them, the microphone's signal arrives later by about 3 ms per metre. Delay the DI, or flip polarity, until the lows are strongest.
+Bass notes vary greatly in level because of strings, room modes and technique. Compress 4:1 with 20 ms attack, 150 ms release and 4–6 dB of reduction. If only some notes boom, find them, since the problem is probably the room or the instrument. Cut that frequency narrowly in the system and not on the instrument if every source excites it.
+## Keyboards and the MODX8
+Modern keyboard sounds are produced to be impressive alone: wide, bright and drenched in reverb. In a band they fill every gap.
+- Reduce the patch's own reverb by half. The room and the console supply more.
+- Build "band" versions of favourite patches, with low cut and less reverb, and keep "solo" versions for prayer times.
+- Set output level so that the loudest patch peaks at −10 dBFS on the console.
+- For layered pads and piano, send them on separate outputs if channels permit. You can then ride the pad alone.
+- In mono systems, check that piano patches survive the sum of left and right. Some stereo pianos lose body. If so, use one side only for FOH and keep stereo for the stream.
+## Talking drum and West African percussion
+**Acoustics.** The hourglass body has two heads joined by cords. Squeezing raises the tension and therefore the pitch, over an octave or more in skilled hands. The curved stick gives a bright attack. The drum *speaks*, imitating the tones of tonal languages such as Yoruba, so a phrase may carry actual words of praise. Losing its pitch movement loses its meaning.
+**Capture.**
+- Clip-on condenser or small dynamic on a flexible arm, 5–10 cm from the rim of the struck head, aimed at the centre.
+- If on a stand, 10–15 cm away, and ask the player to remain facing it.
+- Keep the player away from cymbals and in front of the kit, not beside it.
+**Processing.** Low cut 70 Hz. Avoid deep cuts in 150–400 Hz, where the changing pitch lies. Ease 400–600 Hz by 2 dB if boxy. Add 1–2 dB at 2.5–3.5 kHz for the stick. Compress 2:1 with an attack over 20 ms, and just 2–3 dB. Use a short room reverb, never a long hall.
+**Mixing.** Treat it as a *second voice*. Bring it up 3–4 dB in call-and-response gaps and at the start of praise sections, and down when the singer is delivering text. In the stream, pan it 30% to one side, opposite the guitar.
+**Congas, shekere, agogo and shakers.** These occupy 3–10 kHz and quickly become tiring. Low cut shakers at 300 Hz and keep them just audible. Do not let the shekere, hi-hat and tambourine all play continuous semiquavers.
+## Guitars
+Acoustic guitar with a pickup: low cut 120 Hz, cut 2–4 dB around 1–2 kHz to lessen the "quack" of piezo pickups, and add a small shelf at 10 kHz. Electric guitar: low cut 100 Hz, low-pass near 8–10 kHz to remove fizz. If amplifiers are too loud, put them off stage or use a modelling unit with a DI. That often removes 5–10 dB from the platform.
+## Managing the total: a level budget
+|Element|Level relative to lead vocal|
+|Lead vocal|0 dB|
+|Snare|−3 dB|
+|Kick|−3 dB|
+|Bass|−4 dB|
+|Piano (when rhythmic)|−6 dB|
+|Backing vocals|−6 to −8 dB|
+|Talking drum|−8 dB, with rides to −4 dB|
+|Guitar|−8 dB|
+|Pads|−12 dB|
+These are perceived levels, as a first sketch. A mix that follows this pattern will sound organised within two minutes, and leaves the rest of the time for refinement.
+## Guided laboratory: build a mix in six minutes
+**Aim.** To create a balanced mix quickly from faders alone. Use a multitrack of your own band, and a timer.
+1. Reset all processing except low cuts. All faders down.
+2. *Minute 1:* lead vocal and bass. *Minute 2:* kick and snare. *Minute 3:* keys. *Minute 4:* guitar and backing vocals. *Minute 5:* talking drum and percussion. *Minute 6:* listen without touching anything.
+3. Record the result. Then spend ten minutes on EQ and dynamics, and record again.
+4. Compare both at equal loudness on the next day.
+*Expected:* the first version is often surprisingly close. What remains wrong shows exactly where processing is needed. Repeat weekly with a different starting instrument, and note which order gives the clearest vocal.
+## Case study: praise medley at 98 dB
+During an energetic praise medley, the level reached 98 dBA and the pastor asked for it to be turned down. Lowering the main fader made the vocal vanish.
+**Analysis.** Measured with the PA muted, the platform alone produced 93 dBA: acoustic drums, two amplifiers, percussion and three wedges. The PA could only add to that.
+**Solution.** The kit moved to a corner with absorption behind it, the drummer used lighter sticks, the guitar moved to a DI, two wedges were replaced by in-ears, and percussion parts alternated. Platform level fell to 84 dBA. The service now runs at 89 dBA with a clear vocal, and people report that it feels *more* powerful.
+## Key points
+- Resolve arrangement clashes with musicians before reaching for EQ.
+- Verify phase whenever several microphones share a source.
+- Reduce reverb and low end in keyboard patches made to impress alone.
+- Treat the talking drum as a second voice, and protect its pitch movement.
+- The platform's acoustic level sets the minimum FOH level. Reduce it first.
+## Short-answer questions
+SQ: Why is snare bottom usually recorded with polarity reversed?
+SA: When the drum is struck, the top head moves away from the top microphone while the bottom head moves toward the bottom microphone. Their signals are in opposite polarity, and combining them would cancel the body of the sound.
+SQ: Describe two ways in which heavy compression harms a talking drum.
+SA: It flattens the stick attack that defines rhythm, and it raises sustain and evens out level, hiding the pitch and stress patterns which carry its speech-like meaning.
+SQ: The stage produces 90 dBA with the PA off. The target at the mix position is 88 dBA. What can the FOH engineer do at the desk?
+SA: Nothing effective. The PA can only add. The stage level must be lowered through placement, absorption, lighter playing, DIs or in-ear monitors.
+## Further reading
+- Shure, *Microphone Techniques for Live Sound Reinforcement*.
+- Bobby Owsinski, *The Recording Engineer's Handbook*: drum techniques.
+- Recordings by King Sunny Adé and Ayan Bisi Adeleke, for the talking drum's natural tone and role.
+## Practical
+[] Write each instrument's role in one song: foundation, rhythm, harmony, melody or colour.
+[] Mix kick and bass alone until you can follow both on a phone speaker.
+[] Try three positions on the talking drum and keep the best.
+[] Match the levels of the ten most-used keyboard patches.
+[] Mix a full song in the build order above, then repeat it in ten minutes.
+## Common mistakes
+- Starting with drums and leaving no headroom for the vocal.
+- Mixing every instrument to sound big by itself.
+- Boosting 60 Hz on kick, bass, keys and floor tom at once.
+## Quiz
+Q: Where should you add a little level so bass notes are heard on phones?
+- 40 Hz
+- 60 Hz
+* 700 Hz–1.5 kHz
+- 10 kHz
+= Small speakers cannot make low fundamentals, but the ear follows the harmonics.
+Q: Which compression suits a talking drum best?
+- 10:1 with 1 ms attack
+* 2:1–3:1 with 20 ms or slower attack
+- Limiting only
+- 20:1 with a gate
+= Light compression keeps the pitch inflection and stick attack.
+Q: Keyboard patches jump by 10 dB. What is the best fix?
+- A limiter on Main LR
+* Match the patch levels on the keyboard
+- Turn the gain down all service
+- Ride the main fader
+= Fix the problem at the source.
+Q: Why keep two overheads equally distant from the snare?
+* So the snare reaches both at the same time and stays in phase
+- To avoid clipping
+- So the cymbals are quieter
+- To reduce latency
+= Unequal distances cause comb filtering on the most important drum.
+Q: Your mix feels crowded. What should you try first?
+- Raise the main fader
+- Boost the vocal at 3 kHz by 6 dB
+* Turn something down
+- Add more reverb
+= Subtraction restores clarity and headroom.

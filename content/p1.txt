@@ -1,0 +1,689 @@
+=== 1 | Science of sound
+obj: Explain frequency, amplitude, wavelength and phase; Use decibels without a calculator for the common ratios; Predict what happens when two copies of a sound combine; Describe how hearing changes with level
+intro: Every decision an engineer makes, from where to put a loudspeaker to how far to push a vocal, rests on a small set of physical facts. This lecture sets out those facts, shows how to calculate with them, and explains how the ear turns a pressure wave into something we call loud, clear or harsh. Later weeks refer back to it often, so work through the examples with a pencil.
+## What sound actually is
+Sound is a pressure wave. A loudspeaker cone, a vocal cord or a drum head pushes air molecules together (compression) and then lets them spread apart (rarefaction). That pattern travels outward at about **343 metres per second** in air at 20 °C. The air itself does not travel from speaker to listener; the disturbance does.
+A microphone turns that pressure change into a voltage change. A loudspeaker does the reverse. Everything between them, including your X32, works on an electrical or numerical copy of the wave.
+@fig wave
+## Frequency and pitch
+**Frequency** is how many complete cycles pass each second, measured in hertz (Hz). We hear it as pitch. The usual quoted range of human hearing is 20 Hz to 20 kHz, though most adults hear nothing above 15 or 16 kHz.
+Doubling a frequency raises the pitch by one **octave**. That is why frequency displays use a logarithmic scale: 100 to 200 Hz sounds like the same musical distance as 1,000 to 2,000 Hz.
+|Sound|Approximate fundamental|
+|Low E on a bass guitar|41 Hz|
+|Kick drum|50–80 Hz|
+|Low male speech|85–155 Hz|
+|Typical female speech|165–255 Hz|
+|A above middle C|440 Hz|
+|"S" sounds|5–9 kHz (noise, not a pitch)|
+Real sounds are not single frequencies. A note has a **fundamental** plus **harmonics** at multiples of it. The harmonics are why a piano and a trumpet playing the same A sound different, and they explain why a bass guitar can still be heard on a phone speaker that produces nothing at 41 Hz.
+## Wavelength: why bass behaves differently
+Wavelength is the physical length of one cycle: **wavelength = speed of sound ÷ frequency**.
+|Frequency|Wavelength|
+|50 Hz|6.9 m|
+|100 Hz|3.4 m|
+|1 kHz|34 cm|
+|10 kHz|3.4 cm|
+Sound bends around objects smaller than its wavelength and is blocked by objects larger than it. A row of people blocks 5 kHz but does nothing to 60 Hz. This is why high-frequency horns must be above head height and aimed at the congregation, while bass seems to go everywhere, including behind the speakers onto the stage.
+@tool calc | Try the wavelength and delay calculator
+## Decibels
+The decibel (dB) expresses a **ratio**, not an amount. It only becomes an amount when it has a reference attached.
+|Unit|Reference|Where you meet it|
+|dB SPL|Quietest audible sound|In the room, on a sound level meter|
+|dBu|0.775 volts|Analogue connectors|
+|dBFS|Largest digital value|X32 meters, where 0 is the ceiling|
+|LUFS|Full scale, weighted for hearing|Broadcast loudness|
+Learn these by heart:
+|Change|Meaning|
+|+3 dB|Double the power|
+|+6 dB|Double the voltage or pressure|
+|+10 dB|Ten times the power; heard as roughly twice as loud|
+|−6 dB|Level lost each time you double the distance from a small source outdoors|
+> Raising the speakers by 10 dB to sound "twice as loud" needs ten times the amplifier power. Turning unwanted things down is nearly always the better move.
+## Phase and polarity
+**Phase** describes where a wave is in its cycle. When two identical waves arrive together they add, giving +6 dB. When one is half a cycle late they cancel.
+@fig phase
+If the delay between two copies is fixed, some frequencies add and others cancel. The response shows regular notches like the teeth of a comb, so it is called **comb filtering**. It sounds hollow. It happens whenever one voice reaches two open microphones, or a direct sound meets a strong reflection.
+**Polarity** is simpler: it flips the wave upside down at every frequency at once. The Ø button on the X32 flips polarity. It does not add a delay.
+@tool comb | Hear comb filtering in the phase lab
+## How we hear
+- The ear is most sensitive around 2–5 kHz and much less sensitive to bass. This difference shrinks as level rises, so a mix sounds fuller when loud and thinner when quiet.
+- For that reason, do not judge a livestream mix at the volume you run FOH.
+- **Masking**: a loud sound hides a quieter one at nearby frequencies. A thick keyboard pad at 300 Hz can hide the warmth of a voice even when the voice is loud enough.
+- Hearing damage is cumulative and permanent. NIOSH recommends no more than 8 hours a day at 85 dBA, halving the time for every 3 dB above that: 4 hours at 88, 2 hours at 91.
+## The mathematics of the decibel
+The bel was devised by telephone engineers to describe losses along long cables. Its value is that it turns multiplication into addition, and compresses an enormous range into manageable numbers. The quietest audible sound has a pressure of about 20 micropascals; the threshold of pain is around 20 to 60 pascals, over a million times greater. In decibels, that is simply 0 to 120 or 130.
+Two formulas are needed. For quantities of **power** (watts, acoustic intensity):
+@eq dB = 10 × log₁₀ (P₂ ÷ P₁)
+For quantities of **amplitude** (volts, sound pressure), power is proportional to the square of amplitude, so the factor becomes 20:
+@eq dB = 20 × log₁₀ (V₂ ÷ V₁)
+This is why doubling the voltage gives +6 dB while doubling the power gives +3 dB. They are not two different decibels. Doubling the voltage into the same load *quadruples* the power, and four times the power is +6 dB.
+### Worked example: a bigger amplifier
+A church replaces a 300 W amplifier with a 600 W model and expects it to be "twice as loud".
+1. Ratio of power: 600 ÷ 300 = 2.
+2. Change in level: 10 × log₁₀(2) = 3.0 dB.
+3. A change of 10 dB is needed for most listeners to report "twice as loud". Here that would need ten times the power, 3,000 W.
+The new amplifier gives more headroom, which may reduce distortion, but the improvement in level is small. Better speaker aiming could deliver more at no cost.
+## Adding sound levels together
+Decibel values cannot be added directly. Two sources of 80 dB do not make 160 dB. What happens depends on whether the signals are related.
+**Unrelated (incoherent) sources**, such as two different singers, add as power:
+@eq L = 10 × log₁₀ (10^(L₁/10) + 10^(L₂/10))
+|Difference between two unrelated sources|Add to the louder one|
+|0 dB|3.0 dB|
+|3 dB|1.8 dB|
+|6 dB|1.0 dB|
+|10 dB|0.4 dB|
+**Identical (coherent) signals** arriving in phase, such as two subwoofers side by side fed the same signal, add as pressure and give +6 dB. Out of phase, they may give nothing at all.
+There are two practical consequences. First, a source 10 dB below another adds almost nothing to the total level, so turning down the *second loudest* thing hardly changes the meter. Second, doubling the number of singers in a choir gives only 3 dB.
+## Sound outdoors and indoors
+From a small source in open space, energy spreads over the surface of a sphere. Doubling the distance spreads it over four times the area, which gives the **inverse square law**:
+@eq L₂ = L₁ − 20 × log₁₀ (d₂ ÷ d₁)
+Indoors, this applies to the direct sound only. Reflections build up a reverberant field with a roughly constant level, so the measured level stops falling after a few metres. The *level* holds up at the back of the room, but the *clarity* does not. Week 4 returns to this.
+The speed of sound also changes with temperature: about **331.3 + 0.606 × T** metres per second, with T in °C. At 10 °C it is 337 m/s, and at 30 °C it is 349.5 m/s. Wind instruments go sharp as a room warms up for the same reason. For most alignment work, 343 m/s is accurate enough.
+## Spectrum, envelope and timbre
+Two instruments playing the same note at the same level still sound different. Three properties explain this.
+- **Harmonic content.** The relative strength of each harmonic gives a sound its character. A clarinet's lower register emphasises odd harmonics; a bowed string has a long, even series.
+- **Envelope.** This is how the sound develops over time: **attack**, **decay**, **sustain** and **release**. Remove the attack from a piano recording and it becomes hard to identify.
+- **Noise components.** Breath, pick, stick and bow noise contribute much of the realism, mostly above 2 kHz.
+EQ changes the first of these. Compression changes the second. Knowing which property is at fault tells you which tool to use.
+## How the ear judges level and direction
+**Weighting curves.** Because the ear is less sensitive to bass, sound level meters apply filters. **A-weighting (dBA)** reduces lows strongly and is used for hearing-risk assessment. **C-weighting (dBC)** is almost flat down to about 30 Hz and shows bass energy. **Z** is unweighted. A large gap between dBC and dBA, of 15 dB or more, indicates a bass-heavy mix.
+**Time weighting.** *Slow* averages over 1 second, *fast* over 125 milliseconds. **Leq** is the energy average across a period, and is the proper measure of exposure in a service.
+**Localisation.** The brain uses differences in arrival time and level between the ears, and the filtering of the outer ear. When the same sound arrives from two places within about 1 to 30 ms, we hear one sound located at the *first* arrival, even if the second is somewhat louder. This is the **precedence** or **Haas effect**. It is what allows a delayed loudspeaker halfway down a room to raise level without pulling attention away from the platform.
+## Guided laboratory: hearing the physics
+**Aim.** To connect the calculations in this lecture with what you hear. **Equipment:** one microphone, one loudspeaker, a phone sound level meter, a tape measure and the signal generator in this app. Allow 45 minutes and keep the level moderate.
+1. Play pink noise. Measure the level at 1, 2, 4 and 8 m, first outdoors if you can and then in the hall.
+2. Compare the drops with the 6 dB prediction. *Expected:* close to 6 dB outdoors; 3 to 5 dB per doubling indoors, shrinking with distance as reflections take over.
+3. Play a 100 Hz tone and walk slowly along the hall. Mark loud and quiet places with tape. Repeat at 2 kHz. *Expected:* the low tone changes over metres, the high tone over centimetres, in keeping with their wavelengths.
+4. Speak into two microphones at equal level, one at 10 cm and the other at 27 cm. *Expected:* a hollow tone, with the first notch near 1 kHz.
+5. Reverse the polarity of one. *Expected:* the tone changes, but remains hollow.
+Write one sentence for each step explaining the result in terms of wavelength, distance or time.
+## Case study: the vanishing alto
+A choir is picked up by two condenser microphones 1 m apart, each 1.5 m from the singers. On the recording, the altos in the centre sound thin and seem to change tone when they sway.
+**Analysis.** A singer slightly off centre is, for example, 1.50 m from one microphone and 1.67 m from the other. The difference of 0.17 m takes 0.5 ms. The first cancellation falls where that is half a cycle: 1 ÷ (2 × 0.0005) = 1,000 Hz, repeating at 3 kHz and 5 kHz, in the heart of the voice. When the singer moves, the notches move too.
+**Solution.** Use one central microphone, or increase the spacing to at least 4.5 m to meet the 3:1 rule, or pan the two microphones apart for the stream so that they are not summed.
+## Key points
+- Decibels describe ratios. Use 10 log for power and 20 log for voltage and pressure.
+- Unrelated sources of equal level add 3 dB; identical signals in phase add 6 dB.
+- Wavelength decides whether an object or a loudspeaker controls a sound.
+- A fixed delay between two copies produces comb filtering; polarity reversal affects every frequency equally.
+- The ear's response depends on level, frequency and arrival time, so meters alone never tell the full story.
+## Short-answer questions
+SQ: Two singers each produce 85 dB SPL at a listener's seat. What is the combined level, and why is it not 170 dB?
+SA: About 88 dB SPL. Decibels are logarithmic ratios, so the powers must be added, not the decibel values. Doubling the power adds 3 dB.
+SQ: A meter reads 98 dB SPL at 1 m from a loudspeaker outdoors. Estimate the level at 16 m.
+SA: The distance has doubled four times (1, 2, 4, 8, 16), so the level falls 4 × 6 = 24 dB, to about 74 dB SPL.
+SQ: Explain why reversing polarity does not correct a 2 ms arrival difference.
+SA: Polarity inverts all frequencies equally and adds no time. A 2 ms difference creates a different phase shift at each frequency, so inversion only moves the peaks to where the notches were. Time must be corrected with delay or by moving the source.
+## Further reading
+- Davis and Jones, *The Sound Reinforcement Handbook* (Yamaha): chapters on the decibel and on sound outdoors.
+- Everest and Pohlmann, *Master Handbook of Acoustics*: opening chapters on sound and hearing.
+- NIOSH Publication 98-126, *Occupational Noise Exposure*.
+## Practical
+[] Open the Signal generator tool. Play a sine wave at 100 Hz, 1 kHz and 10 kHz at the same slider position. Write down which seems loudest and why.
+[] Sweep slowly from 20 Hz to 16 kHz through headphones, then through a phone speaker. Note where each starts and stops.
+[] In the Phase lab, set the delay to 1 ms and listen to speech and to pink noise. Then switch polarity and describe the change.
+[] Calculate the wavelength of 80 Hz. Pace it out in your church and look at which objects are smaller than it.
+## Common mistakes
+- Saying "it is 5 dB" with no reference. Always say 5 dB more than what, or name the unit.
+- Treating polarity and phase as the same thing. Polarity fixes a reversed cable; delay fixes a timing difference.
+- Assuming a response graph tells you how something sounds at every volume.
+## Quiz
+Q: A sound has a frequency of 100 Hz. What is its wavelength in air?
+- About 34 cm
+* About 3.4 m
+- About 34 m
+- About 100 m
+= 343 ÷ 100 = 3.43 m. Long bass waves bend around people and furniture.
+Q: You double the amplifier power sent to a speaker. How much does the level rise?
+* 3 dB
+- 6 dB
+- 10 dB
+- It doubles in loudness
+= Doubling power is +3 dB, which is a noticeable but modest change. Doubling perceived loudness takes roughly +10 dB.
+Q: Two copies of the same voice arrive 1 ms apart. What do you hear?
+- An echo
+- Only an increase in level
+* A hollow tone caused by comb filtering
+- Silence
+= 1 ms is far too short to hear as an echo. Some frequencies add while others cancel, and the tone becomes hollow.
+Q: What does the Ø button on a channel do?
+- Delays the signal by half a cycle at 1 kHz
+* Inverts the waveform at every frequency
+- Removes phase problems between microphones
+- Switches on phantom power
+= It inverts polarity. It can help when a source is captured upside down, such as the underside of a snare, but it adds no time delay.
+Q: Why does a mix often seem to lose bass when you turn it down?
+- Amplifiers stop producing bass at low level
+- Bass travels more slowly
+* The ear is less sensitive to bass at low levels
+- The X32 applies a loudness filter
+= This is the equal-loudness effect. Check important mixes at more than one listening level.
+
+=== 2 | Audio equipment
+obj: Choose a suitable microphone for each source; Explain when to use a DI box and phantom power; Describe active, passive and subwoofer systems; Match amplifier and speaker impedance safely
+intro: A sound system converts energy twice: from air to electricity at the microphone, and back again at the loudspeaker. Those two conversions introduce far more colour and distortion than anything between them. This lecture explains how each transducer works, how to read its specification, and how to connect it safely.
+## Microphones by how they work
+|Type|Strengths|Limits|Church uses|
+|Dynamic|Tough, handles loud sources, rejects a noisy stage|Less detail at a distance|Handheld vocals, guitar amps, toms, talking drum|
+|Condenser|Detailed, extended highs, sensitive|Needs power, hears the whole stage|Overheads, choir, acoustic instruments, lapel and headset mics|
+|Ribbon|Smooth top end|Fragile, low output|Studio use, some guitar amps|
+Most condensers need **48 V phantom power**, sent up the microphone cable by the X32 preamp. A properly wired balanced dynamic microphone ignores it. Old ribbon microphones and unbalanced devices may not, so switch phantom on only where it is needed.
+! Mute the channel and wait a few seconds before switching phantom power or unplugging a powered microphone. The thump can damage speakers and hearing.
+## Pickup patterns
+A polar pattern shows the directions a microphone hears.
+@fig polar
+|Pattern|Rejects best at|Notes|
+|Omnidirectional|Nowhere|No proximity effect; common in lapel mics; most prone to feedback on a loud stage|
+|Cardioid|Directly behind (180°)|Place the wedge directly behind the microphone|
+|Supercardioid|About 125° either side|Hears a little from behind; place wedges off to the sides|
+|Hypercardioid|About 110° either side|Tighter again, with a larger rear lobe|
+|Figure of eight|The sides (90°)|Hears front and rear equally|
+**Proximity effect**: directional microphones boost bass as the source gets close. A singer touching the grille may need more low cut. A preacher holding the microphone at chest height will sound thin and quiet, and no amount of EQ restores what was not captured.
+> Cupping a vocal microphone's grille blocks the rear ports. It becomes closer to omnidirectional, rings more easily and sounds nasal. Teach singers to hold the body, not the ball.
+## DI boxes
+A **direct injection (DI) box** turns an instrument's unbalanced, high-impedance output into a balanced, low-impedance microphone-level signal that can run a long way down a multicore.
+- **Passive DI**: a transformer, no power needed. Ideal for strong active sources such as your Yamaha MODX8 or a laptop. It also breaks ground loops.
+- **Active DI**: needs phantom or a battery. Best for passive bass guitars and piezo pickups, because its very high input impedance does not dull the tone.
+- The **ground lift** switch disconnects the shield at one end and cures many hums.
+- The **pad** reduces a hot signal before it overloads the box.
+For the MODX8, use two DI channels for left and right, or a stereo DI. Its main outputs are balanced line level, so on a short run they can also go straight into a line-capable input with the gain set low.
+## Loudspeakers
+A **passive** speaker needs an external amplifier. An **active** speaker has amplifiers and processing built in, needs mains power at each position and takes a line-level signal.
+Most full-range boxes have a woofer for lows and mids and a compression driver on a horn for highs. The horn's **coverage angle**, for example 90° × 60°, tells you where the detail goes. Aim it at people, not at walls or ceiling.
+**Subwoofers** reproduce roughly 35–100 Hz. They let the main speakers work less hard and make kick and bass feel solid at moderate volume.
+@fig pa
+## Amplifiers and impedance
+**Impedance**, in ohms (Ω), is a load's opposition to alternating current. Two matching speakers in parallel halve the impedance:
+|Speakers in parallel|Total load|
+|One 8 Ω|8 Ω|
+|Two 8 Ω|4 Ω|
+|Four 8 Ω|2 Ω|
+Never go below the amplifier's stated minimum. It will overheat, shut down or fail.
+For microphone and line connections the rule is different: the input impedance should be at least ten times the source impedance, so that voltage passes across without loss.
+> When matching an amplifier, use the speaker's continuous (RMS or AES) rating, not its peak figure. A common starting point is an amplifier able to deliver one to two times the continuous rating, used with limiting and without clipping.
+## Reading a microphone specification
+|Term|What it tells you|Typical figures|
+|Sensitivity|Output for a standard sound pressure of 94 dB SPL (1 pascal)|Dynamic: about 1–3 mV/Pa. Condenser: about 5–30 mV/Pa|
+|Self-noise|Equivalent noise of the microphone itself|Condensers: 10–25 dBA. Below 15 is very quiet|
+|Maximum SPL|Level at which distortion reaches a stated amount|130–150 dB|
+|Frequency response|Output against frequency, on axis|Look at the graph and not only the range|
+|Polar pattern|Sensitivity against direction|Look at several frequencies|
+A range such as "50 Hz – 15 kHz" means little without a tolerance such as ±3 dB. The published graph shows whether the microphone has a presence rise (often +3 to +6 dB at 4–8 kHz on vocal models) and where it rolls off bass to counter proximity effect.
+### Worked example: how much gain is needed?
+A dynamic microphone has a sensitivity of 1.8 mV/Pa. A singer produces 100 dB SPL at the grille.
+1. 100 dB is 6 dB above 94 dB, so the pressure is about 2 Pa.
+2. Output: 1.8 × 2 = 3.6 mV.
+3. In dBu: 20 × log₁₀(0.0036 ÷ 0.775) = −46.7 dBu.
+4. On a console where 0 dBFS corresponds to about +21 dBu, an average of −18 dBFS corresponds to about +3 dBu.
+5. Gain needed: 3 − (−46.7) ≈ **50 dB**.
+For quiet speech at 75 dB SPL, the same microphone would need 75 dB of gain, more than most preamps offer. That is the arithmetic behind "get the microphone closer".
+## Choosing and placing microphones
+Choose in this order: the *pattern* needed to reject unwanted sound, then the *type* needed for detail and durability, and finally the *model*.
+|Source|First choice|Position|Reason|
+|Lead vocal|Dynamic cardioid or supercardioid|1–5 cm, on axis|Rejection and level|
+|Spoken lectern|Condenser gooseneck, cardioid|15–25 cm, just below the mouth|Clear with moderate working distance|
+|Acoustic guitar|DI, or small condenser at the 12th fret|20–30 cm|Avoids the boom of the sound hole|
+|Piano|Two condensers|20–40 cm above the strings, or outside the lid|Balance of low and high strings|
+|Brass|Dynamic|20–40 cm, slightly off axis|Tolerates high SPL|
+|Congregation|Two small condensers|High, facing people, away from the PA|Even coverage|
+**Off-axis response** matters as much as on-axis. A microphone that sounds dull and uneven from the side colours the spill from every other instrument. This is where better microphones justify their cost.
+## Wireless microphone systems
+A wireless system replaces a cable with a radio link. It has a transmitter, a receiver and, ideally, two antennas. **Diversity** receivers compare two antennas and use the better, because reflections can cancel a radio signal at one position exactly as they do with audio.
+- Give each system its own frequency. When several transmitters are used, they also create **intermodulation products** at sums and differences of their frequencies, so use the manufacturer's co-ordinated groups or a scan.
+- Keep receivers' antennas in sight of the platform, above head height and at least 30 cm apart.
+- Set transmitter gain so that the loudest speech just avoids the overload light. Too low a setting adds noise.
+- Digital systems typically add 2–5 ms of latency. This matters for singers wearing in-ears.
+- Use only frequencies permitted in your country.
+## Loudspeaker specifications and system calculations
+**Sensitivity** is the level at 1 m for 1 watt. **Maximum SPL** is what the box can deliver before limits. Together they let you predict whether a speaker is adequate.
+@eq SPL at listener = sensitivity + 10 × log₁₀(watts) − 20 × log₁₀(distance)
+### Worked example: is this speaker enough?
+A passive speaker has a sensitivity of 97 dB (1 W, 1 m) and is driven with 250 W continuous. The furthest listener is 12 m away.
+1. Power: 10 × log₁₀(250) = 24 dB.
+2. Level at 1 m: 97 + 24 = 121 dB.
+3. Distance loss: 20 × log₁₀(12) = 21.6 dB.
+4. Continuous direct level at 12 m: about **99 dB SPL**.
+For a target average of 88 dB, this leaves about 11 dB of headroom for peaks from one speaker, just acceptable. A second speaker covering the same area adds up to about 3 dB on average.
+**Power compression** reduces this in practice: as voice coils heat up, output can fall by 2–4 dB. Allow for it.
+## Amplifiers, cables and losses
+Speaker cable has resistance, which wastes power and loosens control of the woofer. Keep the total cable resistance, out and back, below about 5% of the load.
+|Copper size|Resistance per metre (both conductors)|Longest run for 8 Ω|Longest run for 4 Ω|
+|1.5 mm²|0.023 Ω|17 m|8 m|
+|2.5 mm²|0.014 Ω|28 m|14 m|
+|4 mm²|0.0086 Ω|46 m|23 m|
+Amplifier **bridging** joins two channels for more voltage into one speaker. Each channel then sees half the load impedance, so an 8 Ω speaker behaves like 4 Ω. Check that the amplifier permits it.
+**100 V line** systems use transformers to feed many small ceiling speakers over long runs. They suit lobbies and overflow rooms. Add up the wattage taps and keep the total under about 80% of the amplifier's rating. Never connect an ordinary 8 Ω speaker to a 100 V line.
+## Guided laboratory: comparing microphones fairly
+**Aim.** To hear type, pattern and distance without being misled by loudness. **Equipment:** two or three microphones, one speaker, one willing reader. Allow 50 minutes.
+1. Tape a cross on the floor. The reader stands there for every test and reads the same paragraph.
+2. Set each microphone at 5 cm. Adjust gain so that all average −18 dBFS. Louder always seems better, so this step decides whether the test is honest.
+3. Record ten seconds of each. Repeat at 20 cm, matching the level again.
+4. Listen without knowing which is which, and describe each in three words before looking at the names.
+5. Now walk round one microphone while speaking at a constant distance. Mark where the voice is weakest, and compare with the polar pattern on the data sheet.
+6. Place a wedge playing quiet music at the back, then at 125°. Note which position gives least music in the microphone.
+**Expected results.** At 20 cm all models sound thinner and more roomy, and the difference caused by *distance* is larger than the difference between *models*. A supercardioid rejects the wedge best to one side of the rear, not directly behind.
+## Questions engineers ask
+**Does a more expensive microphone give less feedback?** Only if its pattern is tighter and smoother. Distance and wedge position matter more.
+**Can phantom power damage a dynamic microphone?** Not with a correct balanced cable. A miswired cable or an unbalanced adapter can put voltage across the coil, and ribbon microphones are at greater risk. Switch it on only where needed.
+**Should I hold the microphone by the grille?** No. A hand around the grille closes the rear openings that create the cardioid pattern. The microphone becomes nearly omnidirectional, and it rings.
+## Case study: the lapel that would not get loud
+A visiting preacher insisted on an omnidirectional lapel microphone clipped to a tie. It rang before it was loud enough, and was muffled.
+**Analysis.** The capsule was about 25 cm from the mouth, compared with 2.5 cm for a headset. That is 10 times further, a loss of 20 dB of direct sound. The omnidirectional pattern also heard the wedges equally from all sides. It sat under the chin, where high frequencies are weak.
+**Solution.** A headset gave 20 dB more voice for the same spill. For those who will only wear a lapel, use a cardioid model, mute the front wedges in speech, set a low cut at 150 Hz, and add 3–4 dB around 5 kHz.
+## Key points
+- Microphone distance and pattern determine usable level more than brand does.
+- Sensitivity figures allow you to calculate gain and speaker output before you buy.
+- Active DI for passive instruments; passive DI for active ones and for breaking ground loops.
+- Never load an amplifier below its minimum impedance, and size cable for its length.
+- Wireless is a radio system first. Co-ordinate frequencies and protect line of sight.
+## Short-answer questions
+SQ: Moving a microphone from 40 cm to 10 cm from a voice changes the direct level by how much? What happens to spill?
+SA: The distance halves twice, so the direct level rises 12 dB. Spill stays about the same, so the voice-to-spill ratio improves by 12 dB.
+SQ: Why might a supercardioid be a poor choice with one wedge directly behind the microphone?
+SA: Its smallest pickup is about 125° off axis. It has a rear lobe, so it hears a wedge placed at 180°. A cardioid suits that position.
+SQ: A 100 V line amplifier rated at 120 W has twelve ceiling speakers tapped at 10 W. Comment.
+SA: The total is 120 W, 100% of the rating. This leaves no margin for transformer losses and ageing. Tap at 6 W (72 W, 60%) or use a larger amplifier.
+## Further reading
+- Shure, *Microphone Techniques for Live Sound Reinforcement* (free PDF).
+- Shure, *Selection and Operation of Wireless Microphone Systems* (free PDF).
+- Davis and Jones, *The Sound Reinforcement Handbook*: chapters on microphones, amplifiers and loudspeakers.
+## Practical
+[] List every microphone you own: make, model, type, pattern and whether it needs phantom.
+[] With one singer and one wedge, move the wedge behind the microphone, then to the side. Note how much gain you get before ringing in each position.
+[] Read the label on each speaker and amplifier. Record impedance, continuous power and coverage angle.
+[] Record the same sentence at 2 cm, 15 cm and 40 cm from a vocal microphone and compare the tone.
+## Common mistakes
+- Switching phantom on for all channels "to be safe".
+- Buying a more expensive microphone when the real problem is distance from the mouth.
+- Using speaker cable for signals or instrument cable for speakers. Instrument cable can overheat.
+## Quiz
+Q: Where should a wedge sit for a cardioid vocal microphone?
+* Directly behind the microphone
+- Beside the microphone at 90°
+- In front, facing the audience
+- It makes no difference
+= A cardioid rejects best at 180°, directly behind. A supercardioid rejects best at about 125°, so its wedges go off to the side.
+Q: Which DI suits a passive bass guitar best?
+- A passive DI with a pad
+* An active DI with high input impedance
+- No DI, straight into the X32
+- A speaker-level DI only
+= Passive pickups lose treble when loaded by a low impedance. An active DI avoids that.
+Q: Two 8 Ω speakers are wired in parallel. What load does the amplifier see?
+- 16 Ω
+- 8 Ω
+* 4 Ω
+- 2 Ω
+= Equal loads in parallel divide: 8 ÷ 2 = 4 Ω.
+Q: What is proximity effect?
+- Feedback caused by standing near a speaker
+* A bass boost when a directional microphone is close to the source
+- Level lost with distance
+- Interference between two wireless systems
+= It is useful for warmth and troublesome for clarity. High-pass filtering controls it.
+Q: Which microphone normally needs phantom power?
+- A dynamic handheld
+- A passive ribbon
+* An overhead condenser
+- A passive DI box
+= Condensers need power for their electronics. Active DIs also need it.
+
+=== 3 | Signal flow
+obj: Trace a signal from source to listener; Tell mic, instrument, line and speaker level apart; Set correct gain on every stage; Explain sample rate, bit depth and clipping
+intro: Signal flow is the skill that separates an engineer from someone who knows which button usually works. If you can state, from memory, what a signal passes through and what level it should have at each stage, you can operate any console and find any fault. This lecture covers interconnection, level, noise and digital conversion.
+## Follow the signal
+Every fault you will ever fix sits somewhere on this path. Learn to recite it.
+@fig chain
+When something is silent, start at the source and move forward, or split the path in half and test the middle. Do not press random buttons.
+## Balanced and unbalanced
+An **unbalanced** cable has one signal conductor and a shield. Any interference the shield does not stop is added to the sound. Keep these below about 5 metres.
+A **balanced** cable has two signal conductors carrying opposite-polarity copies, plus a shield. The input takes the *difference* between them. Noise lands equally on both conductors, so subtracting removes it, while the signal survives. This is **common-mode rejection**, and it is why microphone cables can run 100 m.
+|Connector|Usually|Pins|
+|XLR|Balanced mic or line|1 shield, 2 hot (+), 3 cold (−)|
+|TRS jack|Balanced mono, or unbalanced stereo|Tip hot, ring cold, sleeve shield|
+|TS jack|Unbalanced instrument|Tip signal, sleeve shield|
+|RCA/phono|Unbalanced consumer line|Centre signal, outer shield|
+|speakON|Speaker level|Locks; never used for signals|
+! A headphone-style stereo plug carries left and right, not a balanced signal. Plugged into a balanced input, the input subtracts right from left and the centre of the music, usually the lead vocal, disappears. Use a stereo DI or a proper breakout cable.
+## Levels
+|Level|Typical strength|Example|
+|Microphone|−60 to −20 dBu|Any microphone|
+|Instrument|−30 to −10 dBu|Guitar, bass|
+|Consumer line|−10 dBV|Laptop, phone|
+|Professional line|+4 dBu|X32 outputs, processors|
+|Speaker|Tens of volts|Amplifier outputs only|
+## Gain staging
+**Gain** sets how much the preamp amplifies the incoming signal. The **fader** sets how much of that signal goes to the mix. They are not two versions of a volume knob.
+@fig gain
+Too little gain leaves the signal near the noise floor, and you bring up hiss when you make it louder later. Too much gain clips.
+### Setting gain on the X32
+1. Ask the performer to sing or play at **service level**, not soundcheck-shy level.
+2. Press SELECT on the channel and watch the input meter.
+3. Raise the preamp gain until average level sits around −18 dBFS and the loudest peaks stay between about −12 and −6 dBFS.
+4. Leave the fader near 0 dB (unity), where its travel gives the finest control.
+5. Balance the mix with faders. Do not touch gain during the service unless something is clipping, because gain changes every monitor and broadcast feed as well.
+> If every fader ends up at −25 dB, the problem is downstream: turn the amplifiers or powered speakers down rather than reducing every preamp.
+@tool gain | Practise in the gain staging trainer
+## Analogue and digital
+The X32's converters measure the voltage many thousand times a second and store each reading as a number.
+- **Sample rate** sets the highest frequency that can be captured: half the sample rate. At 48 kHz that is 24 kHz, beyond hearing. Use **48 kHz** everywhere, because video uses it.
+- **Bit depth** sets the noise floor, at about 6 dB per bit. 24-bit has a theoretical range of about 144 dB; real converters manage about 110–120 dB. That is why there is no need to push levels close to 0.
+- **Clipping** happens when a signal needs a number bigger than the largest available. The tops of the wave are cut flat, adding harsh harmonics. Nothing downstream repairs it. Lowering the fader only makes the distortion quieter.
+- **Clocking**: connected digital devices must share one clock. Two masters cause ticks and pops.
+## Nominal level, headroom and dynamic range
+Every device has three important levels: its **noise floor**, its **nominal** operating level and its **maximum**.
+@eq Headroom = maximum level − nominal level
+@eq Dynamic range = maximum level − noise floor
+Good gain structure lines up these three in every device, so that all reach maximum at about the same moment and none adds noise unnecessarily. The rule is: **set the correct level at the first stage, then pass it on at unity**.
+|Stage|Nominal|Maximum|Headroom|
+|X32 input channel|−18 dBFS|0 dBFS|18 dB|
+|X32 XLR output|about +4 dBu|about +21 dBu|about 17 dB|
+|Powered speaker input|+4 dBu (typical)|+20 dBu or more|16 dB+|
+|Consumer device|−10 dBV (−7.8 dBu)|about +6 dBu|about 14 dB|
+### Worked example: matching the X32 to a powered speaker
+A powered speaker reaches full output with an input of 0 dBu, and has its level control fully up. The X32's peaks reach −6 dBFS, about +15 dBu.
+1. The speaker's limiter begins at 0 dBu, 15 dB *below* the console's peaks.
+2. To avoid limiting, the operator keeps the main fader at −20 dB. The mix is quiet inside the console and the speaker amplifies the console's noise.
+3. Turning the speaker's input control down by about 15 dB lines up the two maxima.
+4. The main fader now works near 0 dB, where control is fine, and hiss falls.
+## Noise and the first preamplifier
+The first amplifier in a chain determines the noise of the entire system, because every later stage amplifies its noise. The theoretical limit is the thermal noise of the microphone itself, about −130 dBu for a 150 Ω source over the audio band. Good preamps are within a few decibels of this, a figure known as **equivalent input noise (EIN)**.
+Suppose a preamp has an EIN of −125 dBu and the microphone gives −46 dBu. The signal-to-noise ratio is 79 dB, whatever gain is used. If the talker is twice as far away, the signal falls 6 dB and the ratio is 73 dB. No processing can recover that loss. Digital noise reduction only disguises it.
+## Interference and good wiring practice
+There are three routes by which interference enters a system.
+- **Electric (capacitive) fields** from mains wiring. A shield connected at the source or both ends intercepts them.
+- **Magnetic (inductive) fields** from transformers and dimmers. Shields do little here. Twisted conductors and distance do the work, together with crossing cables at right angles.
+- **Common impedance** or ground loops, where current flows in the shield between two earthed devices. Good equipment connects cable shields to the chassis and not to internal audio ground (AES48 practice).
+**Star-quad** cable has four conductors and rejects magnetic interference better than ordinary twisted pair. It is worthwhile near dimmers and lighting.
+### Testing a cable properly
+1. Continuity: pin 1 to 1, 2 to 2, 3 to 3.
+2. Shorts: no connection between any two pins, or from pin 1 to the shell unless designed that way.
+3. Flex each end while testing. Most faults are within 5 cm of the connector.
+4. Label a failed cable immediately and cut one end off if it will not be repaired.
+## Sampling, quantising and latency
+**Sampling** must be at more than twice the highest frequency present. Any content above half the sample rate folds back as unrelated tones, called **aliasing**. Converters remove it with a filter before sampling.
+**Quantising** rounds each sample to the nearest value. The error is noise at approximately:
+@eq Dynamic range ≈ 6.02 × bits + 1.76 dB
+|Format|Theoretical range|Use|
+|16-bit|98 dB|CD, final delivery|
+|24-bit|146 dB|Recording and converters|
+|32-bit float|Over 1,500 dB internally|DAW and processing|
+When reducing from 24 to 16 bits, add **dither**, a very small noise which replaces distortion with a smooth, inaudible hiss. Do it once, at the final export.
+**Latency** is the delay through a digital system. The console itself adds under a millisecond, but stages add up:
+|Stage|Typical delay|
+|X32, input to output|about 0.8 ms|
+|AES50 stage box|a fraction of 1 ms|
+|Digital wireless microphone|2–5 ms|
+|Digital IEM transmitter|0–4 ms|
+|Computer plug-in loop|5–15 ms|
+For a singer wearing in-ears, aim for a total below about 6 ms. Sound inside the head arrives at once, and a later copy produces comb filtering.
+## A systematic gain procedure for a complete system
+1. Turn all amplifiers and powered speakers down.
+2. Play pink noise in one channel at −18 dBFS. Set the channel, bus and main faders to 0 dB.
+3. Confirm −18 dBFS on the main meter.
+4. Raise the speakers until the level at the mix position is your normal working level, for example 85 dBA.
+5. Mark the speaker controls and leave them.
+6. Repeat for wedges and the broadcast output.
+From now on, a main meter near −18 dBFS always means about the same loudness in the room. That is a very valuable reference.
+## Guided laboratory: tracing and measuring a chain
+**Aim.** To prove each stage of the signal path with a known level. Allow one hour, with loudspeakers turned down at the start.
+1. Draw the path from one microphone to one speaker, with a box for every device and connector.
+2. Set the console oscillator, or this app's generator through a DI, to 1 kHz. Adjust the channel to −18 dBFS.
+3. With faders at 0 dB, read the main meter. *Expected:* −18 dBFS, less any reduction from the pan law.
+4. Raise the speaker's own control until the sound level at the mix position is comfortable. Mark the control.
+5. Now make an error on purpose. Lower the preamp by 30 dB and raise the main fader and the speaker to compensate. Mute the tone and listen to the noise. *Expected:* clearly more hiss at the same loudness.
+6. Restore the correct structure and repeat. Record both noise levels.
+7. Replace the balanced cable with an unbalanced one of the same length and place it beside a mains adapter. Listen for hum, then change back.
+**Interpretation.** Step 5 shows that level lost at the first stage can be recovered but its signal-to-noise ratio cannot. Step 7 shows why distance and balanced lines matter more than cable price.
+## Questions engineers ask
+**Should every channel read exactly −18 dBFS?** No. It is a target for the *average* of steady sources. A drum with short peaks may peak at −8 and average −25. Judge peaks for drums, and averages for voices and pads.
+**Is 96 kHz better?** The X32 works at 44.1 or 48 kHz. For live sound at 48 kHz, the audible band is fully covered. Microphone placement gives far larger gains.
+**Do digital meters show the analogue preamp clipping?** The input meter shows the converter's level. A preamp overloaded before the converter can sound harsh even after you lower the digital trim, so always correct overload at the gain control or with a pad.
+**Why does the level fall when I pan a channel to the centre?** The console applies a pan law, so that a source keeps the same loudness as it moves across.
+## Case study: the laptop that sounded like a tin can
+A guest's worship track played with loud drums and guitars but almost no lead vocal. The operator tried EQ, then blamed the file.
+**Analysis.** A 3.5 mm stereo to single 6.35 mm TRS cable had been used in a balanced input. The input calculates tip minus ring, or left minus right. Lead vocal, bass, kick and snare are normally identical in both channels, so all four cancelled. Only the wide elements were left.
+**Solution.** A stereo DI into two channels, panned left and right. A mono sum needs a resistive adapter or a DI with a merge switch, never a plain balanced cable.
+## Key points
+- State the path aloud: source, transducer, cable, preamp, processing, bus, output, amplifier, loudspeaker.
+- Balanced lines reject noise that is common to both conductors.
+- The preamp sets the noise performance of the whole chain. Set it first and correctly.
+- Aim for −18 dBFS average and unity afterwards. Correct excess loudness at the amplifier or speaker.
+- Use 48 kHz, 24-bit and one clock master.
+## Short-answer questions
+SQ: Explain why turning up a channel's fader by 10 dB is not equivalent to turning up its gain by 10 dB.
+SA: Gain acts before conversion and processing. It affects noise performance, clipping, gate and compressor thresholds, and every send. The fader changes only the level to post-fader destinations.
+SQ: A console's peaks are at −6 dBFS, but the powered speaker's clip light flashes. Where is the fault, and what is the remedy?
+SA: The speaker's input sensitivity is too high for the console's output. Turn down the speaker's input control, rather than reducing gain through the desk.
+SQ: Why should recordings be made at 24-bit even if they are delivered at 16-bit?
+SA: 24-bit places the noise floor far below that of any microphone, so generous headroom can be left without penalty. Conversion to 16 bits with dither is done once, when levels are final.
+## Further reading
+- Rane Corporation, RaneNote 110, *Sound System Interconnection*.
+- Bill Whitlock (Jensen Transformers), papers on balanced interfaces and grounding.
+- AES48, standard on grounding and shielding of connectors in audio equipment.
+## Practical
+[] Draw your system's signal path on one sheet, from each source to the congregation and to the stream.
+[] Connect one microphone. Set gain by the five steps above and write down the gain figure.
+[] In the Gain staging trainer, get a clean result for all of the sources.
+[] Test every microphone cable you own. Label and set aside any that crackle when flexed.
+## Common mistakes
+- Turning gain up in the middle of a service to make someone louder in FOH. The wedges ring first.
+- Setting gain while the singer says "check, one, two" softly.
+- Believing a red light only matters if you can hear it.
+## Quiz
+Q: What does a balanced input do to reject interference?
+- Filters out 50 Hz
+- Amplifies the shield
+* Takes the difference between two opposite-polarity conductors
+- Converts the signal to digital
+= Noise common to both conductors cancels, while the opposite-polarity signals add.
+Q: What average level should you aim for on an X32 input?
+- 0 dBFS
+- −3 dBFS
+* Around −18 dBFS
+- −50 dBFS
+= This leaves about 18 dB for peaks and stays far above the noise floor.
+Q: A channel is clipping at the preamp. Which control fixes it?
+- Channel fader
+* Preamp gain or a pad
+- Main fader
+- EQ high cut
+= The damage is at the preamp, so it must be fixed at or before the preamp.
+Q: What is the highest frequency a 48 kHz system can represent?
+- 48 kHz
+* 24 kHz
+- 20 kHz exactly
+- 96 kHz
+= The Nyquist limit is half the sample rate.
+Q: A laptop is plugged into one balanced input with a stereo jack cable and the lead vocal vanishes. Why?
+- The laptop is muted
+- Phantom power is on
+* The input subtracts right from left, cancelling whatever is common to both
+- The cable is too long
+= Centre-panned content is identical in both channels, so the difference is zero.
+
+=== 4 | Room acoustics
+obj: Explain reverberation time and critical distance; Identify reflections and standing waves; Prevent feedback in a planned order; Choose sensible treatment and speaker positions
+intro: The room is the largest component in your sound system and the only one that cannot be switched off. In a small church, a modest investment in acoustics and speaker position often achieves more than a new console. This lecture shows how to assess a room, calculate the limits it sets and prioritise treatment.
+## The room is part of the system
+In your building of about 120 seats, most listeners hear more reflected sound than direct sound. The mixer controls only what leaves the speakers.
+@fig room
+## Reverberation
+**RT60** is the time a sound takes to fall by 60 dB after it stops.
+|Use|Comfortable RT60 for a small to medium room|
+|Speech|0.6–1.0 s|
+|Contemporary worship band|0.8–1.2 s|
+|Choir and organ|1.5–2.5 s|
+Long reverberation smears consonants, and consonants carry the meaning of speech. A preacher who is "loud but not clear" is usually a reverberation or microphone-distance problem, not a volume problem.
+The **Sabine formula** estimates it: RT60 = 0.161 × volume ÷ total absorption, in metres. People are good absorbers, so an empty hall at soundcheck is brighter and more reverberant than the same hall on Sunday morning. Leave room to add a little high end when it fills.
+@tool calc | Estimate your room's RT60
+## Direct sound and critical distance
+Direct sound falls by about 6 dB per doubling of distance. Reverberant sound stays roughly constant across the room. The point where they are equal is the **critical distance**. Beyond it, clarity drops quickly. You improve clarity by:
+1. Aiming speakers at people and away from hard walls.
+2. Using more directional speakers.
+3. Moving speakers closer to listeners, with delay speakers if the room is long.
+4. Adding absorption.
+5. Reducing stage volume.
+## Reflections
+- **Early reflections** (under about 30 ms) blend with the direct sound and can help, though strong ones cause comb filtering.
+- **Late, strong reflections** (over about 50 ms) are heard as echo. The classic case is a hard rear wall that throws sound back to the platform.
+- **Flutter echo** is a rapid ringing between two parallel hard walls. Clap once and listen for a zing.
+## Standing waves
+At low frequencies, waves bouncing between surfaces reinforce at some places and cancel at others. For two parallel walls, the first mode is **343 ÷ (2 × distance)**. A 7 m wide room has its first width mode at about 24.5 Hz, with others at 49 and 73.5 Hz.
+So bass can be huge in the back row and missing at the mixing desk. You cannot EQ away a cancellation; adding 10 dB there wastes power and makes the loud seats worse. Walk the room before you trust the mix position.
+## Feedback
+Feedback begins when sound from a speaker returns to a microphone at equal or greater level than it left. The first frequency to reach that point rings.
+@fig feedback
+Fix it in this order. The early steps give far more than the late ones.
+1. Move the microphone **closer to the mouth**. Halving the distance gains about 6 dB.
+2. Move speakers in front of microphones and aim them away.
+3. Use the microphone's null: wedge where the pattern rejects.
+4. Mute unused microphones. Each doubling of open microphones costs 3 dB.
+5. Turn down the wedge, or use in-ears.
+6. Only then notch the ringing frequency with a narrow cut of 3–6 dB.
+## Treatment that works
+- **Thick porous absorption** (50–100 mm mineral wool or dense acoustic foam) works on mids and highs. Thin foam and egg boxes treat only the top end and leave the room dull and boomy.
+- **Bass traps** need depth. Corners are the most effective place.
+- **Diffusion**, even a bookcase, breaks up echoes without killing the room.
+- Treat the **rear wall and the first side reflections** first.
+- Fabric and foam in public buildings must meet fire regulations. Ask for the certificate.
+> Carpet absorbs highs but almost nothing below 500 Hz. A fully carpeted hall can sound both dull and muddy.
+## Three regions of room behaviour
+A room behaves differently at different frequencies.
+1. **Modal region**, below about 100–200 Hz in a small hall. Individual resonances dominate, so level depends strongly on position.
+2. **Transition region.** Modes begin to overlap.
+3. **Statistical region**, above it. So many reflections overlap that averages such as RT60 are useful.
+The boundary is estimated by the **Schroeder frequency**:
+@eq f ≈ 2,000 × √(RT60 ÷ volume)
+For a 500 m³ church with an RT60 of 1.4 s, that is 2,000 × √0.0028 ≈ 106 Hz. Below 106 Hz, think about *positions and modes*; above it, think about *absorption and direction*.
+## Calculating reverberation and absorption
+Each material has an **absorption coefficient** from 0 (reflects everything) to 1 (absorbs everything), which changes with frequency.
+|Material|125 Hz|500 Hz|2 kHz|
+|Painted brick or concrete|0.01|0.02|0.02|
+|Plasterboard on studs|0.29|0.05|0.07|
+|Window glass|0.35|0.18|0.07|
+|Carpet on concrete|0.02|0.14|0.60|
+|50 mm mineral wool panel|0.20|0.90|0.95|
+|100 mm panel with air gap|0.60|1.00|1.00|
+|Seated person (m² each)|0.25|0.45|0.55|
+These are representative values. Manufacturers publish tested figures.
+### Worked example: treating the hall
+A hall measures 14 × 9 × 4 m, with a volume of 504 m³. It has painted walls, a plasterboard ceiling and a hard floor. The total absorption at 500 Hz is estimated at 45 m² when empty.
+1. Empty RT60: 0.161 × 504 ÷ 45 = **1.8 s**. Too long for speech and band.
+2. With 100 people: 45 + (100 × 0.45) = 90 m². RT60 = **0.90 s**.
+3. With only 40 people: 45 + 18 = 63 m². RT60 = **1.29 s**.
+4. Adding 30 m² of 50 mm panels (coefficient 0.90) adds about 27 m²: with 40 people, 0.161 × 504 ÷ 90 = **0.90 s**.
+The panels make a thinly attended midweek meeting sound as clear as a full Sunday, and they work at every service.
+## Clarity and speech intelligibility
+Reverberation time describes decay, but intelligibility depends on how much of the energy is *useful*. Reflections within about 50 ms support speech; later energy masks it. Engineers use:
+- **C50**: ratio of energy before 50 ms to energy after. Aim for 0 dB or better for speech.
+- **STI** (Speech Transmission Index): from 0 to 1. Above 0.60 is good and above 0.75 is excellent. Below 0.45 is poor.
+**Critical distance** marks where direct and reverberant levels are equal:
+@eq Dc ≈ 0.057 × √(Q × V ÷ RT60)
+Here Q is the directivity of the speaker (1 for omnidirectional, about 10 for a 90° × 60° horn in the speech range). For V = 504 m³ and RT60 = 1.3 s, a Q of 10 gives Dc = 0.057 × √3,877 ≈ **3.5 m**. A listener at 12 m hears mostly reverberant sound. Halving RT60 or doubling Q each extend this distance by only 41%, which is why both treatment and directional speakers are needed, together with shorter distances.
+## Gain before feedback, calculated
+The **potential acoustic gain** of a simple system depends on four distances:
+@eq PAG = 20 × log₁₀ ((D₁ × D₀) ÷ (D₂ × Ds)) − 10 × log₁₀(NOM) − 6
+- **D₁**: loudspeaker to microphone
+- **D₀**: talker to the furthest listener
+- **D₂**: loudspeaker to the furthest listener
+- **Ds**: talker's mouth to the microphone
+- **NOM**: number of open microphones
+- **6 dB**: safety margin
+### Worked example
+With D₁ = 5 m, D₀ = 12 m, D₂ = 10 m, Ds = 0.3 m and one microphone:
+1. (5 × 12) ÷ (10 × 0.3) = 20. 20 log₁₀(20) = 26 dB.
+2. Less 6 dB margin: **20 dB** of usable gain.
+3. Move the microphone to 0.05 m: the ratio is 120, which gives 41.6 − 6 = **35.6 dB**.
+4. With four microphones open in case 2: 20 − 6 = **14 dB**.
+The formula ignores microphone and speaker directivity, which improve matters. It shows clearly which variables matter: microphone distance dominates, and open microphones cost dearly.
+## Planning treatment
+|Priority|Surface|Treatment|Purpose|
+|1|Rear wall|100 mm absorption or deep diffusion|Removes slap-back to the platform|
+|2|Side walls near the speakers|50–100 mm panels at ear height and above|Reduces strong early reflections|
+|3|Platform rear and side walls|Absorption|Lowers stage wash and spill into microphones|
+|4|Ceiling|Hung baffles or clouds|Efficient where walls are glass|
+|5|Corners|Deep bass absorption|Smooths bass|
+Spread panels around the room rather than concentrating them on one wall. Aim for balance across frequency: treating only the highs leaves a dull, booming room. Do not over-treat. Congregational singing needs some support from the room, and an RT60 below about 0.7 s makes people feel they are singing alone.
+### Measuring RT60 with REW
+1. Put an omnidirectional microphone at a listener's position, at least 1 m from any surface.
+2. Use a sweep from one full-range speaker at 75–85 dB.
+3. Read **T20** or **T30** in the 500 Hz and 1 kHz octaves. These extrapolate the 60 dB decay from a shorter section.
+4. Repeat at four to six positions and average.
+## Guided laboratory: a survey of your own hall
+**Aim.** To produce a one-page acoustic report on your church. **Equipment:** laptop with REW, measurement microphone, tape measure, one full-range speaker. Allow two hours with the hall empty and quiet.
+1. Measure length, width and height. Calculate the volume and the lowest axial mode for each dimension, using 343 ÷ (2 × dimension).
+2. List every surface with its area and estimated absorption coefficient at 500 Hz. Add them up, and predict RT60 using Sabine's formula.
+3. Measure RT60 at six seats and average. *Expected:* prediction and measurement within about 20–30%. A larger difference means a coefficient or an area is wrong.
+4. Clap at the platform and listen from the platform itself. A distinct repeat reveals the rear wall; a rapid flutter reveals parallel side walls.
+5. Measure background noise with fans on and off.
+6. Walk the room with a 60 to 120 Hz sweep and mark the worst bass positions.
+7. Calculate PAG for the pulpit, using your own distances.
+**Report.** One table of results, one sketch with problem surfaces marked, and three recommendations in order of cost against benefit. This report becomes evidence for week 29.
+## Questions engineers ask
+**Do egg boxes or thick curtains work?** Egg boxes do almost nothing useful. Heavy curtains hung in folds, 10–20 cm from the wall, absorb mids and highs reasonably but have little effect on bass.
+**Can EQ fix a boomy room?** It can lower the energy you put in at a resonance, which helps. It cannot shorten the decay of sound from acoustic instruments, and it cannot fill a null.
+**Will plants, banners or carpet help?** Carpet absorbs only highs. Fabric banners with mineral wool behind them can be both beautiful and effective.
+## Case study: the echo on the platform
+In a hall 18 m long with a painted rear wall, singers complained of being "pulled out of time".
+**Analysis.** Sound travels from the speakers to the rear wall and back to the platform, about 34 m, arriving after 99 ms. That is well beyond the fusion limit, so singers hear a distinct echo, almost a semiquaver late at 150 BPM. Turning up the wedges had only made the stage louder.
+**Solution.** Twelve square metres of 100 mm absorption across the upper rear wall, where the speakers were aimed, plus a 7° downward tilt. The echo disappeared, and the wedges were lowered by 4 dB.
+## Professional practice
+Discuss acoustics with leaders in terms of what people experience: "Visitors at the back understand about two words in three." Demonstrate with a borrowed panel or heavy curtains before asking for money. Ask for fire ratings on every treatment material, and never cover exits, signs or ventilation.
+## Key points
+- Below about 100 Hz, position decides the bass; above it, absorption and direction decide clarity.
+- RT60 = 0.161 V ÷ A. People are the largest absorber in many churches, so design for low attendance.
+- Beyond the critical distance, adding level does not add clarity.
+- Microphone distance and number of open microphones control gain before feedback.
+- Treat the rear wall first, use sufficient thickness, and keep enough life for singing.
+## Short-answer questions
+SQ: Why does thin foam often leave a hall sounding boomy?
+SA: Porous absorbers work only when thick relative to wavelength. Thin foam absorbs mainly above about 1–2 kHz, which shortens the treble decay but leaves the bass and low-mid decay unchanged.
+SQ: A pastor's voice is loud at the back of the hall but unclear. Give three measures in order of value.
+SA: Reduce microphone distance; aim directional speakers at the seats and away from hard walls, or add a delay speaker; add absorption to the rear and side walls. EQ in the low mids may help, but raising the level will not.
+SQ: How many decibels of gain before feedback are lost when eight microphones are open instead of one?
+SA: 10 × log₁₀(8) = 9 dB.
+## Further reading
+- Everest and Pohlmann, *Master Handbook of Acoustics*.
+- IEC 60268-16, the standard for the Speech Transmission Index.
+- Room EQ Wizard help pages: impulse responses and RT60.
+## Practical
+[] Clap in the middle, at the back and on the platform. Record it and describe what you hear.
+[] Measure the room and calculate volume, RT60 estimate and the first three width modes.
+[] Play a 60–100 Hz tone quietly and walk the room. Mark the loud and quiet spots on a plan.
+[] Slowly raise one vocal microphone until it just begins to ring, back off 6 dB, and note the frequency on the X32's RTA.
+## Common mistakes
+- Turning speech up when it is unclear. More level also excites the room more.
+- Notching ten frequencies on the main EQ until the system sounds like a telephone.
+- Placing speakers behind the singers.
+## Quiz
+Q: What does RT60 measure?
+* The time for sound to decay by 60 dB
+- The level 60 cm from the speaker
+- The room response at 60 Hz
+- How long a speaker lasts
+= It is the standard measure of reverberation time.
+Q: What should you try first when a preacher's microphone rings?
+- Cut ten bands of graphic EQ
+- Raise the main fader
+* Get the microphone closer to the mouth
+- Add reverb
+= Halving the distance gives about 6 dB more usable level without damaging tone.
+Q: There is almost no 50 Hz at the mixing desk but plenty elsewhere. What is the likely cause?
+- A faulty main EQ
+* A standing-wave cancellation at that position
+- Too much absorption
+- A blown tweeter
+= Boosting it will not fill the null and will overload the other seats.
+Q: How do the acoustics usually change when the congregation arrives?
+- Reverberation increases
+* Reverberation decreases, especially at high frequencies
+- Bass disappears
+- Nothing changes
+= People and clothing absorb mid and high frequencies.
+Q: Going from two open microphones to four costs about how much gain before feedback?
+- 0 dB
+* 3 dB
+- 12 dB
+- 20 dB
+= Each doubling of open microphones costs about 3 dB, so mute what you are not using.

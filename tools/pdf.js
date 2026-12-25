@@ -1,0 +1,8 @@
+// Makes the printable workbook from the same content as the app. Usage: node tools/pdf.js out.pdf
+// Runs twice: the first pass finds the page of each lecture, the second prints those numbers in the contents. Needs pdftotext.
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync}=require('child_process');
+const url='file://'+path.join(__dirname,'../web/index.html')+'#/print',small='font-size:11px;width:100%;margin:0 15mm;color:#555;font-family:sans-serif;';
+const opt={format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<i></i>',footerTemplate:`<div style="${small}display:flex;justify-content:space-between"><span>Audio Engineering &amp; Church AV Masterclass · Lecture notes</span><span class="pageNumber"></span></div>`,outline:true,tagged:true};
+const pagesOf=pdf=>{const f=path.join(os.tmpdir(),'aem-'+process.pid+'.pdf');fs.writeFileSync(f,pdf);const o={};execFileSync('pdftotext',['-layout',f,'-'],{maxBuffer:1e9}).toString().split('\f').forEach((t,i)=>{for(const m of t.matchAll(/@@([\w-]+)@@/g))o[m[1]]=i+1});fs.unlinkSync(f);return o};
+(async()=>{const b=await chromium.launch();const make=async P=>{const p=await b.newPage({colorScheme:'light'});if(P)await p.addInitScript(x=>{window.PAGES=x},P);await p.goto(url);await p.evaluate(()=>document.fonts.ready);const r=await p.pdf(opt);await p.close();return r};
+const P=await make();const n=pagesOf(P);if(Object.keys(n).length<40)throw Error('only found '+Object.keys(n).length+' page marks');fs.writeFileSync(process.argv[2],await make(n));console.log(Object.keys(n).length+' contents entries');await b.close()})()
